@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrickShare – Fractional Real Estate Investment | RealCoordinator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0F1F3D; --navy2: #1B3566; --navy3: #0C1829;
+  --amber: #F59E0B; --amber2: #E08E00; --amber3: #FAEEDA; --amber4: #FEF3C7; --amber5: #FFFBEB;
+  --emerald: #059669; --emerald2: #D1FAE5; --emerald3: #065F46;
+  --blue: #185FA5; --blue2: #E6F1FB; --blue3: #0C447C;
+  --warm-white: #F7F6F2; --white: #FFFFFF;
+  --text-primary: #1A1A1A; --text-secondary: #6B7280; --text-muted: #9CA3AF;
+  --border: #E8E6DF; --border2: #D1CFC7;
+  --red: #DC2626; --red2: #FEE2E2; --red3: #991B1B;
+  --purple2: #EEEDFE; --purple3: #534AB7;
+  --font-display: 'Sora', sans-serif; --font-body: 'DM Sans', sans-serif;
+  --r-sm: 4px; --r-md: 8px; --r-lg: 12px; --r-xl: 16px; --r-2xl: 24px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08); --shadow-md: 0 4px 16px rgba(0,0,0,.12); --shadow-lg: 0 8px 32px rgba(0,0,0,.16);
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); color: var(--text-primary); background: var(--warm-white); -webkit-font-smoothing: antialiased; }
+a { text-decoration: none; color: inherit; }
+button, select { font-family: inherit; cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+/* ── Container ── */
+.container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+/* ── Buttons ── */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--font-body); font-weight: 500; border: none; cursor: pointer; transition: all .2s; }
+.btn-sm { font-size: 13px; padding: 8px 16px; border-radius: var(--r-md); }
+.btn-md { font-size: 14px; padding: 9px 20px; border-radius: var(--r-md); }
+.btn-amber { background: var(--amber); color: var(--navy); }
+.btn-amber:hover { background: var(--amber2); }
+.btn-ghost-white { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.25); }
+.btn-ghost-white:hover { background: rgba(255,255,255,.1); }
+
+/* ── Navbar ── */
+#navbar { position: sticky; top: 0; z-index: 100; background: var(--navy); height: 62px; }
+.nav-inner { display: flex; align-items: center; height: 62px; gap: 24px; }
+.logo { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: #fff; text-decoration: none; white-space: nowrap; }
+.logo span { color: var(--amber); }
+.logo small { font-weight: 500; font-size: 12px; color: rgba(255,255,255,.5); margin-left: 1px; }
+.nav-links { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.nav-link { font-size: 14px; font-weight: 500; color: rgba(255,255,255,.72); padding: 8px 14px; border-radius: var(--r-md); transition: all .2s; white-space: nowrap; }
+.nav-link:hover { color: #fff; background: rgba(255,255,255,.08); }
+.nav-link.active { color: #fff; background: rgba(255,255,255,.12); }
+.nav-badge { background: var(--emerald); color: #fff; font-size: 9px; padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+.nav-right { display: flex; align-items: center; gap: 10px; margin-left: 24px; }
+
+/* ── Hero ── */
+.hero { background: linear-gradient(135deg, #FFFBEB, #FEF3C7); border-bottom: 2px solid var(--amber4); padding: 48px 0; }
+.hero-inner { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.sebi-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(180,83,9,.1); border: 1px solid rgba(180,83,9,.2); color: #854F0B; font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 20px; margin-bottom: 16px; }
+.sebi-badge svg { width: 14px; height: 14px; fill: #B45309; flex-shrink: 0; }
+.hero-title { font-family: var(--font-display); font-weight: 600; font-size: 36px; color: var(--navy); margin-bottom: 12px; }
+.hero-sub { font-size: 16px; color: #6B4E1A; max-width: 640px; line-height: 1.6; margin-bottom: 32px; }
+.brick-stats { display: flex; gap: 24px; }
+.brick-stat { background: #fff; border: 1px solid var(--amber4); border-radius: var(--r-lg); padding: 18px 32px; text-align: center; }
+.brick-stat-val { font-family: var(--font-display); font-weight: 700; font-size: 28px; color: var(--navy); }
+.brick-stat-label { font-size: 12px; color: #854F0B; margin-top: 2px; }
+
+/* ── Filter Toolbar ── */
+.toolbar { background: #fff; border-bottom: 1px solid var(--border); padding: 14px 0; }
+.toolbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.filter-tabs { display: flex; gap: 8px; }
+.filter-tab { font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: 20px; border: 1px solid var(--border); background: var(--warm-white); color: var(--text-secondary); transition: all .2s; }
+.filter-tab:hover { border-color: var(--border2); }
+.filter-tab.active { background: #B45309; color: #fff; border-color: #B45309; }
+.sort-select { font-size: 13px; padding: 7px 14px; border-radius: var(--r-md); border: 1px solid var(--border); background: #fff; color: var(--text-primary); outline: none; }
+.sort-select:focus { border-color: var(--amber); }
+
+/* ── Investment Grid ── */
+.invest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 32px 0; }
+
+/* ── Investment Card ── */
+.invest-card { background: #fff; border: 1px solid var(--border); border-radius: var(--r-xl); overflow: hidden; transition: all .25s; }
+.invest-card:hover { transform: translateY(-2px); border-color: var(--amber); box-shadow: var(--shadow-md); }
+.invest-card-img { height: 190px; background-size: cover; background-position: center; position: relative; }
+.invest-card-badges { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+.badge-live { display: inline-flex; align-items: center; gap: 4px; background: var(--emerald); color: #fff; font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: var(--r-sm); }
+.badge-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: pulse-dot 1.5s infinite; }
+@keyframes pulse-dot { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+.badge-funded { display: inline-flex; align-items: center; gap: 4px; background: var(--navy); color: #fff; font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: var(--r-sm); }
+.badge-verified { display: inline-flex; align-items: center; gap: 4px; background: var(--emerald2); color: var(--emerald3); font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: var(--r-sm); }
+.invest-card-tag { position: absolute; bottom: 10px; right: 10px; background: rgba(15,31,61,.8); color: #fff; font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: var(--r-sm); backdrop-filter: blur(4px); }
+.invest-card-body { padding: 16px; background: linear-gradient(180deg, #fff 0%, #FFFBEB 100%); }
+.invest-card-title { font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--navy); margin-bottom: 4px; }
+.invest-card-loc { font-size: 13px; color: var(--text-secondary); }
+.progress-wrap { margin: 14px 0; }
+.progress-meta { display: flex; justify-content: space-between; font-size: 11px; color: #854F0B; font-weight: 500; margin-bottom: 6px; }
+.progress-track { height: 8px; background: var(--amber4); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; background: #B45309; border-radius: 4px; width: 0; transition: width 1.2s cubic-bezier(.4,0,.2,1); }
+.invest-mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.invest-mini-stat { background: var(--amber4); border-radius: var(--r-md); padding: 8px; text-align: center; }
+.invest-mini-val { font-family: var(--font-display); font-weight: 700; font-size: 15px; color: #412402; }
+.invest-mini-label { font-size: 9px; color: #854F0B; margin-top: 2px; text-transform: uppercase; letter-spacing: .3px; }
+.invest-card-footer { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; }
+.invest-card-footer span { font-weight: 500; font-size: 12px; color: var(--text-muted); }
+
+/* ── How It Works ── */
+.how-section { background: #fff; padding: 64px 0; border-top: 1px solid var(--border); }
+.section-title { font-family: var(--font-display); font-weight: 600; font-size: 28px; color: var(--navy); text-align: center; margin-bottom: 8px; }
+.section-sub { font-size: 15px; color: var(--text-secondary); text-align: center; margin-bottom: 40px; }
+.how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.how-step { text-align: center; }
+.how-num { width: 40px; height: 40px; border-radius: 50%; background: var(--amber); color: var(--navy); font-family: var(--font-display); font-weight: 700; font-size: 18px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+.how-step-title { font-family: var(--font-display); font-weight: 600; font-size: 17px; color: var(--navy); margin-bottom: 8px; }
+.how-step-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; max-width: 300px; margin: 0 auto; }
+
+/* ── Footer ── */
+.footer { background: var(--navy3); padding: 56px 0 0; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 32px; margin-bottom: 40px; }
+.footer-brand-name { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: #fff; margin-bottom: 10px; }
+.footer-brand-name span { color: var(--amber); }
+.footer-brand-desc { font-size: 13px; color: rgba(255,255,255,.5); line-height: 1.6; }
+.footer-col-title { font-family: var(--font-display); font-weight: 600; font-size: 13px; color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 14px; }
+.footer-col a { display: block; font-size: 14px; color: rgba(255,255,255,.7); padding: 4px 0; transition: color .2s; }
+.footer-col a:hover { color: var(--amber); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.footer-copy { font-size: 13px; color: rgba(255,255,255,.4); }
+.footer-legal { display: flex; gap: 20px; }
+.footer-legal a { font-size: 13px; color: rgba(255,255,255,.4); transition: color .2s; }
+.footer-legal a:hover { color: rgba(255,255,255,.7); }
+
+/* ── Mobile Bottom Nav ── */
+.mobile-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; background: #fff; border-top: 1px solid var(--border); padding: 6px 0 calc(6px + env(safe-area-inset-bottom)); }
+.mobile-nav-inner { display: flex; justify-content: space-around; }
+.mobile-nav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; font-weight: 500; color: var(--navy); padding: 4px 8px; text-decoration: none; opacity: .55; transition: all .2s; }
+.mobile-nav-item.active { opacity: 1; color: #B45309; }
+.mobile-nav-item svg { width: 22px; height: 22px; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .invest-grid { grid-template-columns: repeat(2, 1fr); }
+  .nav-links { display: none; }
+  .nav-right { margin-left: auto; }
+  .mobile-nav { display: block; }
+  .hero-title { font-size: 28px; }
+  .brick-stats { flex-wrap: wrap; justify-content: center; }
+  .how-grid { grid-template-columns: 1fr; gap: 24px; }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  body { padding-bottom: 72px; }
+}
+@media (max-width: 640px) {
+  .invest-grid { grid-template-columns: 1fr; }
+  .container { padding: 0 16px; }
+  .invest-card-img { height: 160px; }
+  .brick-stat { padding: 14px 20px; }
+  .brick-stat-val { font-size: 22px; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Navbar ── -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a class="logo" href="index.html">real<span>coordinator</span><small>.com</small></a>
+    <div class="nav-links">
+      <a class="nav-link" href="search.html">Buy</a>
+      <a class="nav-link" href="search.html">Rent</a>
+      <a class="nav-link active" href="invest.html">Invest <span class="nav-badge">BrickShare</span></a>
+      <a class="nav-link" href="index.html">Sell</a>
+      <a class="nav-link" href="agent-profile.html">Agents</a>
+    </div>
+    <div class="nav-right">
+      <button class="btn btn-md btn-ghost-white">Login</button>
+      <button class="btn btn-md btn-amber">Post Property Free</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="sebi-badge">
+      <svg viewBox="0 0 24 24"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5zm0 2.18l7 3.89v5.07c0 4.58-3.07 8.87-7 10.07-3.93-1.2-7-5.49-7-10.07V8.07l7-3.89zM11 7v6h2V7h-2zm0 8v2h2v-2h-2z"/></svg>
+      SEBI-Compliant &middot; SPV Equity Model &middot; Max 199 Investors
+    </div>
+    <h1 class="hero-title">Live Investment Opportunities</h1>
+    <p class="hero-sub">Own a piece of premium real estate from just &#8377;50,000. Legally protected through SEBI-compliant SPV structure with quarterly rental dividends.</p>
+    <div class="brick-stats">
+      <div class="brick-stat"><div class="brick-stat-val">8.2%</div><div class="brick-stat-label">Avg Rental Yield</div></div>
+      <div class="brick-stat"><div class="brick-stat-val">18%</div><div class="brick-stat-label">Avg Target IRR</div></div>
+      <div class="brick-stat"><div class="brick-stat-val">&#8377;50K</div><div class="brick-stat-label">Minimum Investment</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Filter Toolbar ── -->
+<section class="toolbar">
+  <div class="container toolbar-inner">
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="all">All (6)</button>
+      <button class="filter-tab" data-filter="funding">Funding (4)</button>
+      <button class="filter-tab" data-filter="funded">Fully Funded (2)</button>
+    </div>
+    <select class="sort-select" id="sortSelect">
+      <option value="yield">Sort by: Highest Yield</option>
+      <option value="irr">Sort by: Highest IRR</option>
+      <option value="newest">Sort by: Newest First</option>
+    </select>
+  </div>
+</section>
+
+<!-- ── Investment Cards ── -->
+<section class="container">
+  <div class="invest-grid" id="investGrid"></div>
+</section>
+
+<!-- ── How BrickShare Works ── -->
+<section class="how-section">
+  <div class="container">
+    <h2 class="section-title">How BrickShare Works</h2>
+    <p class="section-sub">Invest in real estate the smart way &mdash; legally protected, fully transparent</p>
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="how-num">1</div>
+        <h3 class="how-step-title">Pick a Property</h3>
+        <p class="how-step-desc">Browse SEBI-compliant investment opportunities. Each property is held in a separate SPV company.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num">2</div>
+        <h3 class="how-step-title">Invest from &#8377;50,000</h3>
+        <p class="how-step-desc">Buy equity shares in the SPV. You become a legal co-owner protected by Companies Act 2013.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num">3</div>
+        <h3 class="how-step-title">Earn Returns</h3>
+        <p class="how-step-desc">Receive quarterly rental dividends. Exit after 5 years with capital appreciation, or sell shares on secondary market.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">real<span>coordinator</span>.com</div>
+        <p class="footer-brand-desc">India's trusted platform for buying, selling, renting, and investing in real estate. Verified listings, transparent deals.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Buy &amp; Sell</div>
+        <a href="search.html">Buy Property</a>
+        <a href="index.html">Sell Property</a>
+        <a href="search.html">New Projects</a>
+        <a href="#">Price Trends</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Rent</div>
+        <a href="search.html">Rent a Home</a>
+        <a href="#">PG / Co-living</a>
+        <a href="#">Commercial Rent</a>
+        <a href="#">Rental Agreement</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Invest</div>
+        <a href="invest.html">BrickShare</a>
+        <a href="#">How It Works</a>
+        <a href="#">SEBI Compliance</a>
+        <a href="#">Returns Calculator</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Company</div>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="agent-profile.html">Agents</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">&copy; 2026 RealCoordinator. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Disclaimer</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Mobile Bottom Nav ── -->
+<div class="mobile-nav">
+  <div class="mobile-nav-inner">
+    <a class="mobile-nav-item" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home
+    </a>
+    <a class="mobile-nav-item" href="search.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Search
+    </a>
+    <a class="mobile-nav-item active" href="invest.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      Invest
+    </a>
+    <a class="mobile-nav-item" href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Loans
+    </a>
+    <a class="mobile-nav-item" href="agent-profile.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Account
+    </a>
+  </div>
+</div>
+
+<script>
+/* ── Mock Data ── */
+var properties = [
+  {
+    id: 1,
+    name: "Prestige Falcon Tower – Unit A3",
+    city: "Bengaluru",
+    area: "Whitefield",
+    tag: "Grade A \u00b7 3BHK",
+    image: "images/building_1_1773938705557.png",
+    status: "funding",
+    pctFunded: 78,
+    raised: "62L",
+    target: "80L",
+    rentalYield: 8.5,
+    irr: 19,
+    minInvest: "50,000",
+    tenure: "5 Yrs",
+    created: 6
+  },
+  {
+    id: 2,
+    name: "Brigade Exotica – Unit B12",
+    city: "Bengaluru",
+    area: "Old Madras Road",
+    tag: "Grade A+ \u00b7 2BHK",
+    image: "images/building_2_1773938720806.png",
+    status: "funding",
+    pctFunded: 54,
+    raised: "43L",
+    target: "80L",
+    rentalYield: 7.8,
+    irr: 17,
+    minInvest: "50,000",
+    tenure: "5 Yrs",
+    created: 5
+  },
+  {
+    id: 3,
+    name: "Sobha Dream Acres – Unit C7",
+    city: "Bengaluru",
+    area: "Panathur Road",
+    tag: "Grade A \u00b7 2BHK",
+    image: "images/building_3_1773938738480.png",
+    status: "funding",
+    pctFunded: 91,
+    raised: "73L",
+    target: "80L",
+    rentalYield: 9.1,
+    irr: 21,
+    minInvest: "50,000",
+    tenure: "5 Yrs",
+    created: 4
+  },
+  {
+    id: 4,
+    name: "Godrej Platinum – Unit D5",
+    city: "Mumbai",
+    area: "Vikhroli West",
+    tag: "Luxury \u00b7 3BHK",
+    image: "images/exterior_main_1773940429243.png",
+    status: "funded",
+    pctFunded: 100,
+    raised: "1.2Cr",
+    target: "1.2Cr",
+    rentalYield: 7.2,
+    irr: 16,
+    minInvest: "1,00,000",
+    tenure: "5 Yrs",
+    created: 3
+  },
+  {
+    id: 5,
+    name: "DLF Camellias – Unit E9",
+    city: "Gurugram",
+    area: "Sector 42, Golf Course Road",
+    tag: "Ultra Luxury \u00b7 4BHK",
+    image: "images/interior_living_1773940410730.png",
+    status: "funding",
+    pctFunded: 35,
+    raised: "70L",
+    target: "2Cr",
+    rentalYield: 8.8,
+    irr: 22,
+    minInvest: "2,00,000",
+    tenure: "5 Yrs",
+    created: 2
+  },
+  {
+    id: 6,
+    name: "Lodha Altamount – Unit F2",
+    city: "Mumbai",
+    area: "Altamount Road",
+    tag: "Super Luxury \u00b7 3BHK",
+    image: "images/interior_kitchen_1773940370759.png",
+    status: "funded",
+    pctFunded: 100,
+    raised: "3Cr",
+    target: "3Cr",
+    rentalYield: 6.9,
+    irr: 15,
+    minInvest: "5,00,000",
+    tenure: "5 Yrs",
+    created: 1
+  }
+];
+
+var currentFilter = "all";
+var currentSort = "yield";
+
+function renderCards() {
+  var grid = document.getElementById("investGrid");
+  var filtered = properties.filter(function(p) {
+    if (currentFilter === "all") return true;
+    if (currentFilter === "funding") return p.status === "funding";
+    if (currentFilter === "funded") return p.status === "funded";
+    return true;
+  });
+
+  filtered.sort(function(a, b) {
+    if (currentSort === "yield") return b.rentalYield - a.rentalYield;
+    if (currentSort === "irr") return b.irr - a.irr;
+    if (currentSort === "newest") return a.created - b.created;
+    return 0;
+  });
+
+  grid.innerHTML = filtered.map(function(p) {
+    var statusBadge = p.status === "funding"
+      ? '<span class="badge-live">Live</span>'
+      : '<span class="badge-funded">Fully Funded</span>';
+
+    return '<div class="invest-card">' +
+      '<div class="invest-card-img" style="background-image:url(\'' + p.image + '\')">' +
+        '<div class="invest-card-badges">' + statusBadge + '<span class="badge-verified">Legally Verified \u2713</span></div>' +
+        '<span class="invest-card-tag">' + p.tag + '</span>' +
+      '</div>' +
+      '<div class="invest-card-body">' +
+        '<div class="invest-card-title">' + p.name + '</div>' +
+        '<div class="invest-card-loc">' + p.city + ' \u00b7 ' + p.area + '</div>' +
+        '<div class="progress-wrap">' +
+          '<div class="progress-meta"><span>' + p.pctFunded + '% funded</span><span>\u20b9' + p.raised + ' of \u20b9' + p.target + '</span></div>' +
+          '<div class="progress-track"><div class="progress-fill" data-pct="' + p.pctFunded + '"></div></div>' +
+        '</div>' +
+        '<div class="invest-mini-stats">' +
+          '<div class="invest-mini-stat"><div class="invest-mini-val">' + p.rentalYield + '%</div><div class="invest-mini-label">Rental Yield</div></div>' +
+          '<div class="invest-mini-stat"><div class="invest-mini-val">' + p.irr + '%</div><div class="invest-mini-label">Target IRR</div></div>' +
+          '<div class="invest-mini-stat"><div class="invest-mini-val">' + p.tenure + '</div><div class="invest-mini-label">Lock-in</div></div>' +
+        '</div>' +
+        '<div class="invest-card-footer">' +
+          '<span>Min \u20b9' + p.minInvest + '</span>' +
+          '<a class="btn btn-sm btn-amber" href="invest-detail.html?id=' + p.id + '">View Opportunity \u2192</a>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join("");
+
+  animateProgressBars();
+}
+
+/* ── Filter Tabs ── */
+document.querySelectorAll(".filter-tab").forEach(function(tab) {
+  tab.addEventListener("click", function() {
+    document.querySelectorAll(".filter-tab").forEach(function(t) { t.classList.remove("active"); });
+    tab.classList.add("active");
+    currentFilter = tab.getAttribute("data-filter");
+    renderCards();
+  });
+});
+
+/* ── Sort ── */
+document.getElementById("sortSelect").addEventListener("change", function() {
+  currentSort = this.value;
+  renderCards();
+});
+
+/* ── Progress Bar Animation ── */
+function animateProgressBars() {
+  var bars = document.querySelectorAll(".progress-fill");
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var bar = entry.target;
+          bar.style.width = bar.getAttribute("data-pct") + "%";
+          observer.unobserve(bar);
+        }
+      });
+    }, { threshold: 0.3 });
+    bars.forEach(function(bar) { observer.observe(bar); });
+  } else {
+    bars.forEach(function(bar) { bar.style.width = bar.getAttribute("data-pct") + "%"; });
+  }
+}
+
+/* ── Init ── */
+renderCards();
+</script>
+</body>
+</html>

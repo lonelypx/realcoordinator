@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrickShare Investment Detail — realcoordinator.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+
+    :root {
+      --navy: #0F1F3D; --navy2: #1B3566; --navy3: #0C1829;
+      --amber: #F59E0B; --amber2: #E08E00; --amber3: #FAEEDA; --amber4: #FEF3C7; --amber5: #FFFBEB;
+      --emerald: #059669; --emerald2: #D1FAE5; --emerald3: #065F46;
+      --blue: #185FA5; --blue2: #E6F1FB; --blue3: #0C447C;
+      --warm-white: #F7F6F2; --white: #FFFFFF;
+      --text-primary: #1A1A1A; --text-secondary: #6B7280; --text-muted: #9CA3AF;
+      --border: #E8E6DF; --border2: #D1CFC7;
+      --red: #DC2626; --red2: #FEE2E2; --red3: #991B1B;
+      --font-display: 'Sora', sans-serif; --font-body: 'DM Sans', sans-serif;
+      --r-sm: 4px; --r-md: 8px; --r-lg: 12px; --r-xl: 16px; --r-2xl: 24px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.08); --shadow-md: 0 4px 16px rgba(0,0,0,.12); --shadow-lg: 0 8px 32px rgba(0,0,0,.16);
+    }
+
+    html { scroll-behavior: smooth }
+    body { font-family: var(--font-body); background: var(--warm-white); color: var(--text-primary); font-size: 14px; line-height: 1.6; overflow-x: hidden }
+
+    ::-webkit-scrollbar { width: 6px }
+    ::-webkit-scrollbar-track { background: var(--warm-white) }
+    ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 32px }
+
+    /* ─── BUTTONS ─── */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: none; cursor: pointer; font-family: var(--font-body); font-weight: 500; transition: all .15s; border-radius: var(--r-md); white-space: nowrap }
+    .btn-sm { height: 34px; padding: 0 14px; font-size: 12px }
+    .btn-md { height: 42px; padding: 0 20px; font-size: 13px }
+    .btn-lg { height: 48px; padding: 0 28px; font-size: 14px }
+    .btn-navy { background: var(--navy); color: #fff }
+    .btn-navy:hover { background: var(--navy2) }
+    .btn-amber { background: var(--amber); color: var(--navy); font-weight: 600 }
+    .btn-amber:hover { background: var(--amber2) }
+    .btn-ghost-white { background: transparent; border: 1px solid rgba(247,246,242,.35); color: #fff }
+    .btn-ghost-white:hover { background: rgba(255,255,255,.1) }
+
+    /* ─── BADGES ─── */
+    .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: var(--r-sm) }
+    .badge-green { background: var(--emerald); color: #fff }
+    .badge-amber { background: var(--amber); color: var(--navy) }
+    .badge-outline-green { background: var(--emerald2); color: var(--emerald3); border: 1px solid var(--emerald) }
+
+    /* ─── NAVBAR ─── */
+    #navbar { background: var(--navy); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,.06) }
+    .nav-inner { height: 62px; display: flex; align-items: center; gap: 0 }
+    .logo { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--warm-white); letter-spacing: -.5px; margin-right: 32px; white-space: nowrap; text-decoration: none }
+    .logo span { color: var(--amber) }
+    .logo small { font-size: 11px; font-weight: 400; color: rgba(247,246,242,.4); margin-left: 2px }
+    .nav-links { display: flex; align-items: center; gap: 2px; flex: 1 }
+    .nav-link { display: flex; align-items: center; gap: 5px; color: rgba(247,246,242,.72); font-size: 13px; font-weight: 500; padding: 8px 14px; border-radius: var(--r-md); cursor: pointer; border: none; background: none; transition: all .15s; white-space: nowrap; text-decoration: none }
+    .nav-link:hover, .nav-link.active { color: var(--warm-white); background: rgba(255,255,255,.1) }
+    .nav-badge { background: var(--emerald); color: #fff; font-size: 9px; padding: 1px 5px; border-radius: 3px; font-weight: 700; letter-spacing: .3px }
+    .nav-right { display: flex; align-items: center; gap: 8px; margin-left: 16px }
+
+    /* ─── BREADCRUMB ─── */
+    .breadcrumb { padding: 14px 0; font-family: var(--font-body); font-size: 13px; font-weight: 400; color: var(--text-muted) }
+    .breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color .12s }
+    .breadcrumb a:hover { color: var(--text-primary) }
+    .breadcrumb .sep { margin: 0 8px; opacity: .5 }
+
+    /* ─── HERO ─── */
+    .hero-image { width: 100%; height: 360px; border-radius: var(--r-xl); overflow: hidden; position: relative; background: #ddd }
+    .hero-image img { width: 100%; height: 100%; object-fit: cover }
+    .hero-badges { position: absolute; top: 16px; left: 16px; display: flex; gap: 8px; flex-wrap: wrap }
+    .hero-badges .badge { font-size: 11px; padding: 4px 10px; backdrop-filter: blur(4px) }
+    .hero-title { font-family: var(--font-display); font-weight: 600; font-size: 28px; color: var(--navy); margin-top: 20px }
+    .hero-location { font-family: var(--font-body); font-weight: 400; font-size: 15px; color: var(--text-secondary); margin-top: 4px }
+
+    /* ─── SEBI COMPLIANCE BOX ─── */
+    .sebi-box { background: var(--amber5); border: 1.5px solid var(--amber); border-radius: var(--r-lg); padding: 20px 24px; margin-top: 20px; display: flex; gap: 16px; align-items: flex-start }
+    .sebi-box-icon { font-size: 28px; flex-shrink: 0; line-height: 1 }
+    .sebi-box-title { font-family: var(--font-display); font-weight: 500; font-size: 14px; color: var(--navy); margin-bottom: 6px }
+    .sebi-box-text { font-family: var(--font-body); font-weight: 400; font-size: 13px; color: #6B4E1A; line-height: 1.7 }
+
+    /* ─── KEY METRICS ─── */
+    .metrics-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 24px 0 }
+    .metric-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 20px; text-align: center }
+    .metric-value { font-family: var(--font-display); font-weight: 700; font-size: 24px; color: var(--navy) }
+    .metric-label { font-family: var(--font-body); font-weight: 400; font-size: 12px; color: var(--text-muted); margin-top: 4px }
+    .mini-progress { width: 80%; height: 6px; background: var(--border); border-radius: 3px; margin: 10px auto 0; overflow: hidden }
+    .mini-progress-fill { height: 100%; background: var(--emerald); border-radius: 3px; transition: width .8s ease }
+
+    /* ─── TWO-COLUMN LAYOUT ─── */
+    .detail-layout { display: grid; grid-template-columns: 1fr 360px; gap: 32px; padding: 0 0 48px }
+    .detail-left { min-width: 0 }
+    .detail-right { position: sticky; top: 90px; align-self: start }
+
+    /* ─── CONTENT SECTIONS ─── */
+    .section-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 24px; margin-bottom: 20px }
+    .section-card-title { font-family: var(--font-display); font-weight: 600; font-size: 18px; color: var(--navy); margin-bottom: 16px }
+
+    /* Property Overview */
+    .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin-bottom: 16px }
+    .detail-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border) }
+    .detail-item-label { font-size: 13px; color: var(--text-muted) }
+    .detail-item-value { font-size: 13px; font-weight: 500; color: var(--text-primary) }
+    .amenities-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; margin-bottom: 16px }
+    .amenity-tag { font-size: 12px; padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border); background: var(--warm-white); color: var(--text-primary) }
+    .prop-desc { font-size: 14px; line-height: 1.7; color: var(--text-secondary); margin-top: 12px }
+
+    /* SPV Structure */
+    .spv-grid { display: grid; gap: 10px }
+    .spv-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border) }
+    .spv-row-label { font-size: 13px; color: var(--text-muted) }
+    .spv-row-value { font-size: 13px; font-weight: 500; color: var(--text-primary); text-align: right; max-width: 60% }
+    .spv-note { font-size: 13px; color: var(--text-secondary); line-height: 1.7; margin-top: 14px; padding: 12px 16px; background: var(--warm-white); border-radius: var(--r-md) }
+
+    /* Tables */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 13px }
+    .data-table th { background: var(--navy); color: #fff; text-align: left; padding: 10px 14px; font-weight: 500; font-family: var(--font-body) }
+    .data-table th:first-child { border-radius: var(--r-md) 0 0 0 }
+    .data-table th:last-child { border-radius: 0 var(--r-md) 0 0 }
+    .data-table td { padding: 10px 14px; border-bottom: 1px solid var(--border) }
+    .data-table tr:nth-child(even) { background: var(--warm-white) }
+    .data-table .note { font-size: 11px; color: var(--text-muted); margin-top: 10px; font-style: italic }
+
+    /* Documents */
+    .doc-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--r-lg); transition: border-color .15s; margin-bottom: 8px }
+    .doc-item:hover { border-color: var(--blue) }
+    .doc-icon { width: 40px; height: 40px; border-radius: var(--r-md); background: var(--red2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px }
+    .doc-info { flex: 1 }
+    .doc-name { font-size: 13px; font-weight: 500; color: var(--text-primary) }
+    .doc-meta { font-size: 11px; color: var(--text-muted) }
+    .doc-download { font-size: 12px; font-weight: 500; color: var(--blue); text-decoration: none; white-space: nowrap }
+    .doc-download:hover { text-decoration: underline }
+
+    /* Trust Signals */
+    .trust-row { display: flex; gap: 16px; flex-wrap: wrap }
+    .trust-badge { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--border); border-radius: var(--r-md); font-size: 13px; font-weight: 500 }
+    .trust-badge.emerald { color: var(--emerald3); border-color: var(--emerald); background: var(--emerald2) }
+    .trust-badge.amber { color: #92400E; border-color: var(--amber); background: var(--amber5) }
+    .trust-badge.blue { color: var(--blue3); border-color: var(--blue); background: var(--blue2) }
+    .trust-badge.navy { color: var(--white); border-color: var(--navy); background: var(--navy) }
+
+    /* ─── INVESTMENT CALCULATOR ─── */
+    .calc-card { border: 1px solid var(--border); border-radius: var(--r-xl); overflow: hidden; background: var(--white); box-shadow: var(--shadow-md) }
+    .calc-header { background: linear-gradient(135deg, var(--amber5), var(--amber4)); padding: 20px; border-bottom: 1.5px solid var(--amber); display: flex; align-items: center; justify-content: space-between }
+    .calc-header-title { font-family: var(--font-display); font-weight: 600; font-size: 16px; color: #412402 }
+    .calc-sebi { font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: var(--r-sm); background: var(--amber); color: var(--navy) }
+    .calc-body { padding: 20px }
+    .calc-amount { font-family: var(--font-display); font-weight: 700; font-size: 28px; color: #B45309; text-align: center; margin-bottom: 16px }
+    .calc-slider { width: 100%; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 3px; background: var(--border); outline: none; cursor: pointer }
+    .calc-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--amber); border: 3px solid var(--white); box-shadow: 0 2px 6px rgba(0,0,0,.2); cursor: pointer }
+    .calc-slider::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--amber); border: 3px solid var(--white); box-shadow: 0 2px 6px rgba(0,0,0,.2); cursor: pointer }
+    .calc-range-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-top: 6px }
+    .calc-results { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 16px }
+    .calc-result-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dotted var(--border); font-size: 14px }
+    .calc-result-row:last-child { border-bottom: none }
+    .calc-result-label { color: var(--text-secondary) }
+    .calc-result-value { font-family: var(--font-display); font-weight: 600; color: var(--navy) }
+    .calc-invest-btn { width: 100%; margin-top: 20px; height: 52px; font-size: 15px; font-weight: 600; border-radius: var(--r-lg) }
+    .calc-note { text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 10px }
+
+    /* ─── FOOTER ─── */
+    footer { background: var(--navy3); color: rgba(247,246,242,.75); padding: 48px 0 0 }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,.1) }
+    .footer-brand .logo { font-size: 18px; display: block; margin-bottom: 14px }
+    .footer-tagline { font-size: 13px; line-height: 1.7; color: rgba(247,246,242,.55); margin-bottom: 20px; max-width: 280px }
+    .footer-socials { display: flex; gap: 8px }
+    .social-btn { width: 34px; height: 34px; border-radius: var(--r-md); background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .12s; border: none }
+    .social-btn:hover { background: rgba(255,255,255,.16) }
+    .footer-col h4 { font-size: 12px; font-weight: 700; color: rgba(247,246,242,.45); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 14px }
+    .footer-link { display: block; font-size: 13px; color: rgba(247,246,242,.65); text-decoration: none; margin-bottom: 8px; transition: color .12s; cursor: pointer }
+    .footer-link:hover { color: var(--warm-white) }
+    .footer-bottom { padding: 16px 0; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: rgba(247,246,242,.35) }
+    .footer-bottom a { color: rgba(247,246,242,.35); text-decoration: none; margin-left: 20px; transition: color .12s }
+    .footer-bottom a:hover { color: rgba(247,246,242,.6) }
+    .compliance-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px }
+    .compliance-badge { font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: var(--r-sm); border: 1px solid rgba(247,246,242,.15); color: rgba(247,246,242,.5) }
+
+    /* ─── MOBILE BOTTOM NAV ─── */
+    .mob-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--white); border-top: 1px solid var(--border); z-index: 2000; box-shadow: 0 -2px 10px rgba(0,0,0,.04) }
+    .mob-nav-inner { display: flex; justify-content: space-around; padding: 8px 0 env(safe-area-inset-bottom) }
+    .mob-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; font-weight: 500; color: var(--text-muted); text-decoration: none; flex: 1 }
+    .mob-item.active { color: var(--navy) }
+    .mob-item.active-amber { color: var(--amber) }
+    .mob-item svg { stroke: currentColor; width: 24px; height: 24px }
+
+    /* ─── MOBILE STICKY CTA ─── */
+    .mobile-sticky-cta { display: none; position: fixed; bottom: 60px; left: 0; right: 0; background: var(--white); border-top: 1px solid var(--border); padding: 12px 16px; z-index: 2001; box-shadow: 0 -4px 12px rgba(0,0,0,.08) }
+    .mobile-sticky-cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1280px; margin: 0 auto }
+    .mobile-sticky-amount { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--navy) }
+    .mobile-sticky-cta .btn { flex-shrink: 0 }
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width:960px) {
+      body { padding-bottom: 120px }
+      .mob-nav { display: block }
+      .mobile-sticky-cta { display: block }
+      .nav-links { display: none }
+      .nav-right { display: none }
+      .detail-layout { grid-template-columns: 1fr }
+      .detail-right { position: static }
+      .container { padding: 0 16px }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center }
+    }
+    @media(max-width:640px) {
+      .metrics-row { grid-template-columns: 1fr 1fr }
+      .hero-image { height: 220px }
+      .section-card { padding: 16px }
+      .hero-title { font-size: 22px }
+      .details-grid { grid-template-columns: 1fr }
+      .trust-row { flex-direction: column }
+      .data-table { font-size: 12px }
+      .data-table th, .data-table td { padding: 8px 10px }
+      .footer-grid { grid-template-columns: 1fr }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════ NAVBAR ═══════════ -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a class="logo" href="index.html">real<span>coordinator</span><small>.com</small></a>
+      <div class="nav-links">
+        <a class="nav-link" href="search.html">Buy</a>
+        <a class="nav-link" href="search.html">Rent</a>
+        <a class="nav-link active" href="invest.html">Invest <span class="nav-badge">BrickShare</span></a>
+        <a class="nav-link" href="index.html">Sell</a>
+        <a class="nav-link" href="agent-profile.html">Agents</a>
+      </div>
+      <div class="nav-right">
+        <button class="btn btn-md btn-ghost-white">Login</button>
+        <button class="btn btn-md btn-amber">Post Property Free</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════ BREADCRUMB ═══════════ -->
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="invest.html">BrickShare</a>
+      <span class="sep">&rsaquo;</span>
+      <span id="breadcrumb-name">Whitefield Residency</span>
+    </div>
+  </div>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <div class="container">
+    <div class="hero-image" id="hero-image">
+      <img id="hero-img" src="images/building_1_1773938705557.png" alt="Property image">
+      <div class="hero-badges" id="hero-badges">
+        <span class="badge badge-green" id="badge-status">&#9679; Live</span>
+        <span class="badge badge-outline-green">Legally Verified &#10003;</span>
+        <span class="badge badge-amber" id="badge-grade">Grade A</span>
+      </div>
+    </div>
+    <h1 class="hero-title" id="hero-title">Whitefield Residency</h1>
+    <p class="hero-location" id="hero-location">Whitefield, Bangalore</p>
+
+    <!-- ═══════════ SEBI COMPLIANCE BOX ═══════════ -->
+    <div class="sebi-box">
+      <div class="sebi-box-icon">&#9878;&#65039;</div>
+      <div>
+        <div class="sebi-box-title">SEBI-Compliant Investment Structure</div>
+        <div class="sebi-box-text">Each property is held in a separate SPV (Private Limited Company) under Companies Act 2013. Maximum 199 investors per property. Your shares represent legal ownership. Platform co-invests 20-30% in every property.</div>
+      </div>
+    </div>
+
+    <!-- ═══════════ KEY METRICS ═══════════ -->
+    <div class="metrics-row" id="metrics-row">
+      <div class="metric-card">
+        <div class="metric-value" id="metric-funded">78% Funded</div>
+        <div class="metric-label">Funding Progress</div>
+        <div class="mini-progress"><div class="mini-progress-fill" id="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value" id="metric-yield">8.2% p.a.</div>
+        <div class="metric-label">Rental Yield</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value" id="metric-irr">18% (5yr)</div>
+        <div class="metric-label">Target IRR</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value" id="metric-min">&#8377;50,000</div>
+        <div class="metric-label">Min Investment</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ TWO-COLUMN LAYOUT ═══════════ -->
+  <div class="container">
+    <div class="detail-layout">
+
+      <!-- LEFT COLUMN -->
+      <div class="detail-left">
+
+        <!-- Section A: Property Overview -->
+        <div class="section-card">
+          <div class="section-card-title">Property Overview</div>
+          <div class="details-grid" id="details-grid">
+            <div class="detail-item"><span class="detail-item-label">Built Year</span><span class="detail-item-value" id="det-year">2023</span></div>
+            <div class="detail-item"><span class="detail-item-label">Carpet Area</span><span class="detail-item-value" id="det-area">1,450 sqft</span></div>
+            <div class="detail-item"><span class="detail-item-label">Configuration</span><span class="detail-item-value" id="det-config">3BHK</span></div>
+            <div class="detail-item"><span class="detail-item-label">Furnishing</span><span class="detail-item-value" id="det-furnishing">Semi-Furnished</span></div>
+            <div class="detail-item"><span class="detail-item-label">Floor</span><span class="detail-item-value" id="det-floor">8th of 14</span></div>
+            <div class="detail-item"><span class="detail-item-label">Parking</span><span class="detail-item-value" id="det-parking">1 Covered</span></div>
+          </div>
+          <div class="section-card-title" style="font-size:15px; margin-top:8px">Amenities</div>
+          <div class="amenities-list" id="amenities-list"></div>
+          <p class="prop-desc" id="prop-desc">Premium 3BHK apartment in the heart of Whitefield IT corridor...</p>
+        </div>
+
+        <!-- Section B: SPV & Legal Structure -->
+        <div class="section-card">
+          <div class="section-card-title">SPV &amp; Legal Structure</div>
+          <div class="spv-grid">
+            <div class="spv-row"><span class="spv-row-label">SPV Name</span><span class="spv-row-value" id="spv-name">Whitefield Residency SPV Pvt Ltd</span></div>
+            <div class="spv-row"><span class="spv-row-label">CIN</span><span class="spv-row-value" id="spv-cin">U70100KA2025PTC123456</span></div>
+            <div class="spv-row"><span class="spv-row-label">Registered Address</span><span class="spv-row-value" id="spv-address">123, Whitefield Main Road, Bangalore 560066</span></div>
+            <div class="spv-row"><span class="spv-row-label">Platform Stake</span><span class="spv-row-value" id="spv-stake">25%</span></div>
+          </div>
+          <div class="spv-note">Each property is held by a separate SPV under the Companies Act 2013, providing legal protection to all investors. Platform holds equity alongside you &mdash; we invest alongside you.</div>
+        </div>
+
+        <!-- Section C: Financial Projections -->
+        <div class="section-card">
+          <div class="section-card-title">Financial Projections</div>
+          <table class="data-table" id="projection-table">
+            <thead>
+              <tr><th>Scenario</th><th>Year 1</th><th>Year 3</th><th>Year 5</th></tr>
+            </thead>
+            <tbody id="projection-body"></tbody>
+          </table>
+          <p class="note" style="font-size:11px; color:var(--text-muted); margin-top:10px; font-style:italic">Based on &#8377;1L investment. Projections based on historical market data. Actual returns may vary.</p>
+        </div>
+
+        <!-- Section D: Fee Structure -->
+        <div class="section-card">
+          <div class="section-card-title">Fee Structure</div>
+          <table class="data-table">
+            <thead>
+              <tr><th>Fee Type</th><th>Rate</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Platform Acquisition Fee</td><td>2.5% (one-time)</td></tr>
+              <tr><td>Annual Management Fee</td><td>1.5% of asset value</td></tr>
+              <tr><td>Performance Fee</td><td>20% above 8% annual hurdle</td></tr>
+              <tr><td>Exit Fee</td><td>1% on sale proceeds</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Section E: Documents -->
+        <div class="section-card">
+          <div class="section-card-title">Documents</div>
+          <div class="doc-item">
+            <div class="doc-icon">&#128196;</div>
+            <div class="doc-info"><div class="doc-name">Investment Thesis</div><div class="doc-meta">PDF &middot; 2.4 MB</div></div>
+            <a href="#" class="doc-download" onclick="return false">Download</a>
+          </div>
+          <div class="doc-item">
+            <div class="doc-icon">&#128196;</div>
+            <div class="doc-info"><div class="doc-name">Property Valuation Report</div><div class="doc-meta">PDF &middot; 1.8 MB</div></div>
+            <a href="#" class="doc-download" onclick="return false">Download</a>
+          </div>
+          <div class="doc-item">
+            <div class="doc-icon">&#128196;</div>
+            <div class="doc-info"><div class="doc-name">SPV Incorporation Certificate</div><div class="doc-meta">PDF &middot; 340 KB</div></div>
+            <a href="#" class="doc-download" onclick="return false">Download</a>
+          </div>
+          <div class="doc-item">
+            <div class="doc-icon">&#128196;</div>
+            <div class="doc-info"><div class="doc-name">Title Search Report</div><div class="doc-meta">PDF &middot; 1.2 MB</div></div>
+            <a href="#" class="doc-download" onclick="return false">Download</a>
+          </div>
+          <div class="doc-item">
+            <div class="doc-icon">&#128196;</div>
+            <div class="doc-info"><div class="doc-name">Private Placement Memorandum</div><div class="doc-meta">PDF &middot; 3.1 MB</div></div>
+            <a href="#" class="doc-download" onclick="return false">Download</a>
+          </div>
+        </div>
+
+        <!-- Section F: Trust Signals -->
+        <div class="section-card">
+          <div class="section-card-title">Trust &amp; Verification</div>
+          <div class="trust-row">
+            <div class="trust-badge emerald">&#10003; Legally Verified</div>
+            <div class="trust-badge amber">&#10003; SEBI Compliant</div>
+            <div class="trust-badge blue">&#10003; KYC Verified</div>
+            <div class="trust-badge navy">&#10003; Escrow Protected</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN — Investment Calculator -->
+      <div class="detail-right">
+        <div class="calc-card">
+          <div class="calc-header">
+            <span class="calc-header-title">Investment Calculator</span>
+            <span class="calc-sebi">SEBI Compliant</span>
+          </div>
+          <div class="calc-body">
+            <div class="calc-amount" id="calc-amount">&#8377;1,00,000</div>
+            <input type="range" class="calc-slider" id="calc-slider" min="50000" max="2500000" step="10000" value="100000">
+            <div class="calc-range-labels">
+              <span>&#8377;50K</span>
+              <span>&#8377;25L</span>
+            </div>
+            <div class="calc-results">
+              <div class="calc-result-row">
+                <span class="calc-result-label">You will own</span>
+                <span class="calc-result-value" id="calc-ownership">1.25%</span>
+              </div>
+              <div class="calc-result-row">
+                <span class="calc-result-label">Quarterly dividend</span>
+                <span class="calc-result-value" id="calc-dividend">&#8377;2,050</span>
+              </div>
+              <div class="calc-result-row">
+                <span class="calc-result-label">5-year return (moderate)</span>
+                <span class="calc-result-value" id="calc-return">&#8377;4,12,000</span>
+              </div>
+            </div>
+            <button class="btn btn-amber calc-invest-btn" id="calc-invest-btn">Invest &#8377;1,00,000 &rarr;</button>
+            <div class="calc-note">Min &#8377;50,000 &middot; Max 199 investors</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">real<span>coordinator</span><small>.com</small></a>
+          <p class="footer-tagline">India's most trusted real estate platform. Buy, Rent, Invest, and Sell &mdash; legally verified, all in one place.</p>
+          <div class="compliance-badges">
+            <span class="compliance-badge">SEBI Compliant</span>
+            <span class="compliance-badge">RERA Registered</span>
+            <span class="compliance-badge">KYC Verified</span>
+            <span class="compliance-badge">RBI Guidelines</span>
+          </div>
+          <div class="footer-socials" style="margin-top:16px">
+            <button class="social-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(247,246,242,.65)"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></button>
+            <button class="social-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(247,246,242,.65)" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></button>
+            <button class="social-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(247,246,242,.65)"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#0C1829"/></svg></button>
+            <button class="social-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(247,246,242,.65)" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></button>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>For Buyers</h4>
+          <a class="footer-link" href="search.html">Buy residential</a>
+          <a class="footer-link" href="search.html">Buy commercial</a>
+          <a class="footer-link" href="search.html">Plots &amp; Land</a>
+          <a class="footer-link" href="search.html">New projects</a>
+          <a class="footer-link" href="#">EMI calculator</a>
+          <a class="footer-link" href="#">Home loan</a>
+        </div>
+        <div class="footer-col">
+          <h4>For Investors</h4>
+          <a class="footer-link" href="#">BrickShare</a>
+          <a class="footer-link" href="#">How it works</a>
+          <a class="footer-link" href="#">SEBI compliance</a>
+          <a class="footer-link" href="#">My portfolio</a>
+          <a class="footer-link" href="#">Returns calculator</a>
+          <a class="footer-link" href="#">NRI investing</a>
+        </div>
+        <div class="footer-col">
+          <h4>For Agents</h4>
+          <a class="footer-link" href="#">Post a property</a>
+          <a class="footer-link" href="agent-subscription.html">Agent subscriptions</a>
+          <a class="footer-link" href="agent-dashboard.html">Agent dashboard</a>
+          <a class="footer-link" href="#">Builder / Developer</a>
+          <a class="footer-link" href="#">Marketing packages</a>
+          <a class="footer-link" href="#">Agent training</a>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a class="footer-link" href="#">Legal verification</a>
+          <a class="footer-link" href="#">Loan marketplace</a>
+          <a class="footer-link" href="#">Property marketing</a>
+          <a class="footer-link" href="#">Title search</a>
+          <a class="footer-link" href="#">Valuation report</a>
+          <a class="footer-link" href="#">Plan approvals</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 realcoordinator.com &mdash; All rights reserved</span>
+        <div>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Refund Policy</a>
+          <a href="#">Grievance Officer</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════ MOBILE BOTTOM NAV ═══════════ -->
+  <div class="mob-nav">
+    <div class="mob-nav-inner">
+      <a href="index.html" class="mob-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Home
+      </a>
+      <a href="search.html" class="mob-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Search
+      </a>
+      <a href="invest.html" class="mob-item active-amber">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        Invest
+      </a>
+      <a href="#" class="mob-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        Loans
+      </a>
+      <a href="agent-profile.html" class="mob-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Account
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══════════ MOBILE STICKY CTA ═══════════ -->
+  <div class="mobile-sticky-cta" id="mobile-sticky-cta">
+    <div class="mobile-sticky-cta-inner">
+      <span class="mobile-sticky-amount" id="mobile-cta-amount">&#8377;1,00,000</span>
+      <button class="btn btn-md btn-amber" id="mobile-cta-btn">Invest Now &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ═══════════ JAVASCRIPT ═══════════ -->
+  <script>
+    /* ─── PROPERTY DATA ─── */
+    const properties = {
+      1: {
+        title: 'Whitefield Residency',
+        city: 'Bangalore', area: 'Whitefield', type: 'Apartment', config: '3BHK', grade: 'A',
+        image: 'images/building_1_1773938705557.png',
+        fundedPct: 78, fundedAmount: 6200000, totalAmount: 8000000, daysLeft: 9,
+        yield: 8.2, irr: 18, investors: 77, minInvest: 50000, status: 'live',
+        carpetArea: 1450, yearBuilt: 2023, floor: '8th of 14', furnishing: 'Semi-Furnished', parking: '1 Covered',
+        amenities: ['24x7 Security','Club House','Swimming Pool','Gym','Power Backup','Lift','Children Play Area','Jogging Track'],
+        spvName: 'Whitefield Residency SPV Pvt Ltd', cin: 'U70100KA2025PTC123456',
+        regAddress: '123, Whitefield Main Road, Bangalore 560066', platformStake: 25,
+        description: 'Premium 3BHK apartment in the heart of Whitefield IT corridor. Located near major IT parks including ITPL, Prestige Tech Park, and Embassy Tech Village. Excellent connectivity via metro and outer ring road. The property features modern amenities, 24x7 security, and is surrounded by schools, hospitals, and shopping centres. Ideal for tech professionals and families seeking a premium lifestyle.',
+        scenarios: { conservative: [56000, 182000, 320000], moderate: [62000, 212000, 412000], optimistic: [71000, 256000, 515000] }
+      },
+      2: {
+        title: 'Jubilee Hills Villa',
+        city: 'Hyderabad', area: 'Jubilee Hills', type: 'Villa', config: '4BHK', grade: 'A',
+        image: 'images/building_2_1773938720806.png',
+        fundedPct: 23, fundedAmount: 3450000, totalAmount: 15000000, daysLeft: 28,
+        yield: 9.1, irr: 22, investors: 18, minInvest: 50000, status: 'live',
+        carpetArea: 2800, yearBuilt: 2024, floor: 'Independent', furnishing: 'Unfurnished', parking: '2 Covered',
+        amenities: ['Gated Community','Garden','Swimming Pool','Club House','Power Backup','Security'],
+        spvName: 'Jubilee Hills Villa SPV Pvt Ltd', cin: 'U70100TG2025PTC234567',
+        regAddress: '45, Jubilee Hills Road No. 10, Hyderabad 500033', platformStake: 30,
+        description: 'Luxurious independent villa in Hyderabad\'s most prestigious neighbourhood. Spread across 2,800 sqft of carpet area, this villa offers unmatched privacy and elegance. Located in the heart of Jubilee Hills with proximity to GacchiBowli financial district, international schools, and five-star hotels. A rare opportunity to co-own a trophy asset in one of India\'s fastest-growing cities.',
+        scenarios: { conservative: [64000, 210000, 380000], moderate: [72000, 248000, 485000], optimistic: [85000, 302000, 620000] }
+      },
+      3: {
+        title: 'Bandra Heights',
+        city: 'Mumbai', area: 'Bandra West', type: 'Apartment', config: '2BHK', grade: 'A+',
+        image: 'images/building_3_1773938738480.png',
+        fundedPct: 100, fundedAmount: 12000000, totalAmount: 12000000, daysLeft: 0,
+        yield: 7.8, irr: 16, investors: 142, minInvest: 50000, status: 'funded',
+        carpetArea: 950, yearBuilt: 2022, floor: '12th of 20', furnishing: 'Fully Furnished', parking: '1 Covered',
+        amenities: ['24x7 Security','Club House','Swimming Pool','Gym','Concierge','Sea View','Power Backup','Lift'],
+        spvName: 'Bandra Heights SPV Pvt Ltd', cin: 'U70100MH2024PTC345678',
+        regAddress: '78, Hill Road, Bandra West, Mumbai 400050', platformStake: 20,
+        description: 'Stunning 2BHK apartment in Bandra West with partial sea views. Located in one of Mumbai\'s most sought-after localities, this fully furnished apartment offers premium living with world-class amenities. Walking distance to Bandstand Promenade, Linking Road shopping, and Carter Road. Excellent rental demand from professionals and expats.',
+        scenarios: { conservative: [52000, 168000, 295000], moderate: [58000, 196000, 380000], optimistic: [66000, 238000, 475000] }
+      },
+      4: {
+        title: 'Hinjewadi Tech Park',
+        city: 'Pune', area: 'Hinjewadi', type: 'Commercial', config: 'Office Space', grade: 'A',
+        image: 'images/exterior_main_1773940429243.png',
+        fundedPct: 55, fundedAmount: 5500000, totalAmount: 10000000, daysLeft: 18,
+        yield: 8.8, irr: 20, investors: 64, minInvest: 50000, status: 'live',
+        carpetArea: 2200, yearBuilt: 2024, floor: '3rd of 8', furnishing: 'Warm Shell', parking: '4 Covered',
+        amenities: ['24x7 Security','Conference Rooms','High-Speed Lift','Power Backup','Cafeteria','Visitor Parking','Fire Safety','EV Charging'],
+        spvName: 'Hinjewadi Tech Park SPV Pvt Ltd', cin: 'U70100PN2025PTC456789',
+        regAddress: '201, IT Park Road, Hinjewadi Phase 1, Pune 411057', platformStake: 25,
+        description: 'Grade A commercial office space in the heart of Pune\'s IT hub. Pre-leased to a Fortune 500 company with a 5-year lock-in period. Hinjewadi houses over 200 IT companies and offers exceptional rental demand. The property features modern infrastructure, ample parking, and is well-connected via the upcoming metro line.',
+        scenarios: { conservative: [60000, 198000, 355000], moderate: [68000, 232000, 450000], optimistic: [78000, 280000, 565000] }
+      },
+      5: {
+        title: 'Koramangala Corner',
+        city: 'Bangalore', area: 'Koramangala', type: 'Apartment', config: '2BHK', grade: 'A',
+        image: 'images/interior_living_1773940410730.png',
+        fundedPct: 91, fundedAmount: 6370000, totalAmount: 7000000, daysLeft: 4,
+        yield: 8.5, irr: 19, investors: 112, minInvest: 50000, status: 'live',
+        carpetArea: 1100, yearBuilt: 2023, floor: '5th of 10', furnishing: 'Semi-Furnished', parking: '1 Covered',
+        amenities: ['24x7 Security','Gym','Power Backup','Lift','Children Play Area','Rooftop Garden'],
+        spvName: 'Koramangala Corner SPV Pvt Ltd', cin: 'U70100KA2025PTC567890',
+        regAddress: '56, 80 Feet Road, Koramangala 4th Block, Bangalore 560034', platformStake: 25,
+        description: 'Well-located 2BHK apartment in Koramangala, Bangalore\'s startup hub. Surrounded by top restaurants, cafes, and co-working spaces. Excellent connectivity to HSR Layout, Indiranagar, and Electronic City. Strong rental demand from young professionals and startup founders. The property offers modern amenities and a vibrant neighbourhood lifestyle.',
+        scenarios: { conservative: [58000, 190000, 340000], moderate: [65000, 224000, 435000], optimistic: [74000, 268000, 545000] }
+      },
+      6: {
+        title: 'Powai Lakeside',
+        city: 'Mumbai', area: 'Powai', type: 'Apartment', config: '3BHK', grade: 'A',
+        image: 'images/interior_kitchen_1773940370759.png',
+        fundedPct: 100, fundedAmount: 18000000, totalAmount: 18000000, daysLeft: 0,
+        yield: 7.5, irr: 15, investors: 199, minInvest: 50000, status: 'funded',
+        carpetArea: 1350, yearBuilt: 2021, floor: '15th of 22', furnishing: 'Fully Furnished', parking: '1 Covered',
+        amenities: ['Lake View','24x7 Security','Club House','Swimming Pool','Gym','Power Backup','Lift','Jogging Track'],
+        spvName: 'Powai Lakeside SPV Pvt Ltd', cin: 'U70100MH2024PTC678901',
+        regAddress: '12, Hiranandani Gardens, Powai, Mumbai 400076', platformStake: 22,
+        description: 'Beautiful 3BHK apartment with lake views in Powai\'s premium Hiranandani Gardens. Fully furnished with modern interiors, this property offers a serene living experience amidst lush greenery. Close to IIT Bombay, top MNCs, and international schools. Powai has emerged as Mumbai\'s preferred residential and commercial hub with excellent infrastructure.',
+        scenarios: { conservative: [50000, 162000, 280000], moderate: [56000, 190000, 365000], optimistic: [64000, 228000, 455000] }
+      }
+    };
+
+    /* ─── HELPERS ─── */
+    function formatINR(n) {
+      n = Math.round(n);
+      const s = n.toString();
+      let result = '';
+      const len = s.length;
+      if (len <= 3) return '\u20B9' + s;
+      result = s.substring(len - 3);
+      let remaining = s.substring(0, len - 3);
+      while (remaining.length > 2) {
+        result = remaining.substring(remaining.length - 2) + ',' + result;
+        remaining = remaining.substring(0, remaining.length - 2);
+      }
+      if (remaining.length > 0) result = remaining + ',' + result;
+      return '\u20B9' + result;
+    }
+
+    function formatNum(n) {
+      return n.toLocaleString('en-IN');
+    }
+
+    /* ─── PAGE INIT ─── */
+    let currentProperty = null;
+
+    function getPropertyId() {
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get('id')) || 1;
+      return properties[id] ? id : 1;
+    }
+
+    function populatePage(prop) {
+      currentProperty = prop;
+
+      // Breadcrumb
+      document.getElementById('breadcrumb-name').textContent = prop.title;
+
+      // Hero
+      document.getElementById('hero-img').src = prop.image;
+      document.getElementById('hero-img').alt = prop.title;
+      document.getElementById('hero-title').textContent = prop.title;
+      document.getElementById('hero-location').textContent = prop.area + ', ' + prop.city;
+
+      // Badges
+      const statusBadge = document.getElementById('badge-status');
+      if (prop.status === 'funded') {
+        statusBadge.className = 'badge badge-amber';
+        statusBadge.innerHTML = '&#10003; Fully Funded';
+      } else {
+        statusBadge.className = 'badge badge-green';
+        statusBadge.innerHTML = '&#9679; Live';
+      }
+      document.getElementById('badge-grade').textContent = 'Grade ' + prop.grade;
+
+      // Metrics
+      document.getElementById('metric-funded').textContent = prop.fundedPct + '% Funded';
+      document.getElementById('metric-yield').textContent = prop.yield + '% p.a.';
+      document.getElementById('metric-irr').textContent = prop.irr + '% (5yr)';
+      document.getElementById('metric-min').textContent = formatINR(prop.minInvest);
+
+      // Animate progress bar
+      setTimeout(function() {
+        document.getElementById('progress-fill').style.width = prop.fundedPct + '%';
+      }, 200);
+
+      // Property Details
+      document.getElementById('det-year').textContent = prop.yearBuilt;
+      document.getElementById('det-area').textContent = formatNum(prop.carpetArea) + ' sqft';
+      document.getElementById('det-config').textContent = prop.config;
+      document.getElementById('det-furnishing').textContent = prop.furnishing;
+      document.getElementById('det-floor').textContent = prop.floor;
+      document.getElementById('det-parking').textContent = prop.parking;
+
+      // Amenities
+      const amenitiesList = document.getElementById('amenities-list');
+      amenitiesList.innerHTML = '';
+      prop.amenities.forEach(function(a) {
+        const tag = document.createElement('span');
+        tag.className = 'amenity-tag';
+        tag.textContent = a;
+        amenitiesList.appendChild(tag);
+      });
+
+      // Description
+      document.getElementById('prop-desc').textContent = prop.description;
+
+      // SPV
+      document.getElementById('spv-name').textContent = prop.spvName;
+      document.getElementById('spv-cin').textContent = prop.cin;
+      document.getElementById('spv-address').textContent = prop.regAddress;
+      document.getElementById('spv-stake').textContent = prop.platformStake + '%';
+
+      // Financial Projections
+      const tbody = document.getElementById('projection-body');
+      tbody.innerHTML = '';
+      const scenarioNames = { conservative: 'Conservative', moderate: 'Moderate', optimistic: 'Optimistic' };
+      ['conservative', 'moderate', 'optimistic'].forEach(function(key) {
+        const row = document.createElement('tr');
+        const vals = prop.scenarios[key];
+        row.innerHTML = '<td>' + scenarioNames[key] + '</td><td>' + formatINR(vals[0]) + '</td><td>' + formatINR(vals[1]) + '</td><td>' + formatINR(vals[2]) + '</td>';
+        tbody.appendChild(row);
+      });
+
+      // Page title
+      document.title = prop.title + ' — BrickShare Investment | realcoordinator.com';
+    }
+
+    /* ─── CALCULATOR ─── */
+    function initCalculator() {
+      const slider = document.getElementById('calc-slider');
+      slider.min = currentProperty.minInvest;
+      slider.value = 100000;
+      slider.addEventListener('input', function() {
+        updateCalculator(parseInt(this.value));
+      });
+      updateCalculator(100000);
+    }
+
+    function updateCalculator(amount) {
+      const prop = currentProperty;
+
+      // Update amount display
+      document.getElementById('calc-amount').textContent = formatINR(amount);
+
+      // Ownership percentage
+      const ownership = (amount / prop.totalAmount * 100).toFixed(2);
+      document.getElementById('calc-ownership').textContent = ownership + '%';
+
+      // Quarterly dividend
+      const quarterlyDiv = Math.round(amount * prop.yield / 100 / 4);
+      document.getElementById('calc-dividend').textContent = formatINR(quarterlyDiv);
+
+      // 5-year moderate return scaled proportionally from 1L base
+      const baseReturn = prop.scenarios.moderate[2]; // 5yr moderate on 1L
+      const scaledReturn = Math.round(baseReturn * (amount / 100000));
+      document.getElementById('calc-return').textContent = formatINR(scaledReturn);
+
+      // Button text
+      document.getElementById('calc-invest-btn').innerHTML = 'Invest ' + formatINR(amount) + ' &rarr;';
+
+      // Mobile CTA
+      document.getElementById('mobile-cta-amount').textContent = formatINR(amount);
+    }
+
+    /* ─── INIT ─── */
+    (function() {
+      const id = getPropertyId();
+      const prop = properties[id];
+      populatePage(prop);
+      initCalculator();
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Dashboard — Ravi Sharma | realcoordinator.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0F1F3D;--navy2:#1B3566;--navy3:#0C1829;--navy-light:rgba(15,31,61,.06);
+  --amber:#F59E0B;--amber2:#E08E00;--amber4:#FEF3C7;--amber5:#FFFBEB;
+  --emerald:#059669;--emerald2:#D1FAE5;--emerald3:#065F46;
+  --blue:#185FA5;--blue2:#E6F1FB;--blue3:#0C447C;
+  --warm-white:#F7F6F2;--white:#FFFFFF;
+  --surface:#F4F2ED;
+  --text-primary:#1A1A1A;--text-secondary:#4B5563;--text-muted:#9CA3AF;
+  --border:#E8E6DF;--border2:#D1CFC7;
+  --red:#DC2626;--red2:#FEE2E2;--red3:#991B1B;
+  --green-wa:#25D366;
+  --purple:#534AB7;--purple2:#EEEDFE;
+  --coral:#D85A30;--coral2:#FAECE7;
+  --sidebar-w:220px;
+  --topbar-h:58px;
+  --font-d:'Sora',sans-serif;--font-b:'DM Sans',sans-serif;
+  --r-sm:4px;--r-md:8px;--r-lg:12px;--r-xl:16px;--r-2xl:24px;
+  --sh-xs:0 1px 3px rgba(0,0,0,.06);
+  --sh-sm:0 1px 6px rgba(0,0,0,.08);
+  --sh-md:0 4px 16px rgba(0,0,0,.10);
+  --sh-lg:0 8px 32px rgba(0,0,0,.14);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-b);background:var(--surface);color:var(--text-primary);font-size:13px;line-height:1.5;overflow-x:hidden}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* ─── UTILS ─── */
+.flex{display:flex}.fac{align-items:center}.fjb{justify-content:space-between}.fwrap{flex-wrap:wrap}.fcol{flex-direction:column}
+.g4{gap:4px}.g6{gap:6px}.g8{gap:8px}.g10{gap:10px}.g12{gap:12px}.g16{gap:16px}.g20{gap:20px}.g24{gap:24px}
+.w100{width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:none;cursor:pointer;font-family:var(--font-b);font-weight:500;transition:all .14s;border-radius:var(--r-md);white-space:nowrap}
+.btn-xs{height:26px;padding:0 9px;font-size:11px}
+.btn-sm{height:32px;padding:0 13px;font-size:12px}
+.btn-md{height:38px;padding:0 16px;font-size:13px}
+.btn-lg{height:44px;padding:0 22px;font-size:14px;font-weight:600}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy2)}
+.btn-amber{background:var(--amber);color:var(--navy);font-weight:600}.btn-amber:hover{background:var(--amber2)}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text-secondary)}.btn-ghost:hover{border-color:var(--navy);color:var(--navy)}
+.btn-ghost-sm{height:28px;padding:0 10px;font-size:11px;background:transparent;border:1px solid var(--border);border-radius:var(--r-md);color:var(--text-muted);cursor:pointer;transition:all .12s}.btn-ghost-sm:hover{border-color:var(--navy);color:var(--navy)}
+.btn-success{background:var(--emerald);color:#fff}.btn-success:hover{background:#047857}
+.btn-danger{background:var(--red);color:#fff}.btn-danger:hover{background:#b91c1c}
+.btn-wa{background:var(--green-wa);color:#fff}.btn-wa:hover{background:#1DA851}
+.badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px;letter-spacing:.2px;white-space:nowrap}
+.b-green{background:var(--emerald2);color:var(--emerald3);border:1px solid rgba(5,150,105,.2)}
+.b-amber{background:var(--amber4);color:#92400E;border:1px solid rgba(245,158,11,.25)}
+.b-blue{background:var(--blue2);color:var(--blue3);border:1px solid rgba(24,95,165,.2)}
+.b-red{background:var(--red2);color:var(--red3);border:1px solid rgba(220,38,38,.2)}
+.b-navy{background:var(--navy);color:#fff}
+.b-purple{background:var(--purple2);color:var(--purple);border:1px solid rgba(83,74,183,.2)}
+.b-solid-green{background:var(--emerald);color:#fff}
+.b-solid-amber{background:var(--amber);color:var(--navy)}
+.b-solid-red{background:var(--red);color:#fff}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-green{background:var(--emerald)}
+.dot-amber{background:var(--amber)}
+.dot-red{background:var(--red)}
+.dot-blue{background:var(--blue)}
+.dot-muted{background:var(--border2)}
+
+/* ─── LAYOUT SHELL ─── */
+.shell{display:grid;grid-template-columns:var(--sidebar-w) 1fr;grid-template-rows:var(--topbar-h) 1fr;min-height:100vh}
+
+/* ─── SIDEBAR ─── */
+.sidebar{grid-row:1/-1;background:var(--navy);display:flex;flex-direction:column;overflow-y:auto;position:sticky;top:0;height:100vh}
+.sb-logo{padding:0 18px;height:var(--topbar-h);display:flex;align-items:center;border-bottom:1px solid rgba(255,255,255,.07);flex-shrink:0}
+.sb-logo a{font-family:var(--font-d);font-size:17px;font-weight:700;color:var(--warm-white);text-decoration:none;letter-spacing:-.4px}
+.sb-logo a span{color:var(--amber)}
+.sb-logo a small{font-size:9px;font-weight:400;color:rgba(247,246,242,.35);margin-left:1px}
+.sb-agent-card{padding:14px 18px 12px;border-bottom:1px solid rgba(255,255,255,.07);flex-shrink:0}
+.sb-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#B5D4F4,#85B7EB);color:#0C447C;font-family:var(--font-d);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.2);flex-shrink:0}
+.sb-agent-name{font-family:var(--font-d);font-size:13px;font-weight:600;color:#fff}
+.sb-agent-sub{font-size:10px;color:rgba(247,246,242,.5);margin-top:1px}
+.sb-tier{display:inline-flex;align-items:center;gap:3px;background:var(--amber);color:var(--navy);font-size:9px;font-weight:700;padding:2px 7px;border-radius:2px;margin-top:6px;letter-spacing:.3px}
+.sb-nav{flex:1;padding:12px 10px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.sb-section-label{font-size:9px;font-weight:700;color:rgba(247,246,242,.3);text-transform:uppercase;letter-spacing:.8px;padding:10px 8px 5px;margin-top:4px}
+.sb-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--r-md);cursor:pointer;transition:all .13s;color:rgba(247,246,242,.65);font-size:12px;font-weight:500;text-decoration:none;position:relative;border:none;background:none;font-family:var(--font-b);width:100%;text-align:left}
+.sb-item:hover{background:rgba(255,255,255,.1);color:#fff}
+.sb-item.active{background:rgba(245,158,11,.14);color:var(--amber)}
+.sb-item.active svg{color:var(--amber)}
+.sb-item svg{flex-shrink:0;opacity:.65}
+.sb-item.active svg{opacity:1}
+.sb-item-badge{margin-left:auto;background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:1px 6px;border-radius:10px;min-width:18px;text-align:center}
+.sb-item-badge.green{background:var(--emerald)}
+.sb-item-badge.amber{background:var(--amber);color:var(--navy)}
+.sb-footer{padding:12px 18px 16px;border-top:1px solid rgba(255,255,255,.07);flex-shrink:0}
+.sb-footer-links{display:flex;flex-direction:column;gap:4px}
+.sb-footer-link{font-size:11px;color:rgba(247,246,242,.4);cursor:pointer;display:flex;align-items:center;gap:7px;padding:4px 0;transition:color .12s;background:none;border:none;font-family:var(--font-b);text-align:left;width:100%}
+.sb-footer-link:hover{color:rgba(247,246,242,.75)}
+
+/* ─── TOPBAR ─── */
+.topbar{background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:100;box-shadow:var(--sh-xs)}
+.tb-breadcrumb{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-muted)}
+.tb-breadcrumb span{color:var(--text-primary);font-weight:500}
+.tb-right{display:flex;align-items:center;gap:10px}
+.tb-search{height:32px;padding:0 10px 0 32px;border:1px solid var(--border);border-radius:var(--r-lg);font-size:12px;font-family:var(--font-b);color:var(--text-primary);background:var(--warm-white);outline:none;width:200px;transition:all .14s}
+.tb-search:focus{border-color:var(--blue);width:260px;background:#fff}
+.tb-search-wrap{position:relative}
+.tb-search-wrap svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--text-muted);pointer-events:none}
+.tb-icon-btn{width:32px;height:32px;border-radius:var(--r-md);background:var(--warm-white);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);transition:all .13s;position:relative}
+.tb-icon-btn:hover{border-color:var(--navy);color:var(--navy)}
+.tb-notif-dot{position:absolute;top:5px;right:5px;width:7px;height:7px;background:var(--red);border-radius:50%;border:1.5px solid var(--white)}
+.tb-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#B5D4F4,#85B7EB);color:#0C447C;font-family:var(--font-d);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid var(--border)}
+
+/* ─── MAIN CONTENT ─── */
+.main-content{overflow-y:auto;height:calc(100vh - var(--topbar-h));padding:22px 24px 40px}
+
+/* ─── SECTION ─── */
+.section-title{font-family:var(--font-d);font-size:15px;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:8px}
+.section-sub{font-size:12px;color:var(--text-muted);margin-top:2px}
+
+/* ─── STAT CARDS ─── */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.kpi-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);padding:18px 20px;position:relative;overflow:hidden;transition:box-shadow .15s}
+.kpi-card:hover{box-shadow:var(--sh-md)}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--r-xl) var(--r-xl) 0 0}
+.kpi-card.k-amber::before{background:var(--amber)}
+.kpi-card.k-green::before{background:var(--emerald)}
+.kpi-card.k-blue::before{background:var(--blue)}
+.kpi-card.k-navy::before{background:var(--navy)}
+.kpi-card.k-red::before{background:var(--red)}
+.kpi-card.k-purple::before{background:var(--purple)}
+.kpi-icon{width:38px;height:38px;border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.kpi-val{font-family:var(--font-d);font-size:26px;font-weight:700;color:var(--navy);line-height:1;margin-bottom:4px}
+.kpi-label{font-size:11px;color:var(--text-muted);font-weight:500}
+.kpi-trend{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:600;margin-top:6px}
+.trend-up{color:var(--emerald)}.trend-down{color:var(--red)}.trend-same{color:var(--text-muted)}
+.kpi-sparkline{position:absolute;bottom:0;right:0;opacity:.12}
+
+/* ─── CARDS / PANELS ─── */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden}
+.card-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--border)}
+.card-header-left{display:flex;flex-direction:column;gap:2px}
+.card-title{font-family:var(--font-d);font-size:13px;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:7px}
+.card-sub{font-size:11px;color:var(--text-muted)}
+.card-body{padding:16px 18px}
+
+/* ─── GRID LAYOUTS ─── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.grid-6040{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* ─── LEADS TABLE ─── */
+.leads-toolbar{display:flex;align-items:center;gap:8px;padding:10px 18px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.lead-filter-tab{font-size:11px;font-weight:500;padding:5px 12px;border-radius:16px;border:1px solid var(--border);background:var(--warm-white);color:var(--text-secondary);cursor:pointer;transition:all .12s}
+.lead-filter-tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.leads-table{width:100%;border-collapse:collapse}
+.lt-head{text-align:left;font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;padding:10px 16px;background:var(--warm-white);border-bottom:1px solid var(--border);white-space:nowrap}
+.lt-cell{padding:12px 16px;border-bottom:1px solid var(--border);vertical-align:top}
+.leads-table tbody tr:last-child .lt-cell{border-bottom:none}
+.leads-table tbody tr{transition:background .1s}
+.leads-table tbody tr:hover{background:var(--warm-white)}
+.lead-name{font-size:12px;font-weight:600;color:var(--text-primary);margin-bottom:2px}
+.lead-req{font-size:11px;color:var(--text-muted)}
+.lead-time{font-size:10px;color:var(--text-muted);margin-top:3px}
+.lead-prop-chip{font-size:10px;color:var(--blue);background:var(--blue2);padding:2px 7px;border-radius:3px;white-space:nowrap}
+.lead-actions{display:flex;gap:5px;align-items:center}
+
+/* ─── LISTINGS TABLE ─── */
+.listing-row{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--border);transition:background .1s;cursor:pointer}
+.listing-row:last-child{border-bottom:none}
+.listing-row:hover{background:var(--warm-white)}
+.lr-photo{width:52px;height:40px;border-radius:var(--r-md);flex-shrink:0;overflow:hidden}
+.lr-photo-bg{width:100%;height:100%}
+.lr-title{font-size:12px;font-weight:600;color:var(--text-primary);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.lr-sub{font-size:11px;color:var(--text-muted)}
+.lr-price{font-family:var(--font-d);font-size:13px;font-weight:700;color:var(--navy);white-space:nowrap}
+.lr-stats{display:flex;gap:10px;font-size:11px;color:var(--text-muted)}
+.lr-stat-item{display:flex;align-items:center;gap:3px}
+.lr-actions{display:flex;gap:5px;margin-left:auto;align-items:center}
+
+/* ─── ANALYTICS ─── */
+.chart-wrap{position:relative;height:180px}
+.chart-wrap canvas{width:100%!important}
+.analytics-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-secondary)}
+.legend-dot{width:8px;height:8px;border-radius:50%}
+.mini-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.mini-stat{background:var(--warm-white);border-radius:var(--r-lg);padding:12px;text-align:center}
+.mini-val{font-family:var(--font-d);font-size:18px;font-weight:700;color:var(--navy)}
+.mini-label{font-size:10px;color:var(--text-muted);margin-top:2px}
+
+/* ─── SUBSCRIPTION CARD ─── */
+.sub-card{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);border-radius:var(--r-xl);padding:20px;position:relative;overflow:hidden}
+.sub-bg{position:absolute;inset:0;opacity:.07}
+.sub-content{position:relative;z-index:1}
+.sub-plan-name{font-family:var(--font-d);font-size:20px;font-weight:700;color:#fff;margin-bottom:4px}
+.sub-renew{font-size:11px;color:rgba(247,246,242,.55);margin-bottom:16px}
+.sub-usage-label{font-size:11px;color:rgba(247,246,242,.55);margin-bottom:5px}
+.sub-usage-bar{height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden;margin-bottom:10px}
+.sub-usage-fill{height:100%;border-radius:3px;background:var(--amber);transition:width 1.2s ease-out}
+.sub-usage-val{font-size:11px;color:rgba(247,246,242,.65);margin-bottom:14px}
+.sub-features{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.sub-feat{display:flex;align-items:center;gap:7px;font-size:12px;color:rgba(247,246,242,.75)}
+.sub-feat svg{color:var(--emerald);flex-shrink:0}
+.sub-feat.locked{color:rgba(247,246,242,.35)}
+.sub-feat.locked svg{color:rgba(247,246,242,.2)}
+
+/* ─── QUICK ACTIONS ─── */
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qa-item{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-xl);cursor:pointer;transition:all .14s;background:var(--white)}
+.qa-item:hover{border-color:var(--navy);background:var(--warm-white);box-shadow:var(--sh-xs)}
+.qa-icon{width:34px;height:34px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.qa-label{font-size:12px;font-weight:600;color:var(--text-primary)}
+.qa-sub{font-size:10px;color:var(--text-muted);margin-top:1px}
+
+/* ─── ACTIVITY FEED ─── */
+.activity-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.activity-item:last-child{border-bottom:none;padding-bottom:0}
+.ai-icon{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.ai-text{font-size:12px;color:var(--text-secondary);line-height:1.5}
+.ai-text strong{color:var(--text-primary);font-weight:600}
+.ai-time{font-size:10px;color:var(--text-muted);margin-top:3px}
+
+/* ─── NOTIFICATION PANEL ─── */
+.notif-item{display:flex;gap:10px;padding:11px 18px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .1s}
+.notif-item:hover{background:var(--warm-white)}
+.notif-item.unread{background:var(--blue2)}
+.notif-item.unread:hover{background:#d9e9f8}
+.notif-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:5px}
+.notif-dot.read{background:transparent}
+.notif-text{font-size:12px;color:var(--text-secondary);line-height:1.5}
+.notif-text strong{color:var(--text-primary);font-weight:600}
+.notif-time{font-size:10px;color:var(--text-muted);margin-top:3px}
+
+/* ─── CONVERSION FUNNEL ─── */
+.funnel-bar{display:flex;flex-direction:column;gap:7px}
+.funnel-row{display:flex;align-items:center;gap:10px}
+.funnel-label{font-size:11px;color:var(--text-secondary);min-width:80px;text-align:right}
+.funnel-track{flex:1;height:26px;background:var(--warm-white);border-radius:var(--r-md);overflow:hidden;position:relative}
+.funnel-fill{height:100%;border-radius:var(--r-md);display:flex;align-items:center;justify-content:flex-end;padding-right:8px;transition:width 1s ease-out}
+.funnel-fill-num{font-size:11px;font-weight:700;color:#fff;white-space:nowrap}
+.funnel-pct{font-size:10px;color:var(--text-muted);min-width:32px}
+
+/* ─── LEAD CARD (new) ─── */
+.new-lead-banner{background:linear-gradient(135deg,var(--emerald),#047857);border-radius:var(--r-xl);padding:14px 18px;display:flex;align-items:center;gap:14px;margin-bottom:16px;cursor:pointer;transition:transform .14s,box-shadow .14s}
+.new-lead-banner:hover{transform:translateY(-1px);box-shadow:var(--sh-md)}
+.nlb-pulse{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;animation:pulse-ring 2s infinite}
+@keyframes pulse-ring{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.4)}50%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
+.nlb-text{color:#fff;font-family:var(--font-d);font-size:13px;font-weight:600}
+.nlb-sub{font-size:11px;color:rgba(255,255,255,.7);margin-top:2px}
+
+/* ─── TABS ─── */
+.tab-row{display:flex;gap:4px;border-bottom:1px solid var(--border);padding:0 18px;margin-bottom:0}
+.tab-btn{font-size:12px;font-weight:500;padding:10px 14px;border:none;background:none;cursor:pointer;color:var(--text-muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .12s;white-space:nowrap}
+.tab-btn:hover{color:var(--navy)}
+.tab-btn.active{color:var(--navy);border-bottom-color:var(--amber);font-weight:600}
+
+/* ─── EMPTY STATE ─── */
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center;color:var(--text-muted)}
+.empty-icon{width:48px;height:48px;border-radius:50%;background:var(--warm-white);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+
+/* ─── MODALS ─── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal{background:var(--white);border-radius:var(--r-2xl);padding:28px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;position:relative;box-shadow:var(--sh-lg)}
+.modal-close{position:absolute;top:16px;right:16px;width:28px;height:28px;border-radius:50%;background:var(--warm-white);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text-muted);transition:all .12s}
+.modal-close:hover{background:var(--border);color:var(--text-primary)}
+.modal-title{font-family:var(--font-d);font-size:17px;font-weight:600;color:var(--navy);margin-bottom:4px}
+.modal-sub{font-size:12px;color:var(--text-muted);margin-bottom:20px}
+.form-group{margin-bottom:14px}
+.form-label{font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:5px;display:block}
+.form-input{width:100%;height:40px;padding:0 12px;border:1px solid var(--border);border-radius:var(--r-md);font-size:13px;font-family:var(--font-b);color:var(--text-primary);background:var(--warm-white);outline:none;transition:all .12s}
+.form-input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(24,95,165,.1)}
+.form-select{width:100%;height:40px;padding:0 12px;border:1px solid var(--border);border-radius:var(--r-md);font-size:13px;font-family:var(--font-b);color:var(--text-primary);background:var(--warm-white);outline:none;cursor:pointer}
+.form-textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-md);font-size:13px;font-family:var(--font-b);color:var(--text-primary);background:var(--warm-white);outline:none;resize:vertical;min-height:80px;line-height:1.5;transition:all .12s}
+.form-textarea:focus{border-color:var(--blue);background:#fff}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.upload-zone{border:2px dashed var(--border);border-radius:var(--r-xl);padding:24px;text-align:center;cursor:pointer;transition:all .14s;background:var(--warm-white)}
+.upload-zone:hover{border-color:var(--blue);background:var(--blue2)}
+
+/* ─── TOAST ─── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:12px 20px;border-radius:var(--r-xl);font-size:13px;box-shadow:var(--sh-lg);z-index:2000;display:flex;align-items:center;gap:10px;transform:translateY(100px);opacity:0;transition:all .3s;max-width:320px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{background:var(--emerald)}
+.toast.error{background:var(--red)}
+
+/* ─── SCROLL ANIMATIONS ─── */
+.fade-up{opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s}
+.fade-up.vis{opacity:1;transform:none}
+.s1{transition-delay:.08s}.s2{transition-delay:.16s}.s3{transition-delay:.24s}.s4{transition-delay:.32s}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1100px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){
+  .shell{grid-template-columns:1fr;grid-template-rows:var(--topbar-h) 1fr}
+  .sidebar{display:none}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .grid-2,.grid-3,.grid-6040{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <a href="index.html">real<span>coord</span><small>.com</small></a>
+  </div>
+
+  <div class="sb-agent-card">
+    <div class="flex fac g10">
+      <div class="sb-av">RS</div>
+      <div>
+        <div class="sb-agent-name">Ravi Sharma</div>
+        <div class="sb-agent-sub">RealPros Realty · Whitefield</div>
+      </div>
+    </div>
+    <div class="sb-tier">
+      <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Premium Agent
+    </div>
+  </div>
+
+  <nav class="sb-nav">
+    <div class="sb-section-label">Main</div>
+
+    <button class="sb-item active" onclick="switchSection('overview',this)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Overview
+    </button>
+    <button class="sb-item" onclick="switchSection('leads',this)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Leads
+      <span class="sb-item-badge">7</span>
+    </button>
+    <button class="sb-item" onclick="switchSection('listings',this)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M1 8l11-5 11 5"/></svg>
+      My Listings
+      <span class="sb-item-badge amber">62</span>
+    </button>
+    <button class="sb-item" onclick="switchSection('analytics',this)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Analytics
+    </button>
+    <button class="sb-item" onclick="switchSection('subscription',this)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      Subscription
+    </button>
+
+    <div class="sb-section-label">Tools</div>
+
+    <button class="sb-item" onclick="openModal('post-listing')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Post a Listing
+    </button>
+    <button class="sb-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Messages
+      <span class="sb-item-badge">3</span>
+    </button>
+    <button class="sb-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Appointments
+    </button>
+    <button class="sb-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+      Legal Orders
+    </button>
+    <button class="sb-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>
+      My Profile
+    </button>
+
+    <div class="sb-section-label">Support</div>
+
+    <button class="sb-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Help Center
+    </button>
+  </nav>
+
+  <div class="sb-footer">
+    <div class="sb-footer-links">
+      <button class="sb-footer-link">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sign out
+      </button>
+      <a href="agent-profile.html" class="sb-footer-link" style="text-decoration:none">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        View Public Profile
+      </a>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════════ TOP BAR ═══════════ -->
+<header class="topbar">
+  <div class="tb-breadcrumb">
+    <span id="tb-section">Overview</span>
+  </div>
+  <div class="tb-right">
+    <div class="tb-search-wrap">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input class="tb-search" placeholder="Search leads, listings...">
+    </div>
+    <button class="tb-icon-btn" title="Notifications" onclick="switchSection('leads',document.querySelector('.sb-item:nth-child(2)'))">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <div class="tb-notif-dot"></div>
+    </button>
+    <button class="btn btn-sm btn-amber" onclick="openModal('post-listing')">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Post Listing
+    </button>
+    <div class="tb-avatar">RS</div>
+  </div>
+</header>
+
+<!-- ═══════════ MAIN CONTENT ═══════════ -->
+<main class="main-content" id="main-content">
+
+  <!-- ════ OVERVIEW SECTION ════ -->
+  <div id="sec-overview">
+
+    <!-- New Lead Alert Banner -->
+    <div class="new-lead-banner fade-up" onclick="switchSection('leads',document.querySelector('[data-sec=leads]'))">
+      <div class="nlb-pulse">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      </div>
+      <div>
+        <div class="nlb-text">7 new leads waiting for your response</div>
+        <div class="nlb-sub">3 received in the last hour — respond quickly to win the deal</div>
+      </div>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2" style="margin-left:auto;flex-shrink:0"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card k-amber fade-up s1">
+        <div class="kpi-icon" style="background:var(--amber5)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        </div>
+        <div class="kpi-val">7</div>
+        <div class="kpi-label">New leads today</div>
+        <div class="kpi-trend trend-up">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+          +3 from yesterday
+        </div>
+        <svg class="kpi-sparkline" width="80" height="40" viewBox="0 0 80 40"><polyline points="0,35 15,28 30,20 45,25 60,12 75,8" fill="none" stroke="var(--amber)" stroke-width="2"/></svg>
+      </div>
+      <div class="kpi-card k-green fade-up s2">
+        <div class="kpi-icon" style="background:var(--emerald2)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="kpi-val">4</div>
+        <div class="kpi-label">Deals closed this month</div>
+        <div class="kpi-trend trend-up">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+          ₹5.6Cr total value
+        </div>
+        <svg class="kpi-sparkline" width="80" height="40" viewBox="0 0 80 40"><polyline points="0,38 15,32 30,32 45,22 60,22 75,10" fill="none" stroke="var(--emerald)" stroke-width="2"/></svg>
+      </div>
+      <div class="kpi-card k-blue fade-up s3">
+        <div class="kpi-icon" style="background:var(--blue2)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="kpi-val">4.2K</div>
+        <div class="kpi-label">Profile views this month</div>
+        <div class="kpi-trend trend-up">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+          +18% vs last month
+        </div>
+        <svg class="kpi-sparkline" width="80" height="40" viewBox="0 0 80 40"><polyline points="0,32 15,30 30,26 45,20 60,16 75,10" fill="none" stroke="var(--blue)" stroke-width="2"/></svg>
+      </div>
+      <div class="kpi-card k-navy fade-up s4">
+        <div class="kpi-icon" style="background:var(--navy-light)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M1 8l11-5 11 5"/></svg>
+        </div>
+        <div class="kpi-val">62</div>
+        <div class="kpi-label">Active listings</div>
+        <div class="kpi-trend trend-up">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+          8 added this week
+        </div>
+        <svg class="kpi-sparkline" width="80" height="40" viewBox="0 0 80 40"><polyline points="0,38 15,35 30,30 45,28 60,22 75,18" fill="none" stroke="var(--navy)" stroke-width="2"/></svg>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px">
+      <!-- Recent Leads -->
+      <div class="card fade-up s1">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              Recent leads
+            </div>
+            <div class="card-sub">Last 24 hours</div>
+          </div>
+          <button class="btn-ghost-sm" onclick="switchSection('leads',document.querySelector('[data-sec=leads]'))">View all →</button>
+        </div>
+        <div id="recent-leads-list"></div>
+      </div>
+
+      <!-- Quick Actions + Subscription snapshot -->
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <!-- Quick Actions -->
+        <div class="card fade-up s2">
+          <div class="card-header">
+            <div class="card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Quick actions
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="quick-actions">
+              <div class="qa-item" onclick="openModal('post-listing')">
+                <div class="qa-icon" style="background:var(--amber5)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber2)" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </div>
+                <div><div class="qa-label">Post listing</div><div class="qa-sub">Add new property</div></div>
+              </div>
+              <div class="qa-item" onclick="openModal('share-profile')">
+                <div class="qa-icon" style="background:var(--blue2)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                </div>
+                <div><div class="qa-label">Share profile</div><div class="qa-sub">Copy referral link</div></div>
+              </div>
+              <div class="qa-item" onclick="switchSection('analytics',document.querySelector('[data-sec=analytics]'))">
+                <div class="qa-icon" style="background:var(--emerald2)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </div>
+                <div><div class="qa-label">View analytics</div><div class="qa-sub">Performance report</div></div>
+              </div>
+              <div class="qa-item" onclick="switchSection('subscription',document.querySelector('[data-sec=subscription]'))">
+                <div class="qa-icon" style="background:var(--purple2)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <div><div class="qa-label">Upgrade plan</div><div class="qa-sub">Unlock more leads</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subscription Snapshot -->
+        <div class="sub-card fade-up s3">
+          <svg class="sub-bg" viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg">
+            <defs><pattern id="sp" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0L0 0 0 32" fill="none" stroke="#F7F6F2" stroke-width=".5"/></pattern></defs>
+            <rect width="320" height="160" fill="url(#sp)"/>
+          </svg>
+          <div class="sub-content">
+            <div class="flex fjb fac" style="margin-bottom:10px">
+              <div>
+                <div class="sub-plan-name">Premium Plan</div>
+                <div class="sub-renew">Renews 15 Feb 2027 · ₹5,999/month</div>
+              </div>
+              <span class="badge b-solid-amber" style="font-size:11px;padding:4px 10px">ACTIVE</span>
+            </div>
+            <div class="sub-usage-label">Listings used · 47 of unlimited</div>
+            <div class="sub-usage-bar"><div class="sub-usage-fill" id="sub-fill" style="width:0%"></div></div>
+            <div class="sub-usage-val">Unlimited listings · 12 days until renewal</div>
+            <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.2)" onclick="switchSection('subscription',document.querySelector('[data-sec=subscription]'))">Manage subscription →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="card fade-up s1">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Lead volume — last 30 days
+            </div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn-ghost-sm active-period" onclick="setPeriod(this,'7d')">7d</button>
+            <button class="btn-ghost-sm" onclick="setPeriod(this,'30d')">30d</button>
+            <button class="btn-ghost-sm" onclick="setPeriod(this,'90d')">90d</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="chart-wrap"><canvas id="leadVolumeChart"></canvas></div>
+        </div>
+      </div>
+      <div class="card fade-up s2">
+        <div class="card-header">
+          <div class="card-header-left">
+            <div class="card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Conversion funnel
+            </div>
+            <div class="card-sub">Lead → site visit → deal</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="funnel-bar" id="funnel-bar"></div>
+          <div class="mini-stat-row">
+            <div class="mini-stat"><div class="mini-val" style="color:var(--amber)">23%</div><div class="mini-label">Lead → Visit</div></div>
+            <div class="mini-stat"><div class="mini-val" style="color:var(--blue)">62%</div><div class="mini-label">Visit → Offer</div></div>
+            <div class="mini-stat"><div class="mini-val" style="color:var(--emerald)">87%</div><div class="mini-label">Offer → Close</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity Feed -->
+    <div class="card fade-up s2">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Recent activity
+          </div>
+        </div>
+        <button class="btn-ghost-sm">View all</button>
+      </div>
+      <div class="card-body" id="activity-feed"></div>
+    </div>
+  </div>
+
+  <!-- ════ LEADS SECTION ════ -->
+  <div id="sec-leads" style="display:none">
+    <div class="flex fjb fac" style="margin-bottom:16px">
+      <div>
+        <div class="section-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          Leads management
+        </div>
+        <div class="section-sub">Manage and respond to buyer enquiries</div>
+      </div>
+      <div class="flex g8">
+        <button class="btn btn-sm btn-ghost">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export
+        </button>
+        <button class="btn btn-sm btn-navy">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          Filter
+        </button>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:16px">
+      <div class="kpi-card k-amber"><div class="kpi-icon" style="background:var(--amber5)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="kpi-val">7</div><div class="kpi-label">New (unread)</div></div>
+      <div class="kpi-card k-blue"><div class="kpi-icon" style="background:var(--blue2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="kpi-val">18</div><div class="kpi-label">In progress</div></div>
+      <div class="kpi-card k-green"><div class="kpi-icon" style="background:var(--emerald2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div><div class="kpi-val">34</div><div class="kpi-label">Closed deals</div></div>
+    </div>
+
+    <div class="card">
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchLeadTab(this,'all')">All leads (47)</button>
+        <button class="tab-btn" onclick="switchLeadTab(this,'new')">New <span class="badge b-solid-red" style="margin-left:4px">7</span></button>
+        <button class="tab-btn" onclick="switchLeadTab(this,'inprog')">In Progress (18)</button>
+        <button class="tab-btn" onclick="switchLeadTab(this,'site')">Site Visit Booked (8)</button>
+        <button class="tab-btn" onclick="switchLeadTab(this,'closed')">Closed (14)</button>
+      </div>
+      <div class="leads-toolbar">
+        <span style="font-size:11px;color:var(--text-muted)">Filter by:</span>
+        <span class="lead-filter-tab active">All sources</span>
+        <span class="lead-filter-tab" onclick="toggleLeadFilter(this)">WhatsApp</span>
+        <span class="lead-filter-tab" onclick="toggleLeadFilter(this)">Platform enquiry</span>
+        <span class="lead-filter-tab" onclick="toggleLeadFilter(this)">Direct call</span>
+        <span class="lead-filter-tab" onclick="toggleLeadFilter(this)">Referral</span>
+        <input style="margin-left:auto;height:28px;padding:0 10px;border:1px solid var(--border);border-radius:var(--r-md);font-size:12px;font-family:var(--font-b);outline:none;width:160px" placeholder="Search leads...">
+      </div>
+      <div id="leads-table-wrap"></div>
+    </div>
+  </div>
+
+  <!-- ════ LISTINGS SECTION ════ -->
+  <div id="sec-listings" style="display:none">
+    <div class="flex fjb fac" style="margin-bottom:16px">
+      <div>
+        <div class="section-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M1 8l11-5 11 5"/></svg>
+          My listings
+        </div>
+        <div class="section-sub">62 active · 5 pending review · 3 expired</div>
+      </div>
+      <button class="btn btn-md btn-amber" onclick="openModal('post-listing')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Post New Listing
+      </button>
+    </div>
+    <div class="card">
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchTab(this)">Active (62)</button>
+        <button class="tab-btn" onclick="switchTab(this)">Pending (5)</button>
+        <button class="tab-btn" onclick="switchTab(this)">Expired (3)</button>
+        <button class="tab-btn" onclick="switchTab(this)">Sold/Rented (28)</button>
+      </div>
+      <div class="leads-toolbar" style="gap:10px">
+        <input style="height:28px;padding:0 10px;border:1px solid var(--border);border-radius:var(--r-md);font-size:12px;font-family:var(--font-b);outline:none;width:200px" placeholder="Search listings...">
+        <span class="lead-filter-tab active">All types</span>
+        <span class="lead-filter-tab" onclick="toggleLeadFilter(this)">Residential</span>
+        <span class="lead-filter-tab" onclick="toggleLeadFilter(this)">Commercial</span>
+        <span class="lead-filter-tab" onclick="toggleLeadFilter(this)">Plots</span>
+        <select style="height:28px;padding:0 8px;border:1px solid var(--border);border-radius:var(--r-md);font-size:11px;font-family:var(--font-b);color:var(--text-secondary);margin-left:auto;cursor:pointer">
+          <option>Sort: Most views</option>
+          <option>Sort: Newest</option>
+          <option>Sort: Price ↑</option>
+          <option>Sort: Leads ↑</option>
+        </select>
+      </div>
+      <div id="listings-table-wrap"></div>
+    </div>
+  </div>
+
+  <!-- ════ ANALYTICS SECTION ════ -->
+  <div id="sec-analytics" style="display:none">
+    <div class="flex fjb fac" style="margin-bottom:16px">
+      <div>
+        <div class="section-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Analytics & performance
+        </div>
+        <div class="section-sub">Detailed insights into your listings and leads</div>
+      </div>
+      <div class="flex g8">
+        <select style="height:34px;padding:0 10px;border:1px solid var(--border);border-radius:var(--r-md);font-size:12px;font-family:var(--font-b);cursor:pointer">
+          <option>Last 30 days</option>
+          <option>Last 90 days</option>
+          <option>This year</option>
+        </select>
+        <button class="btn btn-sm btn-ghost">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export report
+        </button>
+      </div>
+    </div>
+
+    <div class="kpi-grid" style="margin-bottom:16px">
+      <div class="kpi-card k-blue"><div class="kpi-icon" style="background:var(--blue2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="kpi-val">4,218</div><div class="kpi-label">Profile views</div><div class="kpi-trend trend-up"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>+18%</div></div>
+      <div class="kpi-card k-amber"><div class="kpi-icon" style="background:var(--amber5)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="kpi-val">47</div><div class="kpi-label">Total leads received</div><div class="kpi-trend trend-up"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>+24%</div></div>
+      <div class="kpi-card k-green"><div class="kpi-icon" style="background:var(--emerald2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div><div class="kpi-val">₹5.6Cr</div><div class="kpi-label">Revenue generated</div><div class="kpi-trend trend-up"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>+31%</div></div>
+      <div class="kpi-card k-purple"><div class="kpi-icon" style="background:var(--purple2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="kpi-val">28 days</div><div class="kpi-label">Avg. days to close</div><div class="kpi-trend trend-down"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>–3 days improved</div></div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            Lead sources
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="chart-wrap" style="height:200px"><canvas id="sourceChart"></canvas></div>
+          <div class="analytics-legend" id="source-legend"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Top performing areas
+          </div>
+        </div>
+        <div class="card-body" id="top-areas"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-header">
+        <div class="card-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Lead volume & deal closures — last 12 months
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="chart-wrap" style="height:200px"><canvas id="bigChart"></canvas></div>
+        <div class="analytics-legend">
+          <span class="legend-item"><span class="legend-dot" style="background:var(--blue)"></span>Leads received</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--amber)"></span>Site visits</span>
+          <span class="legend-item"><span class="legend-dot" style="background:var(--emerald)"></span>Deals closed</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top listings by performance -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Top listings by enquiries</div>
+        <button class="btn-ghost-sm">View all</button>
+      </div>
+      <div id="top-listings-analytics"></div>
+    </div>
+  </div>
+
+  <!-- ════ SUBSCRIPTION SECTION ════ -->
+  <div id="sec-subscription" style="display:none">
+    <div class="flex fjb fac" style="margin-bottom:16px">
+      <div>
+        <div class="section-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          Subscription & billing
+        </div>
+        <div class="section-sub">Manage your plan, usage, and payment history</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px;align-items:start">
+      <!-- Current plan -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Current plan</div>
+          <span class="badge b-solid-amber" style="font-size:11px;padding:4px 10px">ACTIVE</span>
+        </div>
+        <div class="card-body">
+          <div class="sub-card" style="margin-bottom:16px">
+            <svg class="sub-bg" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="sp2" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0L0 0 0 28" fill="none" stroke="#F7F6F2" stroke-width=".5"/></pattern></defs><rect width="320" height="200" fill="url(#sp2)"/></svg>
+            <div class="sub-content">
+              <div class="flex fjb fac" style="margin-bottom:12px">
+                <div>
+                  <div class="sub-plan-name">Premium Plan</div>
+                  <div class="sub-renew">₹5,999 / month · Auto-renews 15 Feb 2027</div>
+                </div>
+                <span class="badge b-solid-amber">PREMIUM</span>
+              </div>
+              <div class="sub-features">
+                <div class="sub-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Unlimited property listings</div>
+                <div class="sub-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>WhatsApp lead alerts (instant)</div>
+                <div class="sub-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Featured placement in search results</div>
+                <div class="sub-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Homepage banner (1 slot / month)</div>
+                <div class="sub-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Analytics dashboard (full access)</div>
+                <div class="sub-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Priority customer support</div>
+                <div class="sub-feat locked"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>BrickShare agent co-listing (Enterprise)</div>
+              </div>
+              <div class="flex g8 flex-wrap">
+                <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.2)">Cancel plan</button>
+                <button class="btn btn-sm btn-amber" onclick="openModal('upgrade')">Upgrade to Enterprise</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:10px">Usage this month</div>
+          <div style="display:flex;flex-direction:column;gap:10px" id="usage-bars"></div>
+        </div>
+      </div>
+
+      <!-- Plan comparison + billing -->
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <!-- Billing history -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Payment history</div>
+            <button class="btn-ghost-sm">Download all</button>
+          </div>
+          <div id="billing-history"></div>
+        </div>
+
+        <!-- Upgrade prompt -->
+        <div class="card" style="background:var(--purple2);border-color:rgba(83,74,183,.25)">
+          <div class="card-body">
+            <div style="display:flex;align-items:flex-start;gap:12px">
+              <div style="width:40px;height:40px;border-radius:var(--r-lg);background:var(--purple);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <div>
+                <div style="font-family:var(--font-d);font-size:14px;font-weight:600;color:var(--purple);margin-bottom:4px">Enterprise plan available</div>
+                <div style="font-size:12px;color:#534AB7;line-height:1.6;margin-bottom:12px">Unlock BrickShare co-listing, dedicated account manager, custom marketing packages, and bulk listing import tools.</div>
+                <button class="btn btn-sm" style="background:var(--purple);color:#fff" onclick="openModal('upgrade')">Talk to us — Custom pricing</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- All plans comparison -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Compare all plans</div>
+      </div>
+      <div id="plan-comparison"></div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<!-- ═══ MODALS ═══ -->
+<!-- Post Listing Modal -->
+<div class="modal-overlay" id="modal-post-listing">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('post-listing')">×</button>
+    <div class="modal-title">Post a new listing</div>
+    <div class="modal-sub">Fill in the property details — takes under 5 minutes</div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Property type</label><select class="form-select"><option>Apartment / Flat</option><option>Independent House</option><option>Villa</option><option>Plot / Land</option><option>Commercial Office</option><option>Shop / Showroom</option></select></div>
+      <div class="form-group"><label class="form-label">Listing type</label><select class="form-select"><option>For Sale</option><option>For Rent</option><option>For Lease</option></select></div>
+    </div>
+    <div class="form-group"><label class="form-label">Project / Society name</label><input class="form-input" placeholder="e.g. Prestige Elysian, Whitefield"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">City</label><select class="form-select"><option>Bangalore</option><option>Mumbai</option><option>Hyderabad</option><option>Pune</option><option>Chennai</option></select></div>
+      <div class="form-group"><label class="form-label">Locality / Area</label><input class="form-input" placeholder="e.g. Whitefield"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">BHK configuration</label><select class="form-select"><option>1 BHK</option><option>2 BHK</option><option>3 BHK</option><option>4 BHK</option><option>4+ BHK</option></select></div>
+      <div class="form-group"><label class="form-label">Area (sqft)</label><input class="form-input" placeholder="e.g. 1450"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Price (₹)</label><input class="form-input" placeholder="e.g. 8500000"></div>
+      <div class="form-group"><label class="form-label">Floor number</label><input class="form-input" placeholder="e.g. 8 of 14"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" placeholder="Describe the property — highlights, neighbourhood, unique features..."></textarea></div>
+    <div class="form-group">
+      <label class="form-label">Upload photos</label>
+      <div class="upload-zone" onclick="showToast('Photo upload will open here','info')">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5" style="margin:0 auto 8px;display:block"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <div style="font-size:13px;font-weight:500;color:var(--text-secondary)">Drop photos here or click to upload</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px">JPG, PNG up to 10MB each · up to 30 photos</div>
+      </div>
+    </div>
+    <div class="flex g10 fje">
+      <button class="btn btn-md btn-ghost" onclick="closeModal('post-listing')">Save as draft</button>
+      <button class="btn btn-md btn-amber" onclick="submitListing()">Post listing →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Upgrade Modal -->
+<div class="modal-overlay" id="modal-upgrade">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('upgrade')">×</button>
+    <div class="modal-title">Enterprise plan enquiry</div>
+    <div class="modal-sub">Our team will contact you within 24 hours with a custom quote</div>
+    <div class="form-group"><label class="form-label">Your name</label><input class="form-input" value="Ravi Sharma"></div>
+    <div class="form-group"><label class="form-label">Phone number</label><input class="form-input" value="+91 98765 43210"></div>
+    <div class="form-group"><label class="form-label">Number of listings per month</label><select class="form-select"><option>Under 50</option><option>50–200</option><option>200–500</option><option>500+</option></select></div>
+    <div class="form-group"><label class="form-label">What features are most important to you?</label><textarea class="form-textarea" placeholder="e.g. BrickShare co-listing, bulk import, custom branding..."></textarea></div>
+    <button class="btn btn-lg btn-amber w100" style="justify-content:center" onclick="closeModal('upgrade');showToast('Request submitted! Our team will call you within 24 hours.','success')">Send Enquiry</button>
+  </div>
+</div>
+
+<!-- Share Profile Modal -->
+<div class="modal-overlay" id="modal-share-profile">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('share-profile')">×</button>
+    <div class="modal-title">Share your profile</div>
+    <div class="modal-sub">Send your profile link to clients or share on social media</div>
+    <div style="background:var(--warm-white);border:1px solid var(--border);border-radius:var(--r-lg);padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:14px">
+      <span style="font-size:12px;color:var(--blue);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">realcoordinator.com/agent/ravi-sharma-bangalore</span>
+      <button class="btn btn-xs btn-navy" onclick="showToast('Link copied!','success')">Copy</button>
+    </div>
+    <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:10px">Share via</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+      <button class="btn btn-md btn-wa w100" style="justify-content:center" onclick="closeModal('share-profile')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M20.52 3.48A11.95 11.95 0 0 0 12 0C5.37 0 0 5.37 0 12c0 2.11.55 4.17 1.6 5.99L0 24l6.19-1.62A11.97 11.97 0 0 0 12 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52z"/></svg>
+        WhatsApp
+      </button>
+      <button class="btn btn-md btn-ghost w100" style="justify-content:center" onclick="closeModal('share-profile')">Email</button>
+      <button class="btn btn-md btn-ghost w100" style="justify-content:center" onclick="closeModal('share-profile')">LinkedIn</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast-el">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toast-msg"></span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+/* ══════════════════ DATA ══════════════════ */
+const LEADS=[
+  {id:1,name:'Sneha Iyer',phone:'+91 98XXX X1234',req:'3 BHK · Under ₹90L · Whitefield',source:'WhatsApp',prop:'Prestige Elysian',status:'new',time:'12 min ago',av:'SI',bg:'#B5D4F4',fg:'#0C447C'},
+  {id:2,name:'Mohammed Farhan',phone:'+91 91XXX X5678',req:'Office space · 2000 sqft · ITPL',source:'Platform',prop:'Brigade Utopia',status:'new',time:'38 min ago',av:'MF',fg:'#633806',bg:'#FAC775'},
+  {id:3,name:'Pooja Nambiar',phone:'+91 77XXX X9012',req:'2 BHK for rent · ₹25–35K/mo',source:'Referral',prop:'Sobha Hartland',status:'inprog',time:'2 hrs ago',av:'PN',bg:'#AFA9EC',fg:'#3C3489'},
+  {id:4,name:'Arun Krishnan',phone:'+91 99XXX X3456',req:'4 BHK Villa · ₹1.5–2Cr',source:'WhatsApp',prop:'Godrej Nest',status:'new',time:'3 hrs ago',av:'AK',bg:'#C0DD97',fg:'#27500A'},
+  {id:5,name:'Divya Menon',phone:'+91 88XXX X7890',req:'Plot · 2400 sqft · Near Sarjapur',source:'Platform',prop:'—',status:'inprog',time:'5 hrs ago',av:'DM',bg:'#F5C4B3',fg:'#712B13'},
+  {id:6,name:'Rohit Verma',phone:'+91 96XXX X2345',req:'3 BHK · Ready to move · ₹70–85L',source:'Direct call',prop:'Salarpuria Sattva',status:'site',time:'Yesterday',av:'RV',bg:'#9FE1CB',fg:'#085041'},
+  {id:7,name:'Kavitha Reddy',phone:'+91 80XXX X6789',req:'Commercial shop · Ground floor',source:'Platform',prop:'Puravankara Purva',status:'new',time:'Yesterday',av:'KR',bg:'#CECBF6',fg:'#3C3489'},
+];
+const LISTINGS_DATA=[
+  {id:1,title:'3 BHK · Prestige Elysian',sub:'Whitefield · 1,450 sqft',price:'₹85 Lakhs',views:342,leads:18,status:'active',grad:'linear-gradient(135deg,#7B9EBA,#A8BDD4)',days:12},
+  {id:2,title:'2 BHK · Brigade Utopia',sub:'ITPL Road · 980 sqft',price:'₹54 Lakhs',views:218,leads:11,status:'active',grad:'linear-gradient(135deg,#8BAC7E,#A8C4A8)',days:8},
+  {id:3,title:'4 BHK Villa · Sobha Hartland',sub:'Hoodi · 2,800 sqft',price:'₹1.8 Cr',views:189,leads:7,status:'active',grad:'linear-gradient(135deg,#B0896B,#C8A88B)',days:21},
+  {id:4,title:'Office Space · Whitefield',sub:'ITPL · 1,200 sqft commercial',price:'₹95 Lakhs',views:156,leads:5,status:'active',grad:'linear-gradient(135deg,#7B8FBA,#A8B4D4)',days:5},
+  {id:5,title:'Plot · Kadugodi',sub:'1,600 sqft · HMDA approved',price:'₹42 Lakhs',views:124,leads:9,status:'active',grad:'linear-gradient(135deg,#8B8BAC,#A4A4C0)',days:18},
+  {id:6,title:'2 BHK · Godrej Nest',sub:'Koramangala · 1,100 sqft',price:'₹62 Lakhs',views:88,leads:4,status:'pending',grad:'linear-gradient(135deg,#9EBA7B,#BDD4A8)',days:2},
+];
+
+/* ══════════════════ SECTION SWITCHING ══════════════════ */
+const sections=['overview','leads','listings','analytics','subscription'];
+function switchSection(name,btn){
+  sections.forEach(s=>{ const el=document.getElementById('sec-'+s); if(el) el.style.display='none'; });
+  const target=document.getElementById('sec-'+name);
+  if(target){ target.style.display='block'; }
+  document.querySelectorAll('.sb-item').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  document.getElementById('tb-section').textContent=name.charAt(0).toUpperCase()+name.slice(1);
+  document.getElementById('main-content').scrollTo({top:0,behavior:'smooth'});
+  if(name==='analytics') setTimeout(buildAnalyticsCharts,100);
+  if(name==='subscription') renderSubscriptionSection();
+}
+document.querySelectorAll('.sb-item').forEach(btn=>{
+  const sec=btn.textContent.trim().toLowerCase().replace(/\s+.*/,'').replace(/[^a-z]/g,'');
+  const map={'overview':'overview','leads':'leads','mylistings':'listings','analytics':'analytics','subscription':'subscription','postalisting':'','messages':'','appointments':'','legalorders':'','myprofile':''};
+  if(map[sec]!==undefined) btn.dataset.sec=map[sec]||'';
+  btn.setAttribute('data-sec',sec);
+});
+
+/* ══════════════════ RENDER LEADS ══════════════════ */
+function renderRecentLeads(){
+  const list=document.getElementById('recent-leads-list');
+  const recent=LEADS.slice(0,4);
+  list.innerHTML='';
+  recent.forEach(l=>{
+    const statusMap={new:{cls:'b-solid-red',txt:'New'},inprog:{cls:'b-blue',txt:'In progress'},site:{cls:'b-solid-green',txt:'Visit booked'},closed:{cls:'b-green',txt:'Closed'}};
+    const s=statusMap[l.status]||statusMap.new;
+    const d=document.createElement('div');
+    d.style.cssText='display:flex;align-items:center;gap:10px;padding:11px 18px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .1s';
+    d.onmouseover=()=>d.style.background='var(--warm-white)';
+    d.onmouseout=()=>d.style.background='';
+    d.innerHTML=`
+      <div style="width:32px;height:32px;border-radius:50%;background:${l.bg};color:${l.fg};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0">${l.av}</div>
+      <div style="flex:1;min-width:0">
+        <div class="lead-name">${l.name}</div>
+        <div class="lead-req">${l.req}</div>
+        <div class="lead-time">${l.time} · ${l.source}</div>
+      </div>
+      <span class="badge ${s.cls}">${s.txt}</span>
+      <div style="display:flex;gap:4px">
+        <button class="btn btn-xs btn-wa" onclick="event.stopPropagation();showToast('Opening WhatsApp...','success')"><svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M20.52 3.48A11.95 11.95 0 0 0 12 0C5.37 0 0 5.37 0 12c0 2.11.55 4.17 1.6 5.99L0 24l6.19-1.62A11.97 11.97 0 0 0 12 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52z"/></svg> Chat</button>
+      </div>`;
+    list.appendChild(d);
+  });
+}
+
+function renderLeadsTable(){
+  const wrap=document.getElementById('leads-table-wrap');
+  const statusMap={new:{cls:'b-solid-red',txt:'New ●'},inprog:{cls:'b-blue',txt:'In progress'},site:{cls:'b-solid-green',txt:'Visit booked'},closed:{cls:'b-green',txt:'Closed'}};
+  const sourceIcon={WhatsApp:'💬',Platform:'🖥',Referral:'👥','Direct call':'📞'};
+  wrap.innerHTML=`<table class="leads-table" style="width:100%">
+    <thead><tr>
+      <th class="lt-head">Buyer</th>
+      <th class="lt-head">Requirement</th>
+      <th class="lt-head">Property</th>
+      <th class="lt-head">Source</th>
+      <th class="lt-head">Status</th>
+      <th class="lt-head">Actions</th>
+    </tr></thead><tbody id="leads-tbody"></tbody></table>`;
+  const tbody=wrap.querySelector('#leads-tbody');
+  LEADS.forEach(l=>{
+    const s=statusMap[l.status]||statusMap.new;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td class="lt-cell">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="width:28px;height:28px;border-radius:50%;background:${l.bg};color:${l.fg};display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0">${l.av}</div>
+          <div><div class="lead-name">${l.name}</div><div class="lead-time">${l.phone}</div></div>
+        </div>
+      </td>
+      <td class="lt-cell"><div class="lead-req" style="max-width:180px;white-space:normal">${l.req}</div><div class="lead-time">${l.time}</div></td>
+      <td class="lt-cell">${l.prop!=='—'?`<span class="lead-prop-chip">${l.prop}</span>`:'<span style="color:var(--text-muted);font-size:11px">—</span>'}</td>
+      <td class="lt-cell"><span style="font-size:12px">${sourceIcon[l.source]||''} ${l.source}</span></td>
+      <td class="lt-cell"><span class="badge ${s.cls}">${s.txt}</span></td>
+      <td class="lt-cell">
+        <div class="lead-actions">
+          <button class="btn btn-xs btn-wa" onclick="showToast('Opening WhatsApp for ${l.name}...','success')"><svg width="9" height="9" viewBox="0 0 24 24" fill="white"><path d="M20.52 3.48A11.95 11.95 0 0 0 12 0C5.37 0 0 5.37 0 12c0 2.11.55 4.17 1.6 5.99L0 24l6.19-1.62A11.97 11.97 0 0 0 12 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52z"/></svg> Chat</button>
+          <button class="btn btn-xs btn-navy" onclick="showToast('Calling ${l.name}...','info')">📞</button>
+          <button class="btn btn-xs btn-ghost" onclick="openLeadDetail(${l.id})">Details</button>
+        </div>
+      </td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function openLeadDetail(id){ showToast('Opening lead detail for ID '+id,'info'); }
+function switchLeadTab(btn,tab){
+  document.querySelectorAll('.tab-btn').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+}
+function toggleLeadFilter(el){ document.querySelectorAll('.lead-filter-tab').forEach(f=>f.classList.remove('active')); el.classList.add('active'); }
+
+/* ══════════════════ RENDER LISTINGS ══════════════════ */
+function renderListingsTable(){
+  const wrap=document.getElementById('listings-table-wrap');
+  wrap.innerHTML='';
+  LISTINGS_DATA.forEach(l=>{
+    const statusCls=l.status==='active'?'b-solid-green':'b-amber';
+    const statusTxt=l.status==='active'?'Active':'Pending';
+    const row=document.createElement('div');
+    row.className='listing-row';
+    row.innerHTML=`
+      <div class="lr-photo"><div class="lr-photo-bg" style="background:${l.grad}"></div></div>
+      <div style="flex:1;min-width:0">
+        <div class="lr-title">${l.title}</div>
+        <div class="lr-sub">${l.sub}</div>
+      </div>
+      <div style="min-width:90px;text-align:right">
+        <div class="lr-price">${l.price}</div>
+        <div style="font-size:10px;color:var(--text-muted);margin-top:2px">${l.days}d ago</div>
+      </div>
+      <div class="lr-stats" style="min-width:120px;text-align:center">
+        <div class="lr-stat-item" title="Views">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          ${l.views}
+        </div>
+        <div class="lr-stat-item" title="Leads" style="color:var(--amber)">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          ${l.leads}
+        </div>
+      </div>
+      <span class="badge ${statusCls}">${statusTxt}</span>
+      <div class="lr-actions">
+        <button class="btn btn-xs btn-ghost" onclick="showToast('Opening edit form...','info')">Edit</button>
+        <button class="btn btn-xs btn-blue" onclick="window.location.href='property.html'">View</button>
+        <button class="btn btn-xs btn-ghost" style="color:var(--red);border-color:rgba(220,38,38,.3)" onclick="showToast('Listing marked as sold.','success')">Sold</button>
+      </div>`;
+    wrap.appendChild(row);
+  });
+}
+function switchTab(btn){ document.querySelectorAll('.tab-btn').forEach(t=>t.classList.remove('active')); btn.classList.add('active'); }
+
+/* ══════════════════ ACTIVITY FEED ══════════════════ */
+const ACTIVITIES=[
+  {icon:'👤',bg:'var(--amber5)',text:'<strong>Sneha Iyer</strong> sent a WhatsApp enquiry about your 3 BHK listing in Whitefield.',time:'12 min ago'},
+  {icon:'👁',bg:'var(--blue2)',text:'Your listing <strong>Prestige Elysian 3BHK</strong> received 24 new views today.',time:'1 hr ago'},
+  {icon:'✓',bg:'var(--emerald2)',text:'Deal closed — <strong>4 BHK Villa, Hoodi</strong>. Transaction value: ₹1.8 Cr.',time:'3 hrs ago'},
+  {icon:'★',bg:'var(--amber4)',text:'<strong>Arun Krishnan</strong> left a 5-star review on your profile.',time:'5 hrs ago'},
+  {icon:'📋',bg:'var(--purple2)',text:'New lead from platform search: <strong>Office space 2000 sqft ITPL</strong>.',time:'Yesterday'},
+  {icon:'🔔',bg:var2='var(--red2)',text:'Your listing <strong>Plot Kadugodi</strong> is expiring in 3 days — renew to keep it active.',time:'Yesterday'},
+];
+function renderActivity(){
+  const feed=document.getElementById('activity-feed');
+  feed.innerHTML='';
+  ACTIVITIES.forEach(a=>{
+    const d=document.createElement('div');
+    d.className='activity-item';
+    d.innerHTML=`
+      <div class="ai-icon" style="background:${a.bg};width:30px;height:30px;border-radius:50%;font-size:13px">${a.icon}</div>
+      <div style="flex:1"><div class="ai-text">${a.text}</div><div class="ai-time">${a.time}</div></div>`;
+    feed.appendChild(d);
+  });
+}
+
+/* ══════════════════ FUNNEL CHART ══════════════════ */
+const FUNNEL=[
+  {label:'Profile views',count:4218,pct:100,color:'#185FA5'},
+  {label:'Listing clicks',count:1840,pct:43.6,color:'#534AB7'},
+  {label:'Enquiries',count:312,pct:7.4,color:'#F59E0B'},
+  {label:'Site visits',count:72,pct:1.7,color:'#059669'},
+  {label:'Deals closed',count:4,pct:.09,color:'#0F1F3D'},
+];
+function renderFunnel(){
+  const bar=document.getElementById('funnel-bar');
+  if(!bar) return;
+  bar.innerHTML='';
+  FUNNEL.forEach(f=>{
+    const row=document.createElement('div');
+    row.className='funnel-row';
+    const fillW=Math.max(f.pct,2);
+    row.innerHTML=`
+      <span class="funnel-label">${f.label}</span>
+      <div class="funnel-track">
+        <div class="funnel-fill" style="width:0%;background:${f.color}" data-w="${fillW}">
+          <span class="funnel-fill-num">${f.count.toLocaleString('en-IN')}</span>
+        </div>
+      </div>
+      <span class="funnel-pct">${f.pct.toFixed(1)}%</span>`;
+    bar.appendChild(row);
+  });
+  setTimeout(()=>{ document.querySelectorAll('.funnel-fill').forEach(f=>f.style.width=f.dataset.w+'%'); },300);
+}
+
+/* ══════════════════ CHARTS ══════════════════ */
+let leadsChart=null,sourceChart=null,bigChart=null;
+
+function buildLeadVolumeChart(){
+  const ctx=document.getElementById('leadVolumeChart');
+  if(!ctx||leadsChart) return;
+  const labels=['1','3','5','7','9','11','13','15','17','19','21','23','25','27','29'];
+  leadsChart=new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels,
+      datasets:[{
+        label:'Leads',
+        data:labels.map(()=>Math.floor(Math.random()*8)+1),
+        backgroundColor:'rgba(15,31,61,.15)',
+        borderColor:'var(--navy)',
+        borderWidth:1.5,
+        borderRadius:4,
+        hoverBackgroundColor:'rgba(245,158,11,.2)',
+        hoverBorderColor:'var(--amber)',
+      }]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{backgroundColor:'#0F1F3D',titleColor:'#F7F6F2',bodyColor:'rgba(247,246,242,.8)',padding:8}},
+      scales:{
+        x:{grid:{display:false},ticks:{font:{family:"'DM Sans',sans-serif",size:10},color:'#9CA3AF'}},
+        y:{grid:{color:'rgba(0,0,0,.04)'},ticks:{font:{family:"'DM Sans',sans-serif",size:10},color:'#9CA3AF',stepSize:2}}
+      }
+    }
+  });
+}
+
+function buildAnalyticsCharts(){
+  const sCtx=document.getElementById('sourceChart');
+  if(sCtx&&!sourceChart){
+    sourceChart=new Chart(sCtx,{
+      type:'doughnut',
+      data:{
+        labels:['WhatsApp','Platform','Direct call','Referral','Social media'],
+        datasets:[{data:[38,29,15,12,6],backgroundColor:['#25D366','#185FA5','#F59E0B','#059669','#534AB7'],borderWidth:2,borderColor:'#fff',hoverOffset:6}]
+      },
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#0F1F3D',titleColor:'#F7F6F2',bodyColor:'rgba(247,246,242,.8)',padding:8}},cutout:'65%'}
+    });
+    const lg=document.getElementById('source-legend');
+    if(lg){
+      const colors=['#25D366','#185FA5','#F59E0B','#059669','#534AB7'];
+      const labels=['WhatsApp (38%)','Platform (29%)','Direct call (15%)','Referral (12%)','Social (6%)'];
+      lg.innerHTML=labels.map((l,i)=>`<span class="legend-item"><span class="legend-dot" style="background:${colors[i]}"></span>${l}</span>`).join('');
+    }
+  }
+  const bCtx=document.getElementById('bigChart');
+  if(bCtx&&!bigChart){
+    const months=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
+    bigChart=new Chart(bCtx,{
+      type:'line',
+      data:{
+        labels:months,
+        datasets:[
+          {label:'Leads',data:[28,32,38,42,35,48,44,52,58,47,61,55],borderColor:'#185FA5',backgroundColor:'rgba(24,95,165,.08)',borderWidth:2,fill:true,tension:.4,pointRadius:3,pointBackgroundColor:'#185FA5'},
+          {label:'Site visits',data:[6,8,9,11,8,13,10,14,16,12,18,15],borderColor:'#F59E0B',backgroundColor:'transparent',borderWidth:2,tension:.4,pointRadius:3,pointBackgroundColor:'#F59E0B'},
+          {label:'Deals',data:[1,1,2,2,1,3,2,3,4,3,4,4],borderColor:'#059669',backgroundColor:'transparent',borderWidth:2,tension:.4,pointRadius:4,pointBackgroundColor:'#059669'},
+        ]
+      },
+      options:{
+        responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,backgroundColor:'#0F1F3D',titleColor:'#F7F6F2',bodyColor:'rgba(247,246,242,.8)',padding:10}},
+        scales:{
+          x:{grid:{display:false},ticks:{font:{family:"'DM Sans',sans-serif",size:11},color:'#9CA3AF'}},
+          y:{grid:{color:'rgba(0,0,0,.04)'},ticks:{font:{family:"'DM Sans',sans-serif",size:11},color:'#9CA3AF'}}
+        }
+      }
+    });
+  }
+  renderTopAreas();
+  renderTopListingsAnalytics();
+}
+
+function renderTopAreas(){
+  const wrap=document.getElementById('top-areas');
+  if(!wrap) return;
+  const areas=[{name:'Whitefield',leads:28,conv:'14%',color:'#F59E0B'},{name:'ITPL Road',leads:11,conv:'18%',color:'#185FA5'},{name:'Koramangala',leads:8,conv:'12%',color:'#059669'}];
+  wrap.innerHTML=areas.map(a=>`
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)">
+      <div style="width:8px;height:8px;border-radius:50%;background:${a.color};flex-shrink:0"></div>
+      <div style="flex:1">
+        <div style="font-size:12px;font-weight:600;color:var(--text-primary)">${a.name}</div>
+        <div style="font-size:11px;color:var(--text-muted)">${a.leads} leads · ${a.conv} conversion</div>
+      </div>
+      <div style="height:4px;width:80px;background:var(--border);border-radius:2px;overflow:hidden"><div style="height:100%;width:${a.leads/30*100}%;background:${a.color};border-radius:2px"></div></div>
+    </div>`).join('')+`<div style="padding-bottom:4px"></div>`;
+}
+
+function renderTopListingsAnalytics(){
+  const wrap=document.getElementById('top-listings-analytics');
+  if(!wrap) return;
+  LISTINGS_DATA.slice(0,4).forEach(l=>{
+    const pct=Math.round(l.leads/l.views*100);
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--border)';
+    row.innerHTML=`
+      <div style="width:40px;height:32px;border-radius:var(--r-md);overflow:hidden;flex-shrink:0"><div style="width:100%;height:100%;background:${l.grad}"></div></div>
+      <div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${l.title}</div><div style="font-size:11px;color:var(--text-muted)">${l.sub}</div></div>
+      <div style="text-align:center;min-width:60px"><div style="font-size:13px;font-weight:700;color:var(--navy)">${l.views}</div><div style="font-size:10px;color:var(--text-muted)">views</div></div>
+      <div style="text-align:center;min-width:60px"><div style="font-size:13px;font-weight:700;color:var(--amber)">${l.leads}</div><div style="font-size:10px;color:var(--text-muted)">leads</div></div>
+      <div style="text-align:center;min-width:60px"><div style="font-size:13px;font-weight:700;color:${pct>4?'var(--emerald)':'var(--red)'}">${pct}%</div><div style="font-size:10px;color:var(--text-muted)">conv.</div></div>`;
+    wrap.appendChild(row);
+  });
+}
+
+/* ══════════════════ SUBSCRIPTION SECTION ══════════════════ */
+function renderSubscriptionSection(){
+  const usageBars=document.getElementById('usage-bars');
+  if(usageBars&&usageBars.innerHTML===''){
+    const items=[{label:'Listings posted',used:47,total:'∞',pct:47},
+      {label:'WhatsApp leads received',used:47,total:60,pct:78},
+      {label:'Featured boosts used',used:3,total:5,pct:60},
+      {label:'Homepage banner slots',used:1,total:1,pct:100}];
+    items.forEach(it=>{
+      const d=document.createElement('div');
+      d.innerHTML=`
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px">
+          <span style="color:var(--text-secondary);font-weight:500">${it.label}</span>
+          <span style="color:var(--navy);font-weight:600">${it.used}${it.total!=='∞'?' / '+it.total:' (unlimited)'}</span>
+        </div>
+        <div style="height:6px;background:var(--border);border-radius:3px;overflow:hidden">
+          <div style="height:100%;width:0%;background:${it.pct>=90?'var(--red)':it.pct>=70?'var(--amber)':'var(--emerald)'};border-radius:3px;transition:width 1s" data-w="${it.pct}%"></div>
+        </div>`;
+      usageBars.appendChild(d);
+    });
+    setTimeout(()=>{ document.querySelectorAll('#usage-bars [data-w]').forEach(b=>b.style.width=b.dataset.w); },200);
+  }
+
+  const bh=document.getElementById('billing-history');
+  if(bh&&bh.innerHTML===''){
+    const bills=[{date:'15 Jan 2026',plan:'Premium',amt:'₹5,999',status:'Paid'},{date:'15 Dec 2025',plan:'Premium',amt:'₹5,999',status:'Paid'},{date:'15 Nov 2025',plan:'Premium',amt:'₹5,999',status:'Paid'},{date:'15 Oct 2025',plan:'Pro → Premium upgrade',amt:'₹3,500',status:'Paid'}];
+    bills.forEach(b=>{
+      const row=document.createElement('div');
+      row.style.cssText='display:flex;align-items:center;gap:12px;padding:11px 18px;border-bottom:1px solid var(--border)';
+      row.innerHTML=`
+        <span style="font-size:12px;color:var(--text-muted);min-width:100px">${b.date}</span>
+        <span style="font-size:12px;font-weight:500;color:var(--text-primary);flex:1">${b.plan}</span>
+        <span style="font-size:13px;font-weight:700;color:var(--navy)">${b.amt}</span>
+        <span class="badge b-green">${b.status}</span>
+        <button class="btn-ghost-sm">PDF</button>`;
+      bh.appendChild(row);
+    });
+  }
+
+  const pc=document.getElementById('plan-comparison');
+  if(pc&&pc.innerHTML===''){
+    const plans=[
+      {name:'Basic',price:'₹999',color:'var(--blue)',features:['10 listings','Email alerts','Basic profile','—','—','—']},
+      {name:'Pro',price:'₹2,499',color:'var(--purple)',features:['50 listings','WhatsApp alerts','Featured placement','Analytics dashboard','—','—']},
+      {name:'Premium',price:'₹5,999',color:'var(--amber2)',current:true,features:['Unlimited listings','Instant WA alerts','Priority placement','Full analytics','Homepage banner','Priority support']},
+      {name:'Enterprise',price:'Custom',color:'var(--navy)',features:['Unlimited','Custom lead routing','BrickShare co-listing','Dedicated manager','Custom marketing','API access']},
+    ];
+    const rows=['Listings','Lead alerts','Search placement','Analytics','Banners','Support'];
+    pc.innerHTML=`
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;min-width:520px">
+          <thead><tr>
+            <th style="padding:12px 18px;text-align:left;font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;background:var(--warm-white);border-bottom:1px solid var(--border)">Feature</th>
+            ${plans.map(p=>`<th style="padding:12px 16px;text-align:center;background:${p.current?'rgba(15,31,61,.04)':'var(--warm-white)'};border-bottom:1px solid var(--border);border-left:1px solid var(--border)">
+              <div style="font-family:var(--font-d);font-size:13px;font-weight:700;color:${p.color}">${p.name}</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px">${p.price}<span style="font-size:10px">/mo</span></div>
+              ${p.current?'<span class="badge b-solid-amber" style="margin-top:4px;display:inline-flex">CURRENT</span>':''}
+            </th>`).join('')}
+          </tr></thead>
+          <tbody>
+            ${rows.map((r,i)=>`<tr>
+              <td style="padding:10px 18px;font-size:12px;font-weight:500;color:var(--text-secondary);border-bottom:1px solid var(--border)">${r}</td>
+              ${plans.map(p=>`<td style="padding:10px 16px;text-align:center;font-size:12px;border-bottom:1px solid var(--border);border-left:1px solid var(--border);background:${p.current?'rgba(15,31,61,.02)':''}">
+                ${p.features[i]==='—'?'<span style="color:var(--border2)">—</span>':`<span style="color:var(--emerald)">✓</span> <span style="color:var(--text-secondary)">${p.features[i]}</span>`}
+              </td>`).join('')}
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+  }
+}
+
+/* ══════════════════ MODALS ══════════════════ */
+function openModal(name){
+  const el=document.getElementById('modal-'+name);
+  if(el) el.classList.add('show');
+}
+function closeModal(name){
+  const el=document.getElementById('modal-'+name);
+  if(el) el.classList.remove('show');
+}
+document.querySelectorAll('.modal-overlay').forEach(o=>{
+  o.addEventListener('click',e=>{ if(e.target===o) o.classList.remove('show'); });
+});
+function submitListing(){
+  closeModal('post-listing');
+  showToast('Listing posted successfully! It will appear in search results within 15 minutes.','success');
+}
+
+/* ══════════════════ TOAST ══════════════════ */
+let toastTimer;
+function showToast(msg,type='info'){
+  const t=document.getElementById('toast-el');
+  const m=document.getElementById('toast-msg');
+  m.textContent=msg;
+  t.className='toast show'+(type==='success'?' success':type==='error'?' error':'');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+/* ══════════════════ MISC ══════════════════ */
+function setPeriod(btn,period){
+  document.querySelectorAll('.active-period').forEach(b=>b.classList.remove('active-period'));
+  btn.classList.add('active-period');
+  btn.style.background='var(--navy)';btn.style.color='#fff';btn.style.borderColor='var(--navy)';
+  if(leadsChart){ leadsChart.data.datasets[0].data=leadsChart.data.labels.map(()=>Math.floor(Math.random()*8)+1); leadsChart.update(); }
+}
+
+/* ══════════════════ SCROLL ANIMATIONS ══════════════════ */
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('vis');}),{threshold:.08});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+/* ══════════════════ INIT ══════════════════ */
+renderRecentLeads();
+renderLeadsTable();
+renderListingsTable();
+renderActivity();
+renderFunnel();
+setTimeout(buildLeadVolumeChart,300);
+setTimeout(()=>{ const sf=document.getElementById('sub-fill'); if(sf) sf.style.width='47%'; },400);
+</script>
+</body>
+</html>

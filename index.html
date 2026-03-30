@@ -1,0 +1,3296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>realcoordinator.com — India's Most Trusted Real Estate Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=DM+Sans:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --navy: #0F1F3D;
+      --navy2: #1B3566;
+      --navy3: #0C1829;
+      --amber: #F59E0B;
+      --amber2: #E08E00;
+      --amber3: #FAEEDA;
+      --amber4: #FEF3C7;
+      --amber5: #FFFBEB;
+      --emerald: #059669;
+      --emerald2: #D1FAE5;
+      --emerald3: #065F46;
+      --blue: #185FA5;
+      --blue2: #E6F1FB;
+      --blue3: #0C447C;
+      --warm-white: #F7F6F2;
+      --white: #FFFFFF;
+      --text-primary: #1A1A1A;
+      --text-secondary: #6B7280;
+      --text-muted: #9CA3AF;
+      --border: #E8E6DF;
+      --border2: #D1CFC7;
+      --red: #DC2626;
+      --red2: #FEE2E2;
+      --red3: #991B1B;
+      --purple2: #EEEDFE;
+      --purple3: #534AB7;
+      --font-display: 'Sora', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --r-sm: 4px;
+      --r-md: 8px;
+      --r-lg: 12px;
+      --r-xl: 16px;
+      --r-2xl: 24px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, .08);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, .12);
+      --shadow-lg: 0 8px 32px rgba(0, 0, 0, .16);
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--warm-white);
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-x: hidden
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar {
+      width: 6px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--warm-white)
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border2);
+      border-radius: 3px
+    }
+
+    /* ─── UTILITY ─── */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px
+    }
+
+    .flex {
+      display: flex
+    }
+
+    .flex-center {
+      align-items: center
+    }
+
+    .flex-between {
+      justify-content: space-between
+    }
+
+    .gap-4 {
+      gap: 4px
+    }
+
+    .gap-6 {
+      gap: 6px
+    }
+
+    .gap-8 {
+      gap: 8px
+    }
+
+    .gap-10 {
+      gap: 10px
+    }
+
+    .gap-12 {
+      gap: 12px
+    }
+
+    .gap-16 {
+      gap: 16px
+    }
+
+    .gap-20 {
+      gap: 20px
+    }
+
+    .gap-24 {
+      gap: 24px
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-weight: 500;
+      transition: all .15s;
+      border-radius: var(--r-md);
+      white-space: nowrap
+    }
+
+    .btn-sm {
+      height: 34px;
+      padding: 0 14px;
+      font-size: 12px
+    }
+
+    .btn-md {
+      height: 42px;
+      padding: 0 20px;
+      font-size: 13px
+    }
+
+    .btn-lg {
+      height: 48px;
+      padding: 0 28px;
+      font-size: 14px
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff
+    }
+
+    .btn-navy:hover {
+      background: var(--navy2)
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: var(--navy);
+      font-weight: 600
+    }
+
+    .btn-amber:hover {
+      background: var(--amber2)
+    }
+
+    .btn-ghost-white {
+      background: transparent;
+      border: 1px solid rgba(247, 246, 242, .35);
+      color: #fff
+    }
+
+    .btn-ghost-white:hover {
+      background: rgba(255, 255, 255, .1)
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-primary)
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--navy);
+      background: var(--warm-white)
+    }
+
+    .btn-wa {
+      background: #25D366;
+      color: #fff;
+      font-size: 12px;
+      height: 34px;
+      padding: 0 12px
+    }
+
+    .btn-wa:hover {
+      background: #1DA851
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--r-sm)
+    }
+
+    .badge-green {
+      background: var(--emerald);
+      color: #fff
+    }
+
+    .badge-amber {
+      background: var(--amber);
+      color: var(--navy)
+    }
+
+    .badge-blue {
+      background: var(--blue);
+      color: #fff
+    }
+
+    .badge-red {
+      background: var(--red);
+      color: #fff
+    }
+
+    .badge-outline-green {
+      background: var(--emerald2);
+      color: var(--emerald3);
+      border: 1px solid var(--emerald)
+    }
+
+    .badge-outline-amber {
+      background: var(--amber5);
+      color: #92400E;
+      border: 1px solid var(--amber)
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all .12s;
+      white-space: nowrap
+    }
+
+    .chip:hover {
+      border-color: var(--navy);
+      color: var(--navy)
+    }
+
+    .chip.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy)
+    }
+
+    .chip-amber.active {
+      background: var(--amber);
+      color: var(--navy);
+      border-color: var(--amber)
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--navy);
+      line-height: 1.3
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px
+    }
+
+    .view-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--blue);
+      text-decoration: none;
+      transition: gap .12s
+    }
+
+    .view-all:hover {
+      gap: 8px
+    }
+
+    .view-all svg {
+      transition: transform .12s
+    }
+
+    .view-all:hover svg {
+      transform: translateX(3px)
+    }
+
+    /* ─── NAVBAR ─── */
+    #navbar {
+      background: var(--navy);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, .06)
+    }
+
+    .nav-inner {
+      height: 62px;
+      display: flex;
+      align-items: center;
+      gap: 0
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--warm-white);
+      letter-spacing: -.5px;
+      margin-right: 32px;
+      white-space: nowrap;
+      text-decoration: none
+    }
+
+    .logo span {
+      color: var(--amber)
+    }
+
+    .logo small {
+      font-size: 11px;
+      font-weight: 400;
+      color: rgba(247, 246, 242, .4);
+      margin-left: 2px
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex: 1
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: rgba(247, 246, 242, .72);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--r-md);
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: all .15s;
+      white-space: nowrap;
+      text-decoration: none
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--warm-white);
+      background: rgba(255, 255, 255, .1)
+    }
+
+    .nav-link svg {
+      opacity: .6;
+      transition: transform .2s
+    }
+
+    .nav-link:hover svg,
+    .nav-link.active svg {
+      transform: rotate(180deg);
+      opacity: 1
+    }
+
+    .nav-badge {
+      background: var(--emerald);
+      color: #fff;
+      font-size: 9px;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-weight: 700;
+      letter-spacing: .3px
+    }
+
+    .nav-badge-new {
+      background: var(--blue);
+      color: #fff;
+      font-size: 9px;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-weight: 700
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: 16px
+    }
+
+    .nav-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--r-md);
+      background: rgba(255, 255, 255, .1);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--warm-white);
+      transition: background .15s
+    }
+
+    .nav-icon-btn:hover {
+      background: rgba(255, 255, 255, .18)
+    }
+
+    /* mega menu */
+    .mega-wrap {
+      position: absolute;
+      top: 62px;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 2px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: all .18s;
+      z-index: 999
+    }
+
+    .mega-wrap.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0)
+    }
+
+    .mega-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 20px 32px 24px
+    }
+
+    .mega-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: var(--r-lg);
+      cursor: pointer;
+      transition: background .12s;
+      text-decoration: none
+    }
+
+    .mega-item:hover {
+      background: var(--warm-white)
+    }
+
+    .mega-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--r-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0
+    }
+
+    .mega-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px
+    }
+
+    .mega-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.4
+    }
+
+    .mega-popular {
+      padding: 12px 32px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .mega-popular-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-right: 4px
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+      padding: 44px 32px 72px
+    }
+
+    .hero-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: .14;
+      pointer-events: none
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center
+    }
+
+    .hero-trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(245, 158, 11, .14);
+      border: 1px solid rgba(245, 158, 11, .3);
+      color: var(--amber);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 16px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      letter-spacing: .3px
+    }
+
+    .hero-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--amber);
+      border-radius: 50%;
+      animation: pulse-dot 2s infinite
+    }
+
+    @keyframes pulse-dot {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .6;
+        transform: scale(.8)
+      }
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 600;
+      color: var(--warm-white);
+      line-height: 1.2;
+      margin-bottom: 10px;
+      letter-spacing: -.5px
+    }
+
+    .hero-h1 span {
+      color: var(--amber)
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: rgba(247, 246, 242, .6);
+      margin-bottom: 32px;
+      font-weight: 400
+    }
+
+    /* search card */
+    .search-card {
+      background: var(--white);
+      border-radius: var(--r-2xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      max-width: 880px;
+      margin: 0 auto
+    }
+
+    .search-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+      padding: 0 8px;
+      overflow-x: auto;
+      scrollbar-width: none
+    }
+
+    .search-tabs::-webkit-scrollbar {
+      display: none
+    }
+
+    .search-tab {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 14px 18px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-secondary);
+      border-bottom: 2.5px solid transparent;
+      margin-bottom: -1px;
+      transition: all .15s;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .search-tab:hover {
+      color: var(--navy)
+    }
+
+    .search-tab.active {
+      color: var(--navy);
+      border-bottom-color: var(--amber);
+      font-weight: 600
+    }
+
+    .search-tab .tab-pill {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 3px;
+      letter-spacing: .3px
+    }
+
+    .search-tab .tab-green {
+      background: var(--emerald);
+      color: #fff
+    }
+
+    .search-tab .tab-blue {
+      background: var(--blue);
+      color: #fff
+    }
+
+    .search-tab .tab-amber {
+      background: var(--amber);
+      color: var(--navy)
+    }
+
+    /* invest mode */
+    .invest-bar {
+      display: none;
+      padding: 14px 20px 0;
+      background: linear-gradient(to right, var(--amber5), var(--amber4));
+      border-bottom: 1px solid rgba(245, 158, 11, .25)
+    }
+
+    .invest-bar.show {
+      display: block
+    }
+
+    .invest-bar-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #92400E;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .invest-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 14px
+    }
+
+    .invest-slider-row label {
+      font-size: 12px;
+      color: #854F0B;
+      white-space: nowrap;
+      font-weight: 500
+    }
+
+    .invest-slider-row input[type=range] {
+      flex: 1;
+      accent-color: var(--amber)
+    }
+
+    .invest-result-val {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      min-width: 140px;
+      text-align: right
+    }
+
+    .invest-result-sub {
+      font-size: 10px;
+      color: #854F0B;
+      text-align: right;
+      margin-top: 1px
+    }
+
+    /* search body */
+    .search-body {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 16px 20px
+    }
+
+    .prop-type-select {
+      height: 48px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      font-size: 13px;
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      background: var(--warm-white);
+      cursor: pointer;
+      white-space: nowrap;
+      min-width: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color .12s
+    }
+
+    .prop-type-select:hover {
+      border-color: var(--navy)
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      pointer-events: none;
+      color: var(--text-muted)
+    }
+
+    .search-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 48px 0 42px;
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      font-size: 14px;
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      outline: none;
+      background: var(--white);
+      transition: border-color .15s, box-shadow .15s
+    }
+
+    .search-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(24, 95, 165, .1)
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted)
+    }
+
+    .near-me {
+      position: absolute;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--blue);
+      cursor: pointer
+    }
+
+    .search-btn {
+      height: 48px;
+      padding: 0 28px;
+      border: none;
+      border-radius: var(--r-md);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: var(--font-body);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all .15s;
+      white-space: nowrap
+    }
+
+    .search-btn.mode-buy {
+      background: var(--navy);
+      color: #fff
+    }
+
+    .search-btn.mode-buy:hover {
+      background: var(--navy2)
+    }
+
+    .search-btn.mode-invest {
+      background: var(--amber);
+      color: var(--navy)
+    }
+
+    .search-btn.mode-invest:hover {
+      background: var(--amber2)
+    }
+
+    .search-btn.mode-rent {
+      background: var(--navy);
+      color: #fff
+    }
+
+    .search-btn.mode-rent:hover {
+      background: var(--navy2)
+    }
+
+    .search-btn.mode-commercial {
+      background: var(--navy);
+      color: #fff
+    }
+
+    .search-btn.mode-commercial:hover {
+      background: var(--navy2)
+    }
+
+    .search-btn.mode-plots {
+      background: var(--navy);
+      color: #fff
+    }
+
+    .search-btn.mode-new {
+      background: var(--navy);
+      color: #fff
+    }
+
+    /* city chips */
+    .city-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px 16px;
+      flex-wrap: wrap
+    }
+
+    .city-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-right: 2px
+    }
+
+    /* recent */
+    .recent-bar {
+      background: var(--warm-white);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 32px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none
+    }
+
+    .recent-bar::-webkit-scrollbar {
+      display: none
+    }
+
+    .recent-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      margin-right: 2px
+    }
+
+    .recent-chip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 4px 12px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all .12s;
+      flex-shrink: 0
+    }
+
+    .recent-chip:hover {
+      border-color: var(--navy);
+      color: var(--navy)
+    }
+
+    /* ─── TRUST BAR ─── */
+    .trust-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border)
+    }
+
+    .trust-bar-inner {
+      display: flex;
+      align-items: stretch;
+      justify-content: center
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 28px;
+      border-right: 1px solid var(--border);
+      flex: 1;
+      max-width: 320px
+    }
+
+    .trust-item:last-child {
+      border-right: none
+    }
+
+    .trust-icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0
+    }
+
+    .trust-text-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px
+    }
+
+    .trust-text-sub {
+      font-size: 11px;
+      color: var(--text-muted)
+    }
+
+    /* ─── SECTIONS ─── */
+    .section {
+      padding: 56px 0
+    }
+
+    .section-alt {
+      background: var(--white)
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 28px
+    }
+
+    /* ─── PROPERTY CARDS ─── */
+    .props-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px
+    }
+
+    .prop-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all .2s;
+      position: relative
+    }
+
+    .prop-card-link {
+      text-decoration: none;
+      color: inherit;
+      display: block
+    }
+
+    .prop-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md)
+    }
+
+    .card-photo {
+      height: 190px;
+      position: relative;
+      overflow: hidden;
+      background: #C8D5E8
+    }
+
+    .card-photo-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .card-photo-gradient {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: linear-gradient(transparent, rgba(15, 31, 61, .5))
+    }
+
+    .card-badges {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap
+    }
+
+    .card-save {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      background: rgba(255, 255, 255, .92);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: none;
+      font-size: 15px;
+      transition: all .12s;
+      color: #999
+    }
+
+    .card-save:hover,
+    .card-save.saved {
+      color: var(--red)
+    }
+
+    .card-body {
+      padding: 14px 16px
+    }
+
+    .card-price {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 1px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px
+    }
+
+    .card-price-psf {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted)
+    }
+
+    .card-detail {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 6px
+    }
+
+    .card-emi {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--emerald2);
+      color: var(--emerald3);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: var(--r-sm);
+      margin-bottom: 12px
+    }
+
+    .card-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 10px
+    }
+
+    .card-agent {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .agent-av {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0
+    }
+
+    .agent-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 1px
+    }
+
+    .agent-meta {
+      font-size: 11px;
+      color: var(--text-muted)
+    }
+
+    /* ─── BRICKSHARE ─── */
+    .brick-section {
+      background: var(--amber5);
+      border-top: 2px solid var(--amber4);
+      border-bottom: 2px solid var(--amber4);
+      padding: 56px 0
+    }
+
+    .brick-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center
+    }
+
+    .brick-left h2 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 10px
+    }
+
+    .brick-left h2 span {
+      color: #B45309
+    }
+
+    .brick-left p {
+      font-size: 15px;
+      color: #6B4E1A;
+      line-height: 1.7;
+      margin-bottom: 24px
+    }
+
+    .brick-stats {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 28px
+    }
+
+    .brick-stat-val {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--navy)
+    }
+
+    .brick-stat-label {
+      font-size: 12px;
+      color: #854F0B;
+      margin-top: 2px
+    }
+
+    .sebi-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, .1);
+      border: 1px solid rgba(245, 158, 11, .35);
+      color: #92400E;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: var(--r-md);
+      margin-bottom: 20px
+    }
+
+    .brick-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px
+    }
+
+    .brick-card {
+      background: linear-gradient(135deg, var(--amber5), var(--amber4));
+      border: 1.5px solid var(--amber);
+      border-radius: var(--r-xl);
+      padding: 18px;
+      transition: all .18s
+    }
+
+    .brick-card:hover {
+      box-shadow: 0 4px 20px rgba(245, 158, 11, .2);
+      transform: translateY(-2px)
+    }
+
+    .brick-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 4px
+    }
+
+    .brick-card-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      color: #412402
+    }
+
+    .brick-card-loc {
+      font-size: 12px;
+      color: #854F0B;
+      margin-bottom: 12px
+    }
+
+    .progress-wrap {
+      margin-bottom: 6px
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #854F0B;
+      margin-bottom: 6px;
+      font-weight: 500
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--amber4);
+      border-radius: 4px;
+      overflow: hidden
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #B45309;
+      border-radius: 4px;
+      transition: width 1.2s ease-out
+    }
+
+    .brick-mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0
+    }
+
+    .brick-mini-stat {
+      background: var(--amber4);
+      border-radius: var(--r-md);
+      padding: 8px;
+      text-align: center
+    }
+
+    .brick-mini-val {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: #412402
+    }
+
+    .brick-mini-label {
+      font-size: 9px;
+      color: #854F0B;
+      margin-top: 1px
+    }
+
+    /* ─── PROPERTY TYPES ─── */
+    .types-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 12px
+    }
+
+    .type-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 20px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all .18s
+    }
+
+    .type-card:hover {
+      border-color: var(--navy);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-2px)
+    }
+
+    .type-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--r-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+      font-size: 22px
+    }
+
+    .type-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary)
+    }
+
+    .type-count {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px
+    }
+
+    /* ─── CITIES ─── */
+    .cities-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px
+    }
+
+    .city-card {
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all .18s;
+      position: relative
+    }
+
+    a.city-card { text-decoration: none; color: inherit; display: block }
+
+    .city-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md)
+    }
+
+    .city-card-bg {
+      height: 140px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .city-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 30%, rgba(15, 31, 61, .8))
+    }
+
+    .city-card-body {
+      padding: 12px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 var(--r-xl) var(--r-xl)
+    }
+
+    .city-card-name {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy)
+    }
+
+    .city-card-count {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px
+    }
+
+    /* city illustrations */
+    .city-bg-1 {
+      background: url('images/city_bangalore_1773938876840.png') center/cover
+    }
+
+    .city-bg-2 {
+      background: url('images/city_mumbai_1773938893597.png') center/cover
+    }
+
+    .city-bg-3 {
+      background: url('images/city_hyderabad_1773938912562.png') center/cover
+    }
+
+    .city-bg-4 {
+      background: url('images/city_pune_1773938929736.png') center/cover
+    }
+
+    .city-bg-5 {
+      background: url('images/city_chennai_1773938949310.png') center/cover
+    }
+
+    .city-bg-6 {
+      background: url('images/city_delhi_1773938968028.png') center/cover
+    }
+
+    /* ─── PRICE TRENDS ─── */
+    .trends-wrap {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 32px;
+      align-items: start
+    }
+
+    .trends-chart-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 24px
+    }
+
+    .trends-chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px
+    }
+
+    .trends-chart-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy)
+    }
+
+    .trend-tabs {
+      display: flex;
+      gap: 4px
+    }
+
+    .trend-tab {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all .12s
+    }
+
+    .trend-tab.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy)
+    }
+
+    .chart-area {
+      height: 180px;
+      position: relative
+    }
+
+    canvas {
+      width: 100% !important
+    }
+
+    .trends-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .locality-row {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all .15s
+    }
+
+    .locality-row:hover {
+      border-color: var(--navy);
+      background: var(--warm-white)
+    }
+
+    .locality-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary)
+    }
+
+    .locality-price {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px
+    }
+
+    .locality-up {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--emerald);
+      display: flex;
+      align-items: center;
+      gap: 2px
+    }
+
+    /* ─── WHY ─── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px
+    }
+
+    .why-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 28px;
+      transition: all .18s
+    }
+
+    .why-card:hover {
+      border-color: var(--navy);
+      box-shadow: var(--shadow-sm)
+    }
+
+    .why-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--r-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px
+    }
+
+    .why-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 8px
+    }
+
+    .why-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.7
+    }
+
+    /* ─── AGENT CTA ─── */
+    .agent-cta {
+      background: var(--navy);
+      padding: 56px 0;
+      overflow: hidden;
+      position: relative
+    }
+
+    .agent-cta-bg {
+      position: absolute;
+      inset: 0;
+      opacity: .08
+    }
+
+    .agent-cta-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center
+    }
+
+    .agent-cta h2 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--warm-white);
+      line-height: 1.3;
+      margin-bottom: 12px
+    }
+
+    .agent-cta h2 span {
+      color: var(--amber)
+    }
+
+    .agent-cta p {
+      font-size: 15px;
+      color: rgba(247, 246, 242, .65);
+      line-height: 1.7;
+      margin-bottom: 28px
+    }
+
+    .agent-plan-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .agent-plan-card {
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: var(--r-lg);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: background .15s;
+      cursor: pointer
+    }
+
+    .agent-plan-card:hover {
+      background: rgba(255, 255, 255, .14)
+    }
+
+    .agent-plan-card.featured {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, .12)
+    }
+
+    .plan-price {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--amber);
+      min-width: 80px
+    }
+
+    .plan-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--warm-white)
+    }
+
+    .plan-desc {
+      font-size: 12px;
+      color: rgba(247, 246, 242, .6);
+      margin-top: 2px
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--navy3);
+      color: rgba(247, 246, 242, .75);
+      padding: 48px 0 0
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, .1)
+    }
+
+    .footer-brand .logo {
+      font-size: 18px;
+      display: block;
+      margin-bottom: 14px
+    }
+
+    .footer-tagline {
+      font-size: 13px;
+      line-height: 1.7;
+      color: rgba(247, 246, 242, .55);
+      margin-bottom: 20px;
+      max-width: 280px
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 8px
+    }
+
+    .social-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--r-md);
+      background: rgba(255, 255, 255, .08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background .12s;
+      border: none
+    }
+
+    .social-btn:hover {
+      background: rgba(255, 255, 255, .16)
+    }
+
+    .footer-col h4 {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(247, 246, 242, .45);
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin-bottom: 14px
+    }
+
+    .footer-link {
+      display: block;
+      font-size: 13px;
+      color: rgba(247, 246, 242, .65);
+      text-decoration: none;
+      margin-bottom: 8px;
+      transition: color .12s;
+      cursor: pointer
+    }
+
+    .footer-link:hover {
+      color: var(--warm-white)
+    }
+
+    .footer-bottom {
+      padding: 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(247, 246, 242, .35)
+    }
+
+    .footer-bottom a {
+      color: rgba(247, 246, 242, .35);
+      text-decoration: none;
+      margin-left: 20px;
+      transition: color .12s
+    }
+
+    .footer-bottom a:hover {
+      color: rgba(247, 246, 242, .6)
+    }
+
+    .compliance-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px
+    }
+
+    .compliance-badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: var(--r-sm);
+      border: 1px solid rgba(247, 246, 242, .15);
+      color: rgba(247, 246, 242, .5)
+    }
+
+    /* ─── SCROLL ANIMATIONS ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .5s, transform .5s
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: none
+    }
+
+    .stagger-1 {
+      transition-delay: .1s
+    }
+
+    .stagger-2 {
+      transition-delay: .2s
+    }
+
+    .stagger-3 {
+      transition-delay: .3s
+    }
+
+    .stagger-4 {
+      transition-delay: .4s
+    }
+
+    .stagger-5 {
+      transition-delay: .5s
+    }
+
+    .stagger-6 {
+      transition-delay: .6s
+    }
+
+    /* ─── MOBILE BOTTOM NAV ─── */
+    .mob-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      z-index: 2000;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, .04)
+    }
+
+    .mob-nav-inner {
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 env(safe-area-inset-bottom)
+    }
+
+    .mob-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      flex: 1
+    }
+
+    .mob-item.active {
+      color: var(--navy)
+    }
+
+    .mob-item.active-amber {
+      color: var(--amber)
+    }
+
+    .mob-item svg {
+      stroke: currentColor;
+      width: 24px;
+      height: 24px
+    }
+
+    /* ─── MOBILE ─── */
+    @media(max-width:900px) {
+      body {
+        padding-bottom: 60px
+      }
+
+      .mob-nav {
+        display: block
+      }
+
+      .nav-links {
+        display: none
+      }
+
+      .props-grid {
+        grid-template-columns: 1fr
+      }
+
+      .types-grid {
+        grid-template-columns: repeat(4, 1fr)
+      }
+
+      .cities-grid {
+        grid-template-columns: repeat(3, 1fr)
+      }
+
+      .brick-inner {
+        grid-template-columns: 1fr
+      }
+
+      .agent-cta-inner {
+        grid-template-columns: 1fr
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .trends-wrap {
+        grid-template-columns: 1fr
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr
+      }
+
+      .container {
+        padding: 0 16px
+      }
+
+      .hero-h1 {
+        font-size: 28px
+      }
+
+      #hero {
+        padding: 28px 16px 48px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════ NAVBAR ═══════════ -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a class="logo" href="index.html">real<span>coordinator</span><small>.com</small></a>
+
+      <div class="nav-links">
+        <button class="nav-link active" id="nav-buy" onclick="openMega('buy',this)">
+          Buy
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M2 4l4 4 4-4" />
+          </svg>
+        </button>
+        <button class="nav-link" id="nav-rent" onclick="openMega('rent',this)">
+          Rent
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M2 4l4 4 4-4" />
+          </svg>
+        </button>
+        <a class="nav-link" href="invest.html">
+          Invest <span class="nav-badge">BrickShare</span>
+        </a>
+        <button class="nav-link" onclick="switchTab('sell')">
+          Sell
+        </button>
+        <a class="nav-link" href="agent-profile.html">Agents</a>
+      </div>
+
+      <div class="nav-right">
+        <button class="nav-icon-btn" title="Notifications">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+        </button>
+        <button class="btn btn-md btn-ghost-white">Login</button>
+        <button class="btn btn-md btn-amber"
+          onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">Post Property Free</button>
+      </div>
+    </div>
+
+    <!-- mega menus -->
+    <div class="mega-wrap" id="mega-buy">
+      <div class="container">
+        <div class="mega-grid">
+          <a class="mega-item" onclick="switchTab('buy')">
+            <div class="mega-icon" style="background:#E6F1FB">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2">
+                <rect x="3" y="8" width="18" height="13" rx="2" />
+                <path d="M1 8l11-5 11 5" />
+              </svg>
+            </div>
+            <div>
+              <div class="mega-title">Buy residential</div>
+              <div class="mega-desc">Flats, Houses, Villas, Row Houses</div>
+            </div>
+          </a>
+          <a class="mega-item" onclick="switchTab('commercial')">
+            <div class="mega-icon" style="background:#EAF3DE">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="2">
+                <rect x="2" y="3" width="20" height="18" rx="2" />
+                <line x1="9" y1="3" x2="9" y2="21" />
+                <line x1="15" y1="3" x2="15" y2="21" />
+              </svg>
+            </div>
+            <div>
+              <div class="mega-title">Commercial spaces</div>
+              <div class="mega-desc">Offices, Shops, Showrooms, Warehouses</div>
+            </div>
+          </a>
+          <a class="mega-item" onclick="switchTab('plots')">
+            <div class="mega-icon" style="background:#FAEEDA">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="1" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="12" y1="3" x2="12" y2="21" />
+              </svg>
+            </div>
+            <div>
+              <div class="mega-title">Plots & Land</div>
+              <div class="mega-desc">Residential, Agricultural, NA Plots</div>
+            </div>
+          </a>
+          <a class="mega-item" onclick="switchTab('new')">
+            <div class="mega-icon" style="background:#EEEDFE">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="2">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </div>
+            <div>
+              <div class="mega-title">New projects</div>
+              <div class="mega-desc">Under construction, Pre-launches</div>
+            </div>
+          </a>
+        </div>
+        <div class="mega-popular">
+          <span class="mega-popular-label">Popular:</span>
+          <span class="chip" style="font-size:11px;padding:3px 10px">2BHK Bangalore</span>
+          <span class="chip" style="font-size:11px;padding:3px 10px">3BHK Hyderabad</span>
+          <span class="chip" style="font-size:11px;padding:3px 10px">Villas Pune</span>
+          <span class="chip" style="font-size:11px;padding:3px 10px">Plots near Mysore</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mega-wrap" id="mega-rent">
+      <div class="container">
+        <div class="mega-grid">
+          <a class="mega-item" onclick="switchTab('rent')">
+            <div class="mega-icon" style="background:#E6F1FB">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+            </div>
+            <div>
+              <div class="mega-title">Rent residential</div>
+              <div class="mega-desc">Flats, PG / Hostel, Co-living spaces</div>
+            </div>
+          </a>
+          <a class="mega-item">
+            <div class="mega-icon" style="background:#EAF3DE">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="2">
+                <rect x="2" y="3" width="20" height="18" rx="2" />
+              </svg>
+            </div>
+            <div>
+              <div class="mega-title">Rent commercial</div>
+              <div class="mega-desc">Offices, Warehouses, Retail spaces</div>
+            </div>
+          </a>
+          <a class="mega-item">
+            <div class="mega-icon" style="background:#FBEAF0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#993556" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v4l3 3" />
+              </svg>
+            </div>
+            <div>
+              <div class="mega-title">Short-term rentals</div>
+              <div class="mega-desc">Furnished, serviced apartments</div>
+            </div>
+          </a>
+          <a class="mega-item">
+            <div class="mega-icon" style="background:#FAEEDA">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <div>
+              <div class="mega-title">Tenant services</div>
+              <div class="mega-desc">Agreement, verification, deposits</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+
+  </nav>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section id="hero">
+    <svg class="hero-bg-svg" viewBox="0 0 1440 400" xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+          <path d="M60 0L0 0 0 60" fill="none" stroke="#1B3566" stroke-width="1.0" opacity=".8" />
+        </pattern>
+      </defs>
+      <rect width="1440" height="400" fill="url(#grid)" />
+      <rect x="80" y="80" width="55" height="200" rx="3" fill="#1B3566" opacity=".5" />
+      <rect x="88" y="50" width="38" height="230" rx="2" fill="#1B3566" opacity=".3" />
+      <rect x="160" y="100" width="75" height="180" rx="3" fill="#1B3566" opacity=".4" />
+      <rect x="172" y="60" width="50" height="220" rx="2" fill="#1B3566" opacity=".25" />
+      <rect x="180" y="30" width="28" height="250" rx="2" fill="#1B3566" opacity=".15" />
+      <rect x="270" y="110" width="65" height="170" rx="3" fill="#1B3566" opacity=".4" />
+      <rect x="282" y="70" width="42" height="210" rx="2" fill="#1B3566" opacity=".25" />
+      <rect x="370" y="85" width="85" height="195" rx="3" fill="#1B3566" opacity=".4" />
+      <rect x="382" y="45" width="58" height="235" rx="2" fill="#1B3566" opacity=".25" />
+      <rect x="490" y="92" width="62" height="188" rx="3" fill="#1B3566" opacity=".35" />
+      <rect x="502" y="55" width="38" height="225" rx="2" fill="#1B3566" opacity=".2" />
+      <rect x="580" y="75" width="78" height="205" rx="3" fill="#1B3566" opacity=".4" />
+      <rect x="592" y="40" width="52" height="240" rx="2" fill="#1B3566" opacity=".25" />
+      <rect x="690" y="88" width="68" height="192" rx="3" fill="#1B3566" opacity=".35" />
+      <rect x="702" y="50" width="44" height="230" rx="2" fill="#1B3566" opacity=".2" />
+      <rect x="795" y="95" width="72" height="185" rx="3" fill="#1B3566" opacity=".35" />
+      <rect x="807" y="55" width="48" height="225" rx="2" fill="#1B3566" opacity=".2" />
+      <rect x="900" y="80" width="80" height="200" rx="3" fill="#1B3566" opacity=".4" />
+      <rect x="912" y="45" width="54" height="235" rx="2" fill="#1B3566" opacity=".25" />
+      <rect x="1010" y="90" width="70" height="190" rx="3" fill="#1B3566" opacity=".35" />
+      <rect x="1022" y="55" width="45" height="225" rx="2" fill="#1B3566" opacity=".2" />
+      <rect x="1115" y="82" width="74" height="198" rx="3" fill="#1B3566" opacity=".35" />
+      <rect x="1127" y="48" width="48" height="232" rx="2" fill="#1B3566" opacity=".2" />
+      <rect x="1225" y="78" width="80" height="202" rx="3" fill="#1B3566" opacity=".4" />
+      <rect x="1237" y="42" width="54" height="238" rx="2" fill="#1B3566" opacity=".25" />
+      <rect x="1360" y="92" width="68" height="188" rx="3" fill="#1B3566" opacity=".3" />
+      <line x1="0" y1="280" x2="1440" y2="280" stroke="#1B3566" stroke-width="10" opacity=".4" />
+      <line x1="0" y1="320" x2="1440" y2="320" stroke="#1B3566" stroke-width="5" opacity=".2" />
+      <line x1="140" y1="280" x2="140" y2="400" stroke="#1B3566" stroke-width="5" opacity=".2" />
+      <line x1="350" y1="280" x2="350" y2="400" stroke="#1B3566" stroke-width="5" opacity=".2" />
+      <line x1="555" y1="280" x2="555" y2="400" stroke="#1B3566" stroke-width="5" opacity=".2" />
+      <line x1="755" y1="280" x2="755" y2="400" stroke="#1B3566" stroke-width="5" opacity=".2" />
+      <line x1="960" y1="280" x2="960" y2="400" stroke="#1B3566" stroke-width="5" opacity=".2" />
+      <line x1="1160" y1="280" x2="1160" y2="400" stroke="#1B3566" stroke-width="5" opacity=".2" />
+      <line x1="1360" y1="280" x2="1360" y2="400" stroke="#1B3566" stroke-width="5" opacity=".2" />
+    </svg>
+
+    <div class="hero-inner">
+      <div class="hero-trust-pill">
+        <div class="hero-dot"></div>
+        SEBI &nbsp;·&nbsp; RERA &nbsp;·&nbsp; KYC Verified Platform
+      </div>
+      <h1 class="hero-h1">India's most trusted<br><span>real estate</span> platform</h1>
+      <p class="hero-sub">Buy, Rent, Invest, or Sell — everything legally verified, in one place.</p>
+
+      <div class="search-card">
+        <div class="search-tabs" id="search-tabs">
+          <button class="search-tab active" id="tab-buy" onclick="switchTab('buy')">Buy</button>
+          <button class="search-tab" id="tab-rent" onclick="switchTab('rent')">Rent</button>
+          <button class="search-tab" id="tab-invest" onclick="switchTab('invest')">
+            Invest <span class="tab-pill tab-amber">BrickShare</span>
+          </button>
+          <button class="search-tab" id="tab-sell" onclick="switchTab('sell')">Sell</button>
+        </div>
+
+        <div class="invest-bar" id="invest-bar">
+          <div class="invest-bar-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23" />
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+            Estimate your returns — adjust investment amount
+          </div>
+          <div class="invest-slider-row">
+            <label>Investment amount</label>
+            <input type="range" min="1" max="100" value="5" id="inv-range" step="1" oninput="calcInvest(this.value)">
+            <div style="text-align:right">
+              <div class="invest-result-val" id="inv-val">₹5 Lakhs</div>
+              <div class="invest-result-sub" id="inv-sub">≈ ₹15.55L projected in 5 yrs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="search-body">
+          <div class="prop-type-select" id="prop-select-btn" onclick="togglePropDropdown()">
+            <span id="prop-select-txt">All Residential</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#6B7280" stroke-width="1.5">
+              <path d="M3 5l4 4 4-4" />
+            </svg>
+          </div>
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input class="search-input" id="main-search" placeholder='Search "3 BHK for sale in Bangalore"'>
+            <span class="near-me" onclick="setNearMe()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3" />
+                <line x1="12" y1="2" x2="12" y2="6" />
+                <line x1="12" y1="18" x2="12" y2="22" />
+                <line x1="2" y1="12" x2="6" y2="12" />
+                <line x1="18" y1="12" x2="22" y2="12" />
+              </svg>
+              Near me
+            </span>
+          </div>
+          <button class="search-btn mode-buy" id="search-btn" onclick="doSearch()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <span id="search-btn-txt">Search</span>
+          </button>
+        </div>
+
+        <div class="city-row" id="city-row">
+          <span class="city-label">Popular cities:</span>
+          <span class="chip active" onclick="selCity(this,'Bangalore')">Bangalore</span>
+          <span class="chip" onclick="selCity(this,'Mumbai')">Mumbai</span>
+          <span class="chip" onclick="selCity(this,'Hyderabad')">Hyderabad</span>
+          <span class="chip" onclick="selCity(this,'Pune')">Pune</span>
+          <span class="chip" onclick="selCity(this,'Chennai')">Chennai</span>
+          <span class="chip" onclick="selCity(this,'Delhi NCR')">Delhi NCR</span>
+          <span class="chip" onclick="selCity(this,'Kochi')">Kochi</span>
+          <span class="chip" onclick="selCity(this,'Ahmedabad')">Ahmedabad</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- recent + trust -->
+  <div class="recent-bar">
+    <span class="recent-label">Recent searches:</span>
+    <span class="recent-chip">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10" />
+        <polyline points="12 6 12 12 16 14" />
+      </svg>
+      3 BHK Whitefield, Bangalore
+    </span>
+    <span class="recent-chip">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10" />
+        <polyline points="12 6 12 12 16 14" />
+      </svg>
+      Plots Sarjapur under ₹50L
+    </span>
+    <span class="recent-chip">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10" />
+        <polyline points="12 6 12 12 16 14" />
+      </svg>
+      2 BHK Rent Koramangala
+    </span>
+    <span class="recent-chip">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10" />
+        <polyline points="12 6 12 12 16 14" />
+      </svg>
+      Villas near Hebbal
+    </span>
+  </div>
+
+  <div class="trust-bar">
+    <div class="trust-bar-inner">
+      <div class="trust-item">
+        <div class="trust-icon-circle" style="background:#D1FAE5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <div>
+          <div class="trust-text-title">Legally verified listings</div>
+          <div class="trust-text-sub">Title check by empanelled lawyers</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon-circle" style="background:#DBEAFE">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+        </div>
+        <div>
+          <div class="trust-text-title">SEBI-compliant investments</div>
+          <div class="trust-text-sub">SPV equity · KYC verified</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon-circle" style="background:#FEF3C7">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2">
+            <rect x="1" y="4" width="22" height="16" rx="2" />
+            <line x1="1" y1="10" x2="23" y2="10" />
+          </svg>
+        </div>
+        <div>
+          <div class="trust-text-title">20+ bank loan partners</div>
+          <div class="trust-text-sub">Compare rates · 1-click apply</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon-circle" style="background:#EEEDFE">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="2">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M6 20v-2a6 6 0 0 1 12 0v2" />
+          </svg>
+        </div>
+        <div>
+          <div class="trust-text-title">Verified agent profiles</div>
+          <div class="trust-text-sub">KYC complete · Buyer-rated</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ FEATURED PROPERTIES ═══════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div>
+          <div class="section-title" id="feat-title">Featured properties in Bangalore</div>
+          <div class="section-sub" id="feat-sub">843 verified listings · Updated today</div>
+        </div>
+        <a class="view-all" href="search.html">
+          View all
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="props-grid">
+        <!-- card 1 -->
+        <a href="property.html" class="prop-card-link"><div class="prop-card fade-up stagger-1">
+          <div class="card-photo" style="background:linear-gradient(135deg,#7B9EBA,#A8BDD4)">
+            <img class="card-photo-bg" src="images/building_1_1773938705557.png" alt="Luxury Real Estate Property 1">
+            <div class="card-photo-gradient"></div>
+            <div class="card-badges">
+              <span class="badge badge-green">Legally Verified ✓</span>
+              <span class="badge badge-amber">Featured ⭐</span>
+            </div>
+            <button class="card-save" title="Save property">♡</button>
+          </div>
+          <div class="card-body">
+            <div class="card-price">₹65 Lakhs <span class="card-price-psf">₹4,482/sqft</span></div>
+            <div class="card-detail">3 BHK · 1,450 sqft · Whitefield, Bangalore</div>
+            <div class="card-emi">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="1" y="4" width="22" height="16" rx="2" />
+                <line x1="1" y1="10" x2="23" y2="10" />
+              </svg>
+              ~₹48,000/month EMI
+            </div>
+            <div class="card-divider"></div>
+            <div class="card-agent">
+              <div class="agent-av" style="background:#B5D4F4;color:#0C447C">RS</div>
+              <div>
+                <div class="agent-name">Ravi Sharma · 4.8★</div>
+                <div class="agent-meta">Responds in 2 hrs · Pro Agent</div>
+              </div>
+              <button class="btn btn-wa" style="margin-left:auto">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                  <path
+                    d="M20.52 3.48A11.95 11.95 0 0 0 12 0C5.37 0 0 5.37 0 12c0 2.11.55 4.17 1.6 5.99L0 24l6.19-1.62A11.97 11.97 0 0 0 12 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52zM12 22c-1.85 0-3.66-.5-5.23-1.44l-.37-.22-3.87 1.01 1.04-3.8-.24-.38A9.95 9.95 0 0 1 2 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10z" />
+                </svg>
+                WhatsApp
+              </button>
+            </div>
+          </div>
+        </div></a>
+
+        <!-- card 2 -->
+        <a href="property.html" class="prop-card-link"><div class="prop-card fade-up stagger-2">
+          <div class="card-photo" style="background:linear-gradient(135deg,#7BA87B,#A8C4A8)">
+            <img class="card-photo-bg" src="images/building_2_1773938720806.png" alt="Luxury Real Estate Property 2">
+            <div class="card-photo-gradient"></div>
+            <div class="card-badges">
+              <span class="badge badge-blue">New 🆕</span>
+            </div>
+            <button class="card-save" title="Save property">♡</button>
+          </div>
+          <div class="card-body">
+            <div class="card-price">₹42 Lakhs <span class="card-price-psf">₹4,285/sqft</span></div>
+            <div class="card-detail">2 BHK · 980 sqft · Sarjapur, Bangalore</div>
+            <div class="card-emi">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="1" y="4" width="22" height="16" rx="2" />
+                <line x1="1" y1="10" x2="23" y2="10" />
+              </svg>
+              ~₹31,000/month EMI
+            </div>
+            <div class="card-divider"></div>
+            <div class="card-agent">
+              <div class="agent-av" style="background:#C0DD97;color:#27500A">PN</div>
+              <div>
+                <div class="agent-name">Priya Nair · 4.6★</div>
+                <div class="agent-meta">Responds in 1 hr · Premium Agent</div>
+              </div>
+              <button class="btn btn-wa" style="margin-left:auto">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                  <path
+                    d="M20.52 3.48A11.95 11.95 0 0 0 12 0C5.37 0 0 5.37 0 12c0 2.11.55 4.17 1.6 5.99L0 24l6.19-1.62A11.97 11.97 0 0 0 12 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52zM12 22c-1.85 0-3.66-.5-5.23-1.44l-.37-.22-3.87 1.01 1.04-3.8-.24-.38A9.95 9.95 0 0 1 2 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10z" />
+                </svg>
+                WhatsApp
+              </button>
+            </div>
+          </div>
+        </div></a>
+
+        <!-- card 3 -->
+        <a href="property.html" class="prop-card-link"><div class="prop-card fade-up stagger-3">
+          <div class="card-photo" style="background:linear-gradient(135deg,#A87B5E,#C4A898)">
+            <img class="card-photo-bg" src="images/building_3_1773938738480.png" alt="Luxury Real Estate Property 3">
+            <div class="card-photo-gradient"></div>
+            <div class="card-badges">
+              <span class="badge badge-green">Legally Verified ✓</span>
+              <span class="badge badge-red">Price Dropped ↓</span>
+            </div>
+            <button class="card-save" title="Save property">♡</button>
+          </div>
+          <div class="card-body">
+            <div class="card-price">₹78 Lakhs <span class="card-price-psf">₹4,643/sqft</span></div>
+            <div class="card-detail">3 BHK · 1,680 sqft · Koramangala, Bangalore</div>
+            <div class="card-emi">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="1" y="4" width="22" height="16" rx="2" />
+                <line x1="1" y1="10" x2="23" y2="10" />
+              </svg>
+              ~₹57,000/month EMI
+            </div>
+            <div class="card-divider"></div>
+            <div class="card-agent">
+              <div class="agent-av" style="background:#FAC775;color:#633806">SK</div>
+              <div>
+                <div class="agent-name">Suresh Kumar · 4.9★</div>
+                <div class="agent-meta">Responds in 30 min · Premium Agent</div>
+              </div>
+              <button class="btn btn-wa" style="margin-left:auto">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                  <path
+                    d="M20.52 3.48A11.95 11.95 0 0 0 12 0C5.37 0 0 5.37 0 12c0 2.11.55 4.17 1.6 5.99L0 24l6.19-1.62A11.97 11.97 0 0 0 12 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52zM12 22c-1.85 0-3.66-.5-5.23-1.44l-.37-.22-3.87 1.01 1.04-3.8-.24-.38A9.95 9.95 0 0 1 2 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10z" />
+                </svg>
+                WhatsApp
+              </button>
+            </div>
+          </div>
+        </div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ BRICKSHARE ═══════════ -->
+  <section class="brick-section">
+    <div class="container">
+      <div class="brick-inner">
+        <div class="brick-left fade-up">
+          <div class="sebi-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            SEBI-Compliant Structure — SPV Equity Model
+          </div>
+          <h2>Own real estate from<br><span>₹50,000</span></h2>
+          <p>BrickShare lets you buy actual equity shares in Grade A properties through SEBI-safe SPVs. Earn quarterly
+            rental income and profit on sale. True ownership — not a loan, not a deposit.</p>
+          <div class="brick-stats">
+            <div>
+              <div class="brick-stat-val">8.2%</div>
+              <div class="brick-stat-label">Avg rental yield/yr</div>
+            </div>
+            <div>
+              <div class="brick-stat-val">18%</div>
+              <div class="brick-stat-label">Target IRR</div>
+            </div>
+            <div>
+              <div class="brick-stat-val">₹50K</div>
+              <div class="brick-stat-label">Minimum invest</div>
+            </div>
+          </div>
+          <a class="btn btn-lg btn-amber" href="invest.html" style="text-decoration:none">
+            Explore BrickShare Opportunities
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="brick-cards fade-up stagger-2">
+          <!-- brick card 1 -->
+          <div class="brick-card">
+            <div class="brick-card-header">
+              <div>
+                <div class="brick-card-title">Whitefield Residency, Bangalore</div>
+                <div class="brick-card-loc">Grade A · 3BHK · Ready to move · Legally Verified ✓</div>
+              </div>
+              <span class="badge badge-green">● Live</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-meta">
+                <span>₹62L of ₹80L funded · <strong>68%</strong></span>
+                <span style="color:#DC2626;font-weight:600">9 days left</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="pf1" style="width:0%"></div>
+              </div>
+            </div>
+            <div class="brick-mini-stats">
+              <div class="brick-mini-stat">
+                <div class="brick-mini-val">8.2%</div>
+                <div class="brick-mini-label">Rental Yield</div>
+              </div>
+              <div class="brick-mini-stat">
+                <div class="brick-mini-val">18%</div>
+                <div class="brick-mini-label">Target IRR</div>
+              </div>
+              <div class="brick-mini-stat">
+                <div class="brick-mini-val">77</div>
+                <div class="brick-mini-label">Investors</div>
+              </div>
+            </div>
+            <a class="btn btn-md btn-amber" href="invest-detail.html?id=1" style="width:100%;justify-content:center;text-decoration:none">Invest Now — Min
+              ₹50,000</a>
+          </div>
+
+          <!-- brick card 2 -->
+          <div class="brick-card">
+            <div class="brick-card-header">
+              <div>
+                <div class="brick-card-title">Jubilee Hills Villa, Hyderabad</div>
+                <div class="brick-card-loc">Luxury · 4BHK Villa · Premium location</div>
+              </div>
+              <span class="badge badge-blue">New</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-meta">
+                <span>₹28L of ₹1.2Cr funded · <strong>23%</strong></span>
+                <span style="color:#B45309;font-weight:500">21 days left</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="pf2" style="width:0%"></div>
+              </div>
+            </div>
+            <div class="brick-mini-stats">
+              <div class="brick-mini-stat">
+                <div class="brick-mini-val">9.1%</div>
+                <div class="brick-mini-label">Rental Yield</div>
+              </div>
+              <div class="brick-mini-stat">
+                <div class="brick-mini-val">22%</div>
+                <div class="brick-mini-label">Target IRR</div>
+              </div>
+              <div class="brick-mini-stat">
+                <div class="brick-mini-val">18</div>
+                <div class="brick-mini-label">Investors</div>
+              </div>
+            </div>
+            <a class="btn btn-md btn-navy" href="invest-detail.html?id=2" style="width:100%;justify-content:center;text-decoration:none">Explore Opportunity</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PROPERTY TYPES ═══════════ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div>
+          <div class="section-title">Browse by property type</div>
+          <div class="section-sub">Find the right type of property for your needs</div>
+        </div>
+      </div>
+      <div class="types-grid">
+        <div class="type-card fade-up stagger-1">
+          <div class="type-icon" style="background:#E6F1FB">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="1.8">
+              <rect x="3" y="8" width="18" height="13" rx="2" />
+              <path d="M1 8l11-5 11 5" />
+            </svg>
+          </div>
+          <div class="type-label">Flats & Apartments</div>
+          <div class="type-count">24,380 listings</div>
+        </div>
+        <div class="type-card fade-up stagger-2">
+          <div class="type-icon" style="background:#EAF3DE">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="1.8">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            </svg>
+          </div>
+          <div class="type-label">Houses & Villas</div>
+          <div class="type-count">8,920 listings</div>
+        </div>
+        <div class="type-card fade-up stagger-3">
+          <div class="type-icon" style="background:#EEEDFE">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="1.8">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+          <div class="type-label">New Projects</div>
+          <div class="type-count">1,240 projects</div>
+        </div>
+        <div class="type-card fade-up stagger-4">
+          <div class="type-icon" style="background:#FAEEDA">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="1.8">
+              <rect x="3" y="3" width="18" height="18" rx="1" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="12" y1="3" x2="12" y2="21" />
+            </svg>
+          </div>
+          <div class="type-label">Plots & Land</div>
+          <div class="type-count">5,660 listings</div>
+        </div>
+        <div class="type-card fade-up stagger-5">
+          <div class="type-icon" style="background:#EAF3DE">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="1.8">
+              <rect x="2" y="3" width="20" height="18" rx="2" />
+              <line x1="9" y1="3" x2="9" y2="21" />
+              <line x1="15" y1="3" x2="15" y2="21" />
+            </svg>
+          </div>
+          <div class="type-label">Commercial Offices</div>
+          <div class="type-count">3,120 listings</div>
+        </div>
+        <div class="type-card fade-up stagger-6">
+          <div class="type-icon" style="background:#DBEAFE">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E40AF" stroke-width="1.8">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+          </div>
+          <div class="type-label">Rental Homes</div>
+          <div class="type-count">18,740 listings</div>
+        </div>
+        <div class="type-card fade-up stagger-1">
+          <div class="type-icon" style="background:#FBEAF0">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#993556" stroke-width="1.8">
+              <rect x="1" y="3" width="15" height="13" rx="2" />
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+              <circle cx="5.5" cy="18.5" r="2.5" />
+              <circle cx="18.5" cy="18.5" r="2.5" />
+            </svg>
+          </div>
+          <div class="type-label">Shops & Showrooms</div>
+          <div class="type-count">2,480 listings</div>
+        </div>
+        <div class="type-card fade-up stagger-2">
+          <div class="type-icon" style="background:#D1FAE5">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#065F46" stroke-width="1.8">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <div class="type-label">BrickShare Invest</div>
+          <div class="type-count">3 live properties</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ TOP CITIES ═══════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div>
+          <div class="section-title">Explore top cities</div>
+          <div class="section-sub">India's most active real estate markets</div>
+        </div>
+        <a class="view-all" href="search.html">All cities</a>
+      </div>
+      <div class="cities-grid">
+        <a href="search.html" class="city-card fade-up stagger-1">
+          <div class="city-card-bg city-bg-1">
+            <div class="city-card-overlay"></div>
+            <div style="position:absolute;bottom:10px;left:12px">
+              <div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:#fff">Bangalore</div>
+              <div style="font-size:11px;color:rgba(255,255,255,.7)">Tech City</div>
+            </div>
+          </div>
+          <div class="city-card-body">
+            <div class="city-card-name">Bangalore</div>
+            <div class="city-card-count">24,380 properties · ₹5,400/sqft avg</div>
+          </div>
+        </a>
+        <a href="search.html" class="city-card fade-up stagger-2">
+          <div class="city-card-bg city-bg-2">
+            <div class="city-card-overlay"></div>
+            <div style="position:absolute;bottom:10px;left:12px">
+              <div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:#fff">Mumbai</div>
+              <div style="font-size:11px;color:rgba(255,255,255,.7)">Financial Capital</div>
+            </div>
+          </div>
+          <div class="city-card-body">
+            <div class="city-card-name">Mumbai</div>
+            <div class="city-card-count">18,920 properties · ₹14,200/sqft avg</div>
+          </div>
+        </a>
+        <a href="search.html" class="city-card fade-up stagger-3">
+          <div class="city-card-bg city-bg-3">
+            <div class="city-card-overlay"></div>
+            <div style="position:absolute;bottom:10px;left:12px">
+              <div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:#fff">Hyderabad</div>
+              <div style="font-size:11px;color:rgba(255,255,255,.7)">Pearl City</div>
+            </div>
+          </div>
+          <div class="city-card-body">
+            <div class="city-card-name">Hyderabad</div>
+            <div class="city-card-count">16,540 properties · ₹5,800/sqft avg</div>
+          </div>
+        </a>
+        <a href="search.html" class="city-card fade-up stagger-4">
+          <div class="city-card-bg city-bg-4">
+            <div class="city-card-overlay"></div>
+            <div style="position:absolute;bottom:10px;left:12px">
+              <div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:#fff">Pune</div>
+              <div style="font-size:11px;color:rgba(255,255,255,.7)">Oxford of the East</div>
+            </div>
+          </div>
+          <div class="city-card-body">
+            <div class="city-card-name">Pune</div>
+            <div class="city-card-count">12,880 properties · ₹6,400/sqft avg</div>
+          </div>
+        </a>
+        <a href="search.html" class="city-card fade-up stagger-5">
+          <div class="city-card-bg city-bg-5">
+            <div class="city-card-overlay"></div>
+            <div style="position:absolute;bottom:10px;left:12px">
+              <div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:#fff">Chennai</div>
+              <div style="font-size:11px;color:rgba(255,255,255,.7)">Detroit of India</div>
+            </div>
+          </div>
+          <div class="city-card-body">
+            <div class="city-card-name">Chennai</div>
+            <div class="city-card-count">10,340 properties · ₹6,100/sqft avg</div>
+          </div>
+        </a>
+        <a href="search.html" class="city-card fade-up stagger-6">
+          <div class="city-card-bg city-bg-6">
+            <div class="city-card-overlay"></div>
+            <div style="position:absolute;bottom:10px;left:12px">
+              <div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:#fff">Delhi NCR</div>
+              <div style="font-size:11px;color:rgba(255,255,255,.7)">National Capital</div>
+            </div>
+          </div>
+          <div class="city-card-body">
+            <div class="city-card-name">Delhi NCR</div>
+            <div class="city-card-count">28,760 properties · ₹7,200/sqft avg</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PRICE TRENDS ═══════════ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div>
+          <div class="section-title">How are prices moving?</div>
+          <div class="section-sub">12-month price intelligence for top cities</div>
+        </div>
+        <a class="view-all" href="search.html">Full price report</a>
+      </div>
+      <div class="trends-wrap fade-up">
+        <div class="trends-chart-card">
+          <div class="trends-chart-header">
+            <div class="trends-chart-title">Price per sqft trend — Bangalore</div>
+            <div class="trend-tabs">
+              <button class="trend-tab active" onclick="setTrendTab(this,'6m')">6 months</button>
+              <button class="trend-tab" onclick="setTrendTab(this,'1y')">1 year</button>
+              <button class="trend-tab" onclick="setTrendTab(this,'3y')">3 years</button>
+            </div>
+          </div>
+          <div class="chart-area">
+            <canvas id="trendChart"></canvas>
+          </div>
+        </div>
+        <div class="trends-sidebar">
+          <div
+            style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px">
+            Top localities</div>
+          <div class="locality-row">
+            <div class="flex flex-between flex-center">
+              <div class="locality-name">Whitefield</div>
+              <div class="locality-up">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+                +12.4%
+              </div>
+            </div>
+            <div class="locality-price">₹5,400/sqft · 843 listings</div>
+          </div>
+          <div class="locality-row">
+            <div class="flex flex-between flex-center">
+              <div class="locality-name">Koramangala</div>
+              <div class="locality-up">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+                +9.8%
+              </div>
+            </div>
+            <div class="locality-price">₹8,200/sqft · 512 listings</div>
+          </div>
+          <div class="locality-row">
+            <div class="flex flex-between flex-center">
+              <div class="locality-name">Sarjapur Road</div>
+              <div class="locality-up">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+                +14.2%
+              </div>
+            </div>
+            <div class="locality-price">₹6,100/sqft · 692 listings</div>
+          </div>
+          <div class="locality-row">
+            <div class="flex flex-between flex-center">
+              <div class="locality-name">Hebbal</div>
+              <div class="locality-up">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+                +8.1%
+              </div>
+            </div>
+            <div class="locality-price">₹7,400/sqft · 388 listings</div>
+          </div>
+          <div class="locality-row">
+            <div class="flex flex-between flex-center">
+              <div class="locality-name">Electronic City</div>
+              <div class="locality-up">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+                +6.5%
+              </div>
+            </div>
+            <div class="locality-price">₹4,200/sqft · 720 listings</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ WHY US ═══════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div>
+          <div class="section-title">Why realcoordinator.com wins</div>
+          <div class="section-sub">The only platform that combines all six real estate services in India</div>
+        </div>
+      </div>
+      <div class="why-grid">
+        <div class="why-card fade-up stagger-1">
+          <div class="why-icon" style="background:#D1FAE5">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.8">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <div class="why-title">Legally verified, not just listed</div>
+          <div class="why-text">Every property can be legally verified by our empanelled lawyers. Title search,
+            encumbrance check, legal opinion — delivered digitally. No other Indian portal does this.</div>
+        </div>
+        <div class="why-card fade-up stagger-2">
+          <div class="why-icon" style="background:#FAEEDA">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="1.8">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <line x1="8" y1="21" x2="16" y2="21" />
+              <line x1="12" y1="17" x2="12" y2="21" />
+            </svg>
+          </div>
+          <div class="why-title">Six services, one login</div>
+          <div class="why-text">Find a property, apply for a loan, get legal help, invest fractionally, hire an agent,
+            and market your property — all without switching platforms or repeating your details.</div>
+        </div>
+        <div class="why-card fade-up stagger-3">
+          <div class="why-icon" style="background:#E6F1FB">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="1.8">
+              <line x1="12" y1="1" x2="12" y2="23" />
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+          </div>
+          <div class="why-title">BrickShare: first-of-its-kind</div>
+          <div class="why-text">India's first SEBI-compliant fractional real estate ownership platform. Own actual
+            equity shares in Grade A properties from ₹50,000. Quarterly rental income. Real returns.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ AGENT CTA ═══════════ -->
+  <section class="agent-cta">
+    <svg class="agent-cta-bg" viewBox="0 0 1440 400" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="grid2" width="48" height="48" patternUnits="userSpaceOnUse">
+          <path d="M48 0L0 0 0 48" fill="none" stroke="#F7F6F2" stroke-width="0.5" />
+        </pattern>
+      </defs>
+      <rect width="1440" height="400" fill="url(#grid2)" />
+    </svg>
+    <div class="container">
+      <div class="agent-cta-inner">
+        <div class="fade-up">
+          <h2>Are you a real estate <span>agent or builder?</span></h2>
+          <p>Post properties, receive qualified buyer leads via WhatsApp, build a trusted digital profile, and grow your
+            business with India's most verified platform.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn btn-lg btn-amber">Start free — Join as Agent</button>
+            <button class="btn btn-lg btn-ghost-white">View subscription plans</button>
+          </div>
+        </div>
+        <div class="agent-plan-cards fade-up stagger-2">
+          <div class="agent-plan-card">
+            <div>
+              <div class="plan-price">₹999</div>
+              <div style="font-size:10px;color:rgba(247,246,242,.4)">/month</div>
+            </div>
+            <div>
+              <div class="plan-label">Basic Plan</div>
+              <div class="plan-desc">10 listings · Email leads · Profile page</div>
+            </div>
+          </div>
+          <div class="agent-plan-card featured">
+            <div>
+              <div class="plan-price">₹2,499</div>
+              <div style="font-size:10px;color:rgba(245,158,11,.6)">/month</div>
+            </div>
+            <div>
+              <div class="plan-label" style="display:flex;align-items:center;gap:8px">
+                Pro Plan
+                <span
+                  style="background:var(--amber);color:var(--navy);font-size:9px;padding:2px 7px;border-radius:3px;font-weight:700">POPULAR</span>
+              </div>
+              <div class="plan-desc">50 listings · WhatsApp leads · Featured placement</div>
+            </div>
+          </div>
+          <div class="agent-plan-card">
+            <div>
+              <div class="plan-price">₹5,999</div>
+              <div style="font-size:10px;color:rgba(247,246,242,.4)">/month</div>
+            </div>
+            <div>
+              <div class="plan-label">Premium Plan</div>
+              <div class="plan-desc">Unlimited · Priority support · Homepage banner</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">real<span>coordinator</span><small>.com</small></a>
+          <p class="footer-tagline">India's most trusted real estate platform. Buy, Rent, Invest, and Sell — legally
+            verified, all in one place.</p>
+          <div class="compliance-badges">
+            <span class="compliance-badge">SEBI Compliant</span>
+            <span class="compliance-badge">RERA Registered</span>
+            <span class="compliance-badge">KYC Verified</span>
+            <span class="compliance-badge">RBI Guidelines</span>
+          </div>
+          <div class="footer-socials" style="margin-top:16px">
+            <button class="social-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(247,246,242,.65)">
+                <path
+                  d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+              </svg>
+            </button>
+            <button class="social-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(247,246,242,.65)"
+                stroke-width="1.8">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </button>
+            <button class="social-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(247,246,242,.65)">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+                <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#0C1829" />
+              </svg>
+            </button>
+            <button class="social-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(247,246,242,.65)"
+                stroke-width="1.8">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>For Buyers</h4>
+          <a class="footer-link" href="search.html">Buy residential</a>
+          <a class="footer-link" href="search.html">Buy commercial</a>
+          <a class="footer-link" href="search.html">Plots & Land</a>
+          <a class="footer-link" href="search.html">New projects</a>
+          <a class="footer-link" href="#">EMI calculator</a>
+          <a class="footer-link" href="#">Home loan</a>
+        </div>
+        <div class="footer-col">
+          <h4>For Investors</h4>
+          <a class="footer-link" href="invest.html">BrickShare</a>
+          <a class="footer-link" href="#">How it works</a>
+          <a class="footer-link" href="#">SEBI compliance</a>
+          <a class="footer-link" href="#">My portfolio</a>
+          <a class="footer-link" href="#">Returns calculator</a>
+          <a class="footer-link" href="#">NRI investing</a>
+        </div>
+        <div class="footer-col">
+          <h4>For Agents</h4>
+          <a class="footer-link" href="#">Post a property</a>
+          <a class="footer-link" href="agent-subscription.html">Agent subscriptions</a>
+          <a class="footer-link" href="agent-dashboard.html">Agent dashboard</a>
+          <a class="footer-link" href="#">Builder / Developer</a>
+          <a class="footer-link" href="#">Marketing packages</a>
+          <a class="footer-link" href="#">Agent training</a>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a class="footer-link" href="#">Legal verification</a>
+          <a class="footer-link" href="#">Loan marketplace</a>
+          <a class="footer-link" href="#">Property marketing</a>
+          <a class="footer-link" href="#">Title search</a>
+          <a class="footer-link" href="#">Valuation report</a>
+          <a class="footer-link" href="#">Plan approvals</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 realcoordinator.com — All rights reserved</span>
+        <div>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Refund Policy</a>
+          <a href="#">Grievance Officer</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mob-nav">
+    <div class="mob-nav-inner">
+      <a href="index.html" class="mob-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        Home
+      </a>
+      <a href="search.html" class="mob-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        Search
+      </a>
+      <a href="invest.html" class="mob-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+          <line x1="3" y1="9" x2="21" y2="9" />
+          <line x1="9" y1="21" x2="9" y2="9" />
+        </svg>
+        Invest
+      </a>
+      <a href="#" class="mob-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+          <rect x="1" y="4" width="22" height="16" rx="2" />
+          <line x1="1" y1="10" x2="23" y2="10" />
+        </svg>
+        Loans
+      </a>
+      <a href="agent-profile.html" class="mob-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        Account
+      </a>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <script>
+    const tabConfig = {
+      buy: { placeholder: 'Search city, area, or project...', propTxt: 'All Residential', btnMode: 'mode-buy', btnTxt: 'Search', featTitle: 'Featured properties in Bangalore', featSub: '843 verified listings · Updated today', invest: false },
+      rent: { placeholder: 'Find your next home — city or locality', propTxt: 'All Residential', btnMode: 'mode-rent', btnTxt: 'Search', featTitle: 'Rental homes in Bangalore', featSub: '1,240 listings ready to move', invest: false },
+      invest: { placeholder: 'Enter investment amount → see projected 5-year returns', propTxt: 'BrickShare', btnMode: 'mode-invest', btnTxt: 'Explore Investments', featTitle: 'BrickShare live opportunities', featSub: '3 properties currently funding', invest: true },
+      sell: { placeholder: 'Enter your property details and get a free valuation', propTxt: 'All Residential', btnMode: 'mode-buy', btnTxt: 'Get Valuation', featTitle: 'Recent properties sold in Bangalore', featSub: 'Join 12,000+ happy sellers', invest: false }
+    };
+
+    let currentTab = 'buy';
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.search-tab').forEach(t => t.classList.remove('active'));
+      const el = document.getElementById('tab-' + tab);
+      if (el) el.classList.add('active');
+      const c = tabConfig[tab];
+      if (!c) return;
+      document.getElementById('main-search').placeholder = c.placeholder;
+      document.getElementById('prop-select-txt').textContent = c.propTxt;
+      const btn = document.getElementById('search-btn');
+      btn.className = 'search-btn ' + c.btnMode;
+      document.getElementById('search-btn-txt').textContent = c.btnTxt;
+      document.getElementById('feat-title').textContent = c.featTitle;
+      document.getElementById('feat-sub').textContent = c.featSub;
+      const ib = document.getElementById('invest-bar');
+      ib.classList.toggle('show', c.invest);
+      closeAllMenus();
+    }
+
+    let openMenu = null;
+    function openMega(id, btn) {
+      const m = document.getElementById('mega-' + id);
+      if (!m) return;
+      const isOpen = m.classList.contains('open');
+      closeAllMenus();
+      if (!isOpen) {
+        m.classList.add('open');
+        openMenu = id;
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+    function closeAllMenus() {
+      document.querySelectorAll('.mega-wrap').forEach(m => m.classList.remove('open'));
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+      openMenu = null;
+    }
+    document.addEventListener('click', e => { if (!e.target.closest('#navbar')) closeAllMenus(); });
+
+    function selCity(el, city) {
+      document.querySelectorAll('.city-row .chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      const t = tabConfig[currentTab];
+      if (t) {
+        document.getElementById('feat-title').textContent = t.featTitle.replace('Bangalore', city);
+      }
+    }
+
+    function setNearMe() {
+      document.getElementById('main-search').value = 'Near my location';
+      document.getElementById('main-search').focus();
+    }
+
+    function doSearch() {
+      const q = document.getElementById('main-search').value.trim();
+      if (!q) { document.getElementById('main-search').focus(); return; }
+      window.location.href = 'search.html';
+    }
+
+    function calcInvest(v) {
+      v = parseInt(v);
+      const amtTxt = v < 100 ? '₹' + v + ' Lakhs' : '₹' + (v / 100).toFixed(1) + ' Cr';
+      const ret = Math.round(v * 3.11);
+      const retTxt = ret < 100 ? '₹' + ret + 'L' : '₹' + (ret / 100).toFixed(2) + ' Cr';
+      document.getElementById('inv-val').textContent = amtTxt;
+      document.getElementById('inv-sub').textContent = '≈ ' + retTxt + ' projected in 5 yrs';
+    }
+
+    function togglePropDropdown() { }
+
+    let cardSaves = {};
+    document.querySelectorAll('.card-save').forEach((btn, i) => {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        cardSaves[i] = !cardSaves[i];
+        this.textContent = cardSaves[i] ? '♥' : '♡';
+        this.classList.toggle('saved', cardSaves[i]);
+      });
+    });
+
+    // scroll animations
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // progress bar animations
+    function animateProgress(id, target) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      let w = 0;
+      const step = () => { w = Math.min(w + 1, target); el.style.width = w + '%'; if (w < target) requestAnimationFrame(step); };
+      setTimeout(() => requestAnimationFrame(step), 800);
+    }
+    animateProgress('pf1', 68);
+    animateProgress('pf2', 23);
+
+    // chart
+    const chartData6m = {
+      labels: ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'],
+      data: [4980, 5050, 5120, 5200, 5310, 5400]
+    };
+    const chartData1y = {
+      labels: ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'],
+      data: [4600, 4650, 4700, 4720, 4800, 4850, 4980, 5050, 5120, 5200, 5310, 5400]
+    };
+    const chartData3y = {
+      labels: ['2023 Q1', 'Q2', 'Q3', 'Q4', '2024 Q1', 'Q2', 'Q3', 'Q4', '2025 Q1', 'Q2', 'Q3', 'Q4'],
+      data: [3800, 3900, 4000, 4100, 4200, 4350, 4500, 4700, 4850, 5050, 5200, 5400]
+    };
+    let activeChartData = chartData6m;
+    let trendChart = null;
+
+    function buildChart(dataset) {
+      const ctx = document.getElementById('trendChart');
+      if (!ctx) return;
+      if (trendChart) trendChart.destroy();
+      trendChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: dataset.labels,
+          datasets: [{
+            label: '₹/sqft',
+            data: dataset.data,
+            borderColor: '#0F1F3D',
+            backgroundColor: 'rgba(15,31,61,0.06)',
+            borderWidth: 2.5,
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#F59E0B',
+            pointBorderColor: '#0F1F3D',
+            pointRadius: 4,
+            pointHoverRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F1F3D',
+              titleColor: '#F7F6F2',
+              bodyColor: '#F59E0B',
+              padding: 10,
+              callbacks: {
+                label: ctx => '₹' + ctx.raw.toLocaleString('en-IN') + '/sqft'
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(0,0,0,0.05)' },
+              ticks: { font: { family: "'DM Sans',sans-serif", size: 11 }, color: '#9CA3AF' }
+            },
+            y: {
+              grid: { color: 'rgba(0,0,0,0.05)' },
+              ticks: {
+                font: { family: "'DM Sans',sans-serif", size: 11 },
+                color: '#9CA3AF',
+                callback: v => '₹' + v.toLocaleString('en-IN')
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function setTrendTab(btn, period) {
+      document.querySelectorAll('.trend-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      const map = { '6m': chartData6m, '1y': chartData1y, '3y': chartData3y };
+      buildChart(map[period] || chartData6m);
+    }
+
+    setTimeout(() => buildChart(chartData6m), 400);
+  </script>
+</body>
+
+</html>

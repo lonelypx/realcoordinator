@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Subscription Plans — Grow Your Real Estate Business | realcoordinator.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0F1F3D;--navy2:#1B3566;--navy3:#0C1829;
+  --amber:#F59E0B;--amber2:#E08E00;--amber3:#FAEEDA;--amber4:#FEF3C7;--amber5:#FFFBEB;
+  --emerald:#059669;--emerald2:#D1FAE5;--emerald3:#065F46;
+  --blue:#185FA5;--blue2:#E6F1FB;--blue3:#0C447C;
+  --warm-white:#F7F6F2;--white:#FFFFFF;
+  --text-primary:#1A1A1A;--text-secondary:#4B5563;--text-muted:#9CA3AF;
+  --border:#E8E6DF;--border2:#D1CFC7;
+  --red:#DC2626;--red2:#FEE2E2;
+  --purple:#534AB7;--purple2:#EEEDFE;
+  --green-wa:#25D366;
+  --coral:#D85A30;--coral2:#FAECE7;
+  --font-d:'Sora',sans-serif;--font-b:'DM Sans',sans-serif;
+  --r-sm:4px;--r-md:8px;--r-lg:12px;--r-xl:16px;--r-2xl:24px;--r-3xl:32px;
+  --sh-sm:0 1px 6px rgba(0,0,0,.07);
+  --sh-md:0 4px 20px rgba(0,0,0,.1);
+  --sh-lg:0 12px 40px rgba(0,0,0,.15);
+  --sh-xl:0 24px 64px rgba(0,0,0,.18);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-b);background:var(--warm-white);color:var(--text-primary);line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--warm-white)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ─── UTILS ─── */
+.container{max-width:1160px;margin:0 auto;padding:0 28px}
+.container-wide{max-width:1380px;margin:0 auto;padding:0 28px}
+.flex{display:flex}.fac{align-items:center}.fjb{justify-content:space-between}.fjc{justify-content:center}.fwrap{flex-wrap:wrap}.fcol{flex-direction:column}
+.g4{gap:4px}.g6{gap:6px}.g8{gap:8px}.g10{gap:10px}.g12{gap:12px}.g16{gap:16px}.g20{gap:20px}.g24{gap:24px}.g32{gap:32px}
+.w100{width:100%}.ta-c{text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;cursor:pointer;font-family:var(--font-b);font-weight:600;transition:all .17s;border-radius:var(--r-md);white-space:nowrap}
+.btn-sm{height:36px;padding:0 16px;font-size:12px}
+.btn-md{height:44px;padding:0 22px;font-size:14px}
+.btn-lg{height:52px;padding:0 28px;font-size:15px}
+.btn-xl{height:58px;padding:0 36px;font-size:16px;border-radius:var(--r-lg)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy2);transform:translateY(-1px);box-shadow:var(--sh-md)}
+.btn-amber{background:var(--amber);color:var(--navy)}.btn-amber:hover{background:var(--amber2);transform:translateY(-1px);box-shadow:0 4px 16px rgba(245,158,11,.35)}
+.btn-ghost{background:transparent;border:1.5px solid var(--border);color:var(--text-primary)}.btn-ghost:hover{border-color:var(--navy);color:var(--navy)}
+.btn-ghost-white{background:transparent;border:1.5px solid rgba(247,246,242,.3);color:#fff}.btn-ghost-white:hover{background:rgba(255,255,255,.1);border-color:rgba(247,246,242,.5)}
+.btn-white{background:#fff;color:var(--navy);border:none}.btn-white:hover{background:var(--warm-white);transform:translateY(-1px);box-shadow:var(--sh-md)}
+.btn-emerald{background:var(--emerald);color:#fff}.btn-emerald:hover{background:#047857;transform:translateY(-1px)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:3px 9px;border-radius:var(--r-sm);letter-spacing:.3px;white-space:nowrap}
+.b-amber{background:var(--amber);color:var(--navy)}
+.b-green{background:var(--emerald2);color:var(--emerald3);border:1px solid rgba(5,150,105,.2)}
+.b-blue{background:var(--blue2);color:var(--blue3);border:1px solid rgba(24,95,165,.15)}
+.b-navy{background:var(--navy);color:#fff}
+.b-purple{background:var(--purple2);color:var(--purple);border:1px solid rgba(83,74,183,.2)}
+.b-red{background:var(--red2);color:var(--red);border:1px solid rgba(220,38,38,.15)}
+.check-item{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text-secondary);line-height:1.5}
+.check-item .ci-icon{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.check-item.yes .ci-icon{background:var(--emerald2)}
+.check-item.no .ci-icon{background:var(--warm-white);border:1px solid var(--border)}
+.check-item.no{opacity:.45}
+
+/* ─── NAVBAR ─── */
+#navbar{background:var(--navy);position:sticky;top:0;z-index:500;border-bottom:1px solid rgba(255,255,255,.06)}
+.nav-inner{height:62px;display:flex;align-items:center;gap:0;padding:0 28px}
+.logo{font-family:var(--font-d);font-size:20px;font-weight:700;color:var(--warm-white);letter-spacing:-.5px;margin-right:32px;text-decoration:none;white-space:nowrap}
+.logo span{color:var(--amber)}
+.logo small{font-size:10px;font-weight:400;color:rgba(247,246,242,.38);margin-left:2px}
+.nav-links{display:flex;align-items:center;gap:2px;flex:1}
+.nav-link{color:rgba(247,246,242,.68);font-size:13px;font-weight:500;padding:7px 13px;border-radius:var(--r-md);cursor:pointer;border:none;background:none;transition:all .12s;text-decoration:none}
+.nav-link:hover{color:#fff;background:rgba(255,255,255,.1)}
+.nav-link.active{color:var(--amber)}
+.nav-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav-icon{width:34px;height:34px;border-radius:var(--r-md);background:rgba(255,255,255,.1);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;transition:background .12s}
+.nav-icon:hover{background:rgba(255,255,255,.18)}
+.current-plan-chip{display:flex;align-items:center;gap:6px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);color:var(--amber);font-size:11px;font-weight:600;padding:5px 12px;border-radius:20px}
+
+/* ─── BC ─── */
+.bc-bar{background:var(--white);border-bottom:1px solid var(--border);padding:10px 0}
+.bc-list{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted)}
+.bc-list a{color:var(--blue);text-decoration:none}.bc-list a:hover{text-decoration:underline}
+.bc-sep{color:var(--border2)}
+
+/* ─── HERO ─── */
+.page-hero{background:var(--navy);padding:60px 0 0;position:relative;overflow:hidden}
+.ph-bg{position:absolute;inset:0;opacity:.12;pointer-events:none}
+.ph-content{position:relative;z-index:2;text-align:center;padding-bottom:64px}
+.ph-eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.3);color:var(--amber);font-size:11px;font-weight:600;padding:5px 16px;border-radius:20px;margin-bottom:20px;letter-spacing:.4px}
+.ph-dot{width:6px;height:6px;background:var(--amber);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.ph-h1{font-family:var(--font-d);font-size:44px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:16px;letter-spacing:-.6px}
+.ph-h1 span{color:var(--amber)}
+.ph-sub{font-size:17px;color:rgba(247,246,242,.65);max-width:600px;margin:0 auto 32px;line-height:1.7}
+.ph-trust-row{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap}
+.ph-trust-item{display:flex;align-items:center;gap:7px;font-size:13px;color:rgba(247,246,242,.7)}
+.ph-trust-icon{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* BILLING TOGGLE */
+.billing-toggle-wrap{background:var(--white);border:1px solid var(--border);border-radius:var(--r-2xl);box-shadow:var(--sh-lg);padding:20px 28px;max-width:480px;margin:40px auto 0;position:relative;z-index:10}
+.bt-label{font-size:13px;font-weight:500;color:var(--text-secondary);margin-bottom:12px;text-align:center}
+.bt-row{display:flex;align-items:center;justify-content:center;gap:16px}
+.bt-option{font-size:14px;font-weight:600;color:var(--text-muted);cursor:pointer;transition:color .15s}
+.bt-option.active{color:var(--navy)}
+.toggle-switch{width:52px;height:28px;border-radius:14px;background:var(--amber);position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
+.toggle-thumb{width:22px;height:22px;border-radius:50%;background:#fff;position:absolute;top:3px;left:3px;transition:left .2s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.toggle-switch.annual .toggle-thumb{left:27px}
+.annual-save{background:var(--emerald2);color:var(--emerald3);font-size:11px;font-weight:700;padding:3px 9px;border-radius:10px;border:1px solid rgba(5,150,105,.2)}
+
+/* ─── PLANS GRID ─── */
+.plans-section{padding:0 0 80px}
+.plans-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:-40px;position:relative;z-index:5}
+.plan-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-2xl);overflow:visible;transition:all .2s;position:relative;display:flex;flex-direction:column}
+.plan-card:hover{transform:translateY(-4px);box-shadow:var(--sh-lg)}
+.plan-card.popular{border-color:var(--amber);border-width:2px;box-shadow:0 8px 40px rgba(245,158,11,.18)}
+.plan-card.popular:hover{box-shadow:0 16px 56px rgba(245,158,11,.25)}
+.plan-card.enterprise-card{border-color:var(--purple);border-width:2px;background:linear-gradient(160deg,#FAFAFE,#F5F4FD)}
+.plan-card.enterprise-card:hover{box-shadow:0 8px 40px rgba(83,74,183,.18)}
+.plan-popular-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--amber);color:var(--navy);font-size:11px;font-weight:700;padding:4px 16px;border-radius:20px;white-space:nowrap;letter-spacing:.3px;box-shadow:0 2px 8px rgba(245,158,11,.3)}
+.plan-header{padding:28px 26px 22px}
+.plan-icon{width:44px;height:44px;border-radius:var(--r-xl);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.plan-name{font-family:var(--font-d);font-size:18px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.plan-tagline{font-size:12px;color:var(--text-muted);margin-bottom:18px;line-height:1.5}
+.plan-price-row{display:flex;align-items:baseline;gap:4px;margin-bottom:4px}
+.plan-price{font-family:var(--font-d);font-size:36px;font-weight:700;color:var(--navy);line-height:1;transition:all .3s}
+.plan-price-unit{font-size:13px;color:var(--text-muted);font-weight:500}
+.plan-annual-note{font-size:11px;color:var(--emerald3);font-weight:600;margin-bottom:16px;min-height:16px;transition:all .3s}
+.plan-cta{padding:0 26px 22px}
+.plan-divider{height:1px;background:var(--border);margin:0 26px 18px}
+.plan-features{padding:0 26px 26px;flex:1}
+.pf-label{font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px}
+.pf-list{display:flex;flex-direction:column;gap:9px}
+.pf-item{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--text-secondary);line-height:1.5}
+.pf-item .pfi-icon{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.pf-item.inc .pfi-icon{background:var(--emerald2)}
+.pf-item.inc .pfi-icon svg{color:var(--emerald)}
+.pf-item.exc .pfi-icon{background:var(--warm-white);border:1px solid var(--border)}
+.pf-item.exc .pfi-icon svg{color:var(--border2)}
+.pf-item.exc{opacity:.45}
+.pf-item .pf-highlight{font-weight:600;color:var(--text-primary)}
+.pf-item .pf-new{background:var(--amber);color:var(--navy);font-size:8px;font-weight:700;padding:1px 5px;border-radius:2px;margin-left:4px;letter-spacing:.3px;vertical-align:middle}
+
+/* ─── COMPARISON TABLE ─── */
+.comparison-section{padding:0 0 80px;background:var(--white)}
+.comparison-section .container{overflow-x:auto}
+.comp-table{width:100%;border-collapse:collapse;min-width:700px}
+.comp-th{padding:14px 18px;text-align:center;border-bottom:2px solid var(--border);font-family:var(--font-d);font-size:13px;font-weight:600;color:var(--navy);white-space:nowrap}
+.comp-th.feature-col{text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted)}
+.comp-th.highlight{background:rgba(245,158,11,.06)}
+.comp-td{padding:13px 18px;border-bottom:1px solid var(--border);font-size:13px;color:var(--text-secondary);text-align:center;vertical-align:middle}
+.comp-td.feature-col{text-align:left;font-weight:500;color:var(--text-primary)}
+.comp-td.highlight{background:rgba(245,158,11,.04)}
+.comp-section-row td{background:var(--warm-white);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);padding:10px 18px;border-bottom:1px solid var(--border)}
+.comp-check{color:var(--emerald);font-size:16px}
+.comp-x{color:var(--border2);font-size:16px}
+.comp-val{font-weight:600;color:var(--navy);font-size:12px}
+.comp-badge{display:inline-flex;background:var(--amber);color:var(--navy);font-size:9px;font-weight:700;padding:2px 7px;border-radius:3px}
+.comp-new-badge{display:inline-flex;background:var(--blue2);color:var(--blue3);font-size:9px;font-weight:700;padding:2px 7px;border-radius:3px}
+
+/* ─── ROI CALCULATOR ─── */
+.roi-section{padding:80px 0;background:var(--navy);position:relative;overflow:hidden}
+.roi-bg{position:absolute;inset:0;opacity:.08}
+.roi-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.roi-left h2{font-family:var(--font-d);font-size:32px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:12px}
+.roi-left h2 span{color:var(--amber)}
+.roi-left p{font-size:15px;color:rgba(247,246,242,.65);line-height:1.7;margin-bottom:28px}
+.roi-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.roi-stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-xl);padding:16px 18px}
+.roi-stat-val{font-family:var(--font-d);font-size:26px;font-weight:700;color:var(--amber);margin-bottom:3px}
+.roi-stat-label{font-size:12px;color:rgba(247,246,242,.6);line-height:1.4}
+.roi-calculator{background:var(--white);border-radius:var(--r-2xl);padding:28px;box-shadow:var(--sh-xl)}
+.roi-calc-title{font-family:var(--font-d);font-size:16px;font-weight:600;color:var(--navy);margin-bottom:4px}
+.roi-calc-sub{font-size:12px;color:var(--text-muted);margin-bottom:22px}
+.roi-slider-group{margin-bottom:18px}
+.roi-slider-label{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:500;color:var(--text-secondary);margin-bottom:7px}
+.roi-slider-val{font-family:var(--font-d);font-size:14px;font-weight:700;color:var(--navy)}
+.roi-slider{width:100%;accent-color:var(--amber);height:4px;cursor:pointer}
+.roi-result{background:var(--navy);border-radius:var(--r-xl);padding:18px 20px;margin-top:4px}
+.roi-result-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.roi-result-row:last-child{margin-bottom:0;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+.roi-result-label{font-size:12px;color:rgba(247,246,242,.65)}
+.roi-result-val{font-family:var(--font-d);font-size:15px;font-weight:700;color:#fff}
+.roi-result-val.highlight{color:var(--amber);font-size:22px}
+.roi-result-val.green{color:#6EE7B7}
+
+/* ─── TESTIMONIALS ─── */
+.testimonials-section{padding:80px 0;background:var(--warm-white)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.testi-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-2xl);padding:26px;transition:all .2s;position:relative;overflow:hidden}
+.testi-card:hover{transform:translateY(-3px);box-shadow:var(--sh-md)}
+.testi-card::before{content:'"';position:absolute;top:-10px;left:20px;font-size:120px;font-family:var(--font-d);color:var(--amber);opacity:.08;line-height:1;pointer-events:none}
+.testi-stars{color:var(--amber);font-size:15px;letter-spacing:2px;margin-bottom:14px}
+.testi-text{font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:18px;position:relative}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:13px;font-weight:700;flex-shrink:0}
+.testi-name{font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:2px}
+.testi-meta{font-size:11px;color:var(--text-muted)}
+.testi-plan-badge{margin-left:auto;flex-shrink:0}
+
+/* ─── FAQ ─── */
+.faq-section{padding:80px 0;background:var(--white)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+.faq-item{background:var(--warm-white);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden}
+.faq-question{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;cursor:pointer;font-size:14px;font-weight:600;color:var(--navy);transition:background .12s;gap:12px}
+.faq-question:hover{background:var(--white)}
+.faq-arrow{flex-shrink:0;transition:transform .25s;color:var(--text-muted)}
+.faq-item.open .faq-arrow{transform:rotate(180deg);color:var(--navy)}
+.faq-answer{display:none;padding:0 20px 16px;font-size:13px;color:var(--text-secondary);line-height:1.8}
+.faq-item.open .faq-answer{display:block}
+.faq-item.open .faq-question{color:var(--navy)}
+
+/* ─── TRUST BAR ─── */
+.trust-bar-section{background:var(--warm-white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:24px 0}
+.trust-bar-inner{display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap}
+.trust-bar-item{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--text-secondary)}
+.tbi-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* ─── FINAL CTA ─── */
+.final-cta{padding:80px 0;background:var(--navy);position:relative;overflow:hidden}
+.fc-bg{position:absolute;inset:0;opacity:.1}
+.fc-inner{position:relative;z-index:2;text-align:center}
+.fc-inner h2{font-family:var(--font-d);font-size:38px;font-weight:700;color:#fff;line-height:1.25;margin-bottom:14px}
+.fc-inner h2 span{color:var(--amber)}
+.fc-inner p{font-size:16px;color:rgba(247,246,242,.65);max-width:560px;margin:0 auto 32px;line-height:1.7}
+.fc-buttons{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.fc-note{font-size:12px;color:rgba(247,246,242,.4);margin-top:14px}
+
+/* ─── STICKY CTA BAR ─── */
+.sticky-plan-bar{position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--border);padding:10px 28px;box-shadow:0 -4px 20px rgba(0,0,0,.1);z-index:400;display:none;align-items:center;justify-content:space-between;gap:16px}
+.sticky-plan-bar.show{display:flex}
+.spb-left{display:flex;align-items:center;gap:16px}
+.spb-plan-name{font-family:var(--font-d);font-size:15px;font-weight:600;color:var(--navy)}
+.spb-price{font-family:var(--font-d);font-size:20px;font-weight:700;color:var(--navy)}
+.spb-per{font-size:12px;color:var(--text-muted);margin-left:2px}
+
+/* ─── MODAL ─── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--white);border-radius:var(--r-2xl);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;position:relative;box-shadow:var(--sh-xl)}
+.modal-header{padding:28px 28px 0;position:relative}
+.modal-close{position:absolute;top:20px;right:20px;width:30px;height:30px;border-radius:50%;background:var(--warm-white);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text-muted);transition:all .12s}
+.modal-close:hover{background:var(--border);color:var(--text-primary)}
+.modal-plan-badge{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:var(--r-xl);margin-bottom:20px}
+.modal-body{padding:0 28px 28px}
+.form-group{margin-bottom:14px}
+.form-label{font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:5px;display:block}
+.form-input{width:100%;height:42px;padding:0 13px;border:1px solid var(--border);border-radius:var(--r-md);font-size:13px;font-family:var(--font-b);color:var(--text-primary);background:var(--warm-white);outline:none;transition:all .13s}
+.form-input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(24,95,165,.1)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-select{width:100%;height:42px;padding:0 13px;border:1px solid var(--border);border-radius:var(--r-md);font-size:13px;font-family:var(--font-b);color:var(--text-primary);background:var(--warm-white);outline:none;cursor:pointer}
+.payment-methods{display:flex;gap:8px;margin-bottom:16px}
+.pm-btn{flex:1;padding:10px;border:1.5px solid var(--border);border-radius:var(--r-lg);cursor:pointer;text-align:center;font-size:12px;font-weight:500;color:var(--text-secondary);transition:all .12s;background:var(--white)}
+.pm-btn.sel{border-color:var(--navy);color:var(--navy);background:var(--blue2)}
+.order-summary{background:var(--warm-white);border:1px solid var(--border);border-radius:var(--r-xl);padding:16px 18px;margin-bottom:16px}
+.os-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:8px}
+.os-row:last-child{margin-bottom:0;padding-top:10px;border-top:1px solid var(--border);font-weight:700;color:var(--navy)}
+.os-label{color:var(--text-secondary)}
+.os-val{font-weight:600;color:var(--text-primary)}
+.secure-note{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-muted);justify-content:center;margin-top:12px}
+
+/* ─── ANIMATIONS ─── */
+.fade-up{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}
+.fade-up.vis{opacity:1;transform:none}
+.s1{transition-delay:.1s}.s2{transition-delay:.2s}.s3{transition-delay:.3s}.s4{transition-delay:.4s}.s5{transition-delay:.5s}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:12px 22px;border-radius:var(--r-xl);font-size:13px;box-shadow:var(--sh-lg);z-index:2000;display:flex;align-items:center;gap:10px;opacity:0;transition:all .3s;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.success{background:var(--emerald)}
+
+/* FOOTER */
+footer{background:var(--navy3);color:rgba(247,246,242,.75);padding:48px 0 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-brand .logo{font-size:18px;display:block;margin-bottom:14px}
+.footer-tagline{font-size:13px;line-height:1.7;color:rgba(247,246,242,.55);margin-bottom:20px;max-width:280px}
+.footer-socials{display:flex;gap:8px}
+.social-btn{width:34px;height:34px;border-radius:var(--r-md);background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .12s;border:none}
+.social-btn:hover{background:rgba(255,255,255,.16)}
+.footer-col h4{font-size:12px;font-weight:700;color:rgba(247,246,242,.45);text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px}
+.footer-link{display:block;font-size:13px;color:rgba(247,246,242,.65);text-decoration:none;margin-bottom:8px;transition:color .12s;cursor:pointer}
+.footer-link:hover{color:var(--warm-white)}
+.footer-bottom{padding:16px 0;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:rgba(247,246,242,.35)}
+.footer-bottom a{color:rgba(247,246,242,.35);text-decoration:none;margin-left:20px;transition:color .12s}
+.footer-bottom a:hover{color:rgba(247,246,242,.6)}
+.compliance-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.compliance-badge{font-size:10px;font-weight:600;padding:3px 10px;border-radius:var(--r-sm);border:1px solid rgba(247,246,242,.15);color:rgba(247,246,242,.5)}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr}}
+
+/* RESPONSIVE */
+@media(max-width:1020px){.plans-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+  .plans-grid{grid-template-columns:1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .faq-grid{grid-template-columns:1fr}
+  .roi-inner{grid-template-columns:1fr}
+  .ph-h1{font-size:30px}
+  .container{padding:0 16px}
+  .sticky-plan-bar{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="logo" href="index.html">real<span>coord</span><small>.com</small></a>
+    <div class="nav-links">
+      <a class="nav-link" href="search.html">Find Property</a>
+      <a class="nav-link active" href="#">For Agents</a>
+      <a class="nav-link" href="#">BrickShare</a>
+      <a class="nav-link" href="#">Loans</a>
+    </div>
+    <div class="nav-right">
+      <div class="current-plan-chip">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Premium Plan (Current)
+      </div>
+      <button class="btn btn-sm btn-ghost-white" onclick="window.location.href='agent-dashboard.html'">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="bc-bar">
+  <div class="container">
+    <div class="bc-list">
+      <a href="index.html">Home</a>
+      <span class="bc-sep">›</span>
+      <a href="#">For Agents</a>
+      <span class="bc-sep">›</span>
+      <span style="color:var(--text-secondary)">Subscription Plans</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="page-hero">
+  <svg class="ph-bg" viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs><pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M52 0L0 0 0 52" fill="none" stroke="#F7F6F2" stroke-width=".6"/></pattern></defs>
+    <rect width="1200" height="300" fill="url(#grid)"/>
+    <rect x="30" y="30" width="50" height="200" rx="4" fill="#F7F6F2" opacity=".5"/>
+    <rect x="90" y="60" width="34" height="170" rx="3" fill="#F7F6F2" opacity=".35"/>
+    <rect x="1070" y="40" width="50" height="190" rx="4" fill="#F7F6F2" opacity=".5"/>
+    <rect x="1130" y="65" width="34" height="165" rx="3" fill="#F7F6F2" opacity=".35"/>
+  </svg>
+  <div class="container">
+    <div class="ph-content">
+      <div class="ph-eyebrow">
+        <div class="ph-dot"></div>
+        India's Most Trusted Real Estate Platform
+      </div>
+      <h1 class="ph-h1">Grow your real estate<br>business with <span>the right plan</span></h1>
+      <p class="ph-sub">Get qualified buyer leads via WhatsApp, build a verified agent profile, and list unlimited properties. Join 2,400+ agents across India.</p>
+      <div class="ph-trust-row">
+        <div class="ph-trust-item">
+          <div class="ph-trust-icon" style="background:rgba(5,150,105,.2)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          No setup fees
+        </div>
+        <div class="ph-trust-item">
+          <div class="ph-trust-icon" style="background:rgba(245,158,11,.2)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          Cancel anytime
+        </div>
+        <div class="ph-trust-item">
+          <div class="ph-trust-icon" style="background:rgba(24,95,165,.2)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          KYC verified profile
+        </div>
+        <div class="ph-trust-item">
+          <div class="ph-trust-icon" style="background:rgba(83,74,183,.2)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          </div>
+          2,400+ agents on platform
+        </div>
+      </div>
+
+      <!-- BILLING TOGGLE -->
+      <div class="billing-toggle-wrap">
+        <div class="bt-label">Choose billing cycle</div>
+        <div class="bt-row">
+          <span class="bt-option active" id="monthly-label" onclick="setBilling('monthly')">Monthly</span>
+          <div class="toggle-switch" id="billing-toggle" onclick="toggleBilling()">
+            <div class="toggle-thumb"></div>
+          </div>
+          <span class="bt-option" id="annual-label" onclick="setBilling('annual')">Annual</span>
+          <span class="annual-save" id="annual-save-badge">Save up to 25%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PLANS GRID ═══ -->
+<section class="plans-section">
+  <div class="container">
+    <div class="plans-grid" id="plans-grid">
+
+      <!-- BASIC -->
+      <div class="plan-card fade-up s1">
+        <div class="plan-header">
+          <div class="plan-icon" style="background:var(--blue2)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </div>
+          <div class="plan-name">Basic</div>
+          <div class="plan-tagline">Perfect for agents just starting out on the platform</div>
+          <div class="plan-price-row">
+            <div class="plan-price" id="price-basic">₹999</div>
+            <div class="plan-price-unit">/month</div>
+          </div>
+          <div class="plan-annual-note" id="note-basic">Billed monthly</div>
+        </div>
+        <div class="plan-cta">
+          <button class="btn btn-md btn-ghost w100" onclick="openCheckout('Basic','999')">
+            Get started
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="pf-label">What's included</div>
+          <div class="pf-list">
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span><span class="pf-highlight">10 property listings</span></span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>Email lead notifications</span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>Basic public agent profile</span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>Lead history — 30 days</span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>KYC verification badge</span></div>
+            <div class="pf-item exc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><span>WhatsApp lead alerts</span></div>
+            <div class="pf-item exc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><span>Featured search placement</span></div>
+            <div class="pf-item exc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><span>Analytics dashboard</span></div>
+            <div class="pf-item exc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><span>Homepage banner</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRO -->
+      <div class="plan-card fade-up s2">
+        <div class="plan-header">
+          <div class="plan-icon" style="background:var(--purple2)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-tagline">For established agents ready to scale up their lead flow</div>
+          <div class="plan-price-row">
+            <div class="plan-price" id="price-pro">₹2,499</div>
+            <div class="plan-price-unit">/month</div>
+          </div>
+          <div class="plan-annual-note" id="note-pro">Billed monthly</div>
+        </div>
+        <div class="plan-cta">
+          <button class="btn btn-md btn-navy w100" onclick="openCheckout('Pro','2499')">
+            Get started
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="pf-label">What's included</div>
+          <div class="pf-list">
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span><span class="pf-highlight">50 property listings</span></span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span><span class="pf-highlight">WhatsApp lead alerts</span> (instant)</span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>Enhanced agent profile + reviews</span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>Lead history — 90 days</span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span><span class="pf-highlight">Featured placement</span> in search results</span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>Basic analytics dashboard</span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>3 featured listing boosts/month</span></div>
+            <div class="pf-item exc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><span>Homepage banner</span></div>
+            <div class="pf-item exc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div><span>Marketing package included</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PREMIUM (popular) -->
+      <div class="plan-card popular fade-up s3">
+        <div class="plan-popular-badge">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Most Popular
+        </div>
+        <div class="plan-header">
+          <div class="plan-icon" style="background:var(--amber4)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--amber2)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="plan-name">Premium</div>
+          <div class="plan-tagline">Our most popular plan — everything you need to dominate your area</div>
+          <div class="plan-price-row">
+            <div class="plan-price" id="price-premium">₹5,999</div>
+            <div class="plan-price-unit">/month</div>
+          </div>
+          <div class="plan-annual-note" id="note-premium">Billed monthly</div>
+        </div>
+        <div class="plan-cta">
+          <button class="btn btn-lg btn-amber w100" onclick="openCheckout('Premium','5999')">
+            Get Premium now
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="pf-label">Everything in Pro, plus</div>
+          <div class="pf-list">
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span><span class="pf-highlight">Unlimited listings</span></span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>WhatsApp alerts + SMS + Email (all channels)</span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>Lead history — <span class="pf-highlight">unlimited</span></span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span><span class="pf-highlight">Full analytics</span> — leads, views, conversion</span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>1 <span class="pf-highlight">homepage banner slot</span> / month</span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>5 featured listing boosts/month</span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>Marketing package (Starter) <span class="pf-new">Included</span></span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span><span class="pf-highlight">Priority support</span> — dedicated agent success</span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>Refer agents — earn ₹500 credit/referral</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ENTERPRISE -->
+      <div class="plan-card enterprise-card fade-up s4">
+        <div class="plan-header">
+          <div class="plan-icon" style="background:var(--purple2)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div class="plan-name" style="color:var(--purple)">Enterprise</div>
+          <div class="plan-tagline">For large brokerages, builders, and developer firms</div>
+          <div class="plan-price-row">
+            <div class="plan-price" style="font-size:26px;color:var(--purple)">Custom</div>
+          </div>
+          <div class="plan-annual-note" style="color:var(--purple);opacity:.7">Tailored to your team size</div>
+        </div>
+        <div class="plan-cta">
+          <button class="btn btn-md w100" style="background:var(--purple);color:#fff" onclick="openCheckout('Enterprise','custom')">
+            Talk to our team
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </button>
+        </div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="pf-label">Everything in Premium, plus</div>
+          <div class="pf-list">
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>Multiple agent sub-accounts</span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span><span class="pf-highlight">BrickShare co-listing</span> — earn from investments<span class="pf-new">New</span></span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>Dedicated account manager</span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>Bulk listing import (CSV / API)</span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>Custom branding on agent profiles</span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>White-label marketing materials</span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>CRM integration (Salesforce / Zoho)</span></div>
+            <div class="pf-item inc"><div class="pfi-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>SLA guarantee — priority listing review</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="ta-c" style="margin-top:20px;font-size:13px;color:var(--text-muted)">
+      All plans include GST. 7-day free trial on Basic and Pro. Cancel anytime — no lock-in.
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRUST BAR ═══ -->
+<div class="trust-bar-section">
+  <div class="container">
+    <div class="trust-bar-inner">
+      <div class="trust-bar-item">
+        <div class="tbi-icon" style="background:var(--emerald2)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        RERA-compliant listings verified
+      </div>
+      <div class="trust-bar-item">
+        <div class="tbi-icon" style="background:var(--blue2)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        Secure payment via Razorpay
+      </div>
+      <div class="trust-bar-item">
+        <div class="tbi-icon" style="background:var(--amber5)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--amber2)" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        2,400+ agents across 12 cities
+      </div>
+      <div class="trust-bar-item">
+        <div class="tbi-icon" style="background:var(--emerald2)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        7-day free trial — no card required
+      </div>
+      <div class="trust-bar-item">
+        <div class="tbi-icon" style="background:var(--red2)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+        Cancel anytime, instant effect
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ COMPARISON TABLE ═══ -->
+<section class="comparison-section" style="padding:80px 0">
+  <div class="container">
+    <div class="ta-c fade-up" style="margin-bottom:44px">
+      <div class="section-eyebrow" style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+        Full comparison
+      </div>
+      <h2 style="font-family:var(--font-d);font-size:30px;font-weight:700;color:var(--navy);margin-bottom:10px">Compare all plan features</h2>
+      <p style="font-size:15px;color:var(--text-muted);max-width:520px;margin:0 auto">Every feature, side by side. No hidden limitations.</p>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th class="comp-th feature-col" style="width:30%">Feature</th>
+            <th class="comp-th">Basic<br><span style="font-weight:400;font-size:12px;color:var(--text-muted)">₹999/mo</span></th>
+            <th class="comp-th">Pro<br><span style="font-weight:400;font-size:12px;color:var(--text-muted)">₹2,499/mo</span></th>
+            <th class="comp-th highlight">Premium ⭐<br><span style="font-weight:400;font-size:12px;color:var(--amber2)">₹5,999/mo</span></th>
+            <th class="comp-th" style="color:var(--purple)">Enterprise<br><span style="font-weight:400;font-size:12px;color:var(--text-muted)">Custom</span></th>
+          </tr>
+        </thead>
+        <tbody id="comp-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ROI CALCULATOR ═══ -->
+<section class="roi-section">
+  <svg class="roi-bg" viewBox="0 0 1200 500" xmlns="http://www.w3.org/2000/svg">
+    <defs><pattern id="rg" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0L0 0 0 48" fill="none" stroke="#F7F6F2" stroke-width=".6"/></pattern></defs>
+    <rect width="1200" height="500" fill="url(#rg)"/>
+  </svg>
+  <div class="container">
+    <div class="roi-inner">
+      <div class="roi-left fade-up">
+        <div style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          ROI calculator
+        </div>
+        <h2>See exactly how much<br>your plan <span>pays for itself</span></h2>
+        <p>Top Premium agents on realcoordinator.com close an average of 4 deals per month. At ₹1.2Cr average transaction, even a 0.5% commission covers the subscription cost 24× over.</p>
+        <div class="roi-stats">
+          <div class="roi-stat">
+            <div class="roi-stat-val">4.2×</div>
+            <div class="roi-stat-label">More leads vs unsubscribed agents</div>
+          </div>
+          <div class="roi-stat">
+            <div class="roi-stat-val">28 days</div>
+            <div class="roi-stat-label">Average time to close a deal</div>
+          </div>
+          <div class="roi-stat">
+            <div class="roi-stat-val">96%</div>
+            <div class="roi-stat-label">Premium agent deal success rate</div>
+          </div>
+          <div class="roi-stat">
+            <div class="roi-stat-val">₹47Cr</div>
+            <div class="roi-stat-label">Avg lifetime transactions (top agents)</div>
+          </div>
+        </div>
+      </div>
+      <div class="roi-calculator fade-up s2">
+        <div class="roi-calc-title">Calculate your ROI</div>
+        <div class="roi-calc-sub">Estimate your monthly earnings from the platform</div>
+
+        <div class="roi-slider-group">
+          <div class="roi-slider-label">
+            <span>Leads per month</span>
+            <span class="roi-slider-val" id="rv-leads">20 leads</span>
+          </div>
+          <input type="range" class="roi-slider" min="5" max="80" value="20" id="rs-leads" oninput="calcROI()">
+        </div>
+        <div class="roi-slider-group">
+          <div class="roi-slider-label">
+            <span>Lead-to-deal conversion rate</span>
+            <span class="roi-slider-val" id="rv-conv">10%</span>
+          </div>
+          <input type="range" class="roi-slider" min="2" max="30" value="10" id="rs-conv" oninput="calcROI()">
+        </div>
+        <div class="roi-slider-group">
+          <div class="roi-slider-label">
+            <span>Average deal value</span>
+            <span class="roi-slider-val" id="rv-deal">₹80L</span>
+          </div>
+          <input type="range" class="roi-slider" min="20" max="500" value="80" id="rs-deal" oninput="calcROI()">
+        </div>
+        <div class="roi-slider-group">
+          <div class="roi-slider-label">
+            <span>Your commission rate</span>
+            <span class="roi-slider-val" id="rv-comm">1.5%</span>
+          </div>
+          <input type="range" class="roi-slider" min="0.5" max="3" value="1.5" step="0.1" id="rs-comm" oninput="calcROI()">
+        </div>
+
+        <div class="roi-result">
+          <div class="roi-result-row">
+            <span class="roi-result-label">Deals per month</span>
+            <span class="roi-result-val" id="rr-deals">2 deals</span>
+          </div>
+          <div class="roi-result-row">
+            <span class="roi-result-label">Monthly commission</span>
+            <span class="roi-result-val green" id="rr-commission">₹2.4 Lakhs</span>
+          </div>
+          <div class="roi-result-row">
+            <span class="roi-result-label">Premium plan cost</span>
+            <span class="roi-result-val" style="color:rgba(247,246,242,.6)">₹5,999/month</span>
+          </div>
+          <div class="roi-result-row">
+            <span class="roi-result-label" style="color:#fff;font-weight:600">Your net monthly ROI</span>
+            <span class="roi-result-val highlight" id="rr-roi">₹2.34 Lakhs</span>
+          </div>
+        </div>
+        <button class="btn btn-lg btn-amber w100" style="justify-content:center;margin-top:14px" onclick="openCheckout('Premium','5999')">
+          Start with Premium — ₹5,999/month
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="ta-c fade-up">
+      <div style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        What agents say
+      </div>
+      <h2 style="font-family:var(--font-d);font-size:30px;font-weight:700;color:var(--navy);margin-bottom:10px">2,400+ agents trust realcoordinator.com</h2>
+      <p style="font-size:15px;color:var(--text-muted)">Real reviews from verified agents on the platform</p>
+    </div>
+    <div class="testi-grid" id="testi-grid"></div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="faq-section">
+  <div class="container">
+    <div class="ta-c fade-up" style="margin-bottom:0">
+      <h2 style="font-family:var(--font-d);font-size:30px;font-weight:700;color:var(--navy);margin-bottom:10px">Frequently asked questions</h2>
+      <p style="font-size:15px;color:var(--text-muted);max-width:480px;margin:0 auto">Everything you need to know before subscribing</p>
+    </div>
+    <div class="faq-grid" id="faq-grid"></div>
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ═══ -->
+<section class="final-cta">
+  <svg class="fc-bg" viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg">
+    <defs><pattern id="fg" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0L0 0 0 48" fill="none" stroke="#F7F6F2" stroke-width=".6"/></pattern></defs>
+    <rect width="1200" height="400" fill="url(#fg)"/>
+  </svg>
+  <div class="container">
+    <div class="fc-inner fade-up">
+      <h2>Ready to grow your<br><span>real estate business?</span></h2>
+      <p>Join 2,400+ agents across India who generate qualified leads, close deals faster, and build their digital reputation on realcoordinator.com.</p>
+      <div class="fc-buttons">
+        <button class="btn btn-xl btn-amber" onclick="openCheckout('Premium','5999')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Start Premium — ₹5,999/month
+        </button>
+        <button class="btn btn-xl btn-ghost-white" onclick="openCheckout('Basic','999')">
+          Try Basic for free — 7 days
+        </button>
+      </div>
+      <div class="fc-note">No credit card required for free trial · Cancel anytime · GST invoice provided</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="index.html">real<span>coordinator</span><small>.com</small></a>
+        <p class="footer-tagline">India's most trusted real estate platform. Buy, Rent, Invest, and Sell — legally
+          verified, all in one place.</p>
+        <div class="compliance-badges">
+          <span class="compliance-badge">SEBI Compliant</span>
+          <span class="compliance-badge">RERA Registered</span>
+          <span class="compliance-badge">KYC Verified</span>
+          <span class="compliance-badge">RBI Guidelines</span>
+        </div>
+        <div class="footer-socials" style="margin-top:16px">
+          <button class="social-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(247,246,242,.65)">
+              <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+            </svg>
+          </button>
+          <button class="social-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(247,246,242,.65)" stroke-width="1.8">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </button>
+          <button class="social-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="rgba(247,246,242,.65)">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+              <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#0C1829" />
+            </svg>
+          </button>
+          <button class="social-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(247,246,242,.65)" stroke-width="1.8">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>For Buyers</h4>
+        <a class="footer-link" href="search.html">Buy residential</a>
+        <a class="footer-link" href="search.html">Buy commercial</a>
+        <a class="footer-link" href="search.html">Plots & Land</a>
+        <a class="footer-link" href="search.html">New projects</a>
+        <a class="footer-link" href="#">EMI calculator</a>
+        <a class="footer-link" href="#">Home loan</a>
+      </div>
+      <div class="footer-col">
+        <h4>For Investors</h4>
+        <a class="footer-link" href="invest.html">BrickShare</a>
+        <a class="footer-link" href="#">How it works</a>
+        <a class="footer-link" href="#">SEBI compliance</a>
+        <a class="footer-link" href="#">My portfolio</a>
+        <a class="footer-link" href="#">Returns calculator</a>
+        <a class="footer-link" href="#">NRI investing</a>
+      </div>
+      <div class="footer-col">
+        <h4>For Agents</h4>
+        <a class="footer-link" href="#">Post a property</a>
+        <a class="footer-link" href="agent-subscription.html">Agent subscriptions</a>
+        <a class="footer-link" href="agent-dashboard.html">Agent dashboard</a>
+        <a class="footer-link" href="#">Builder / Developer</a>
+        <a class="footer-link" href="#">Marketing packages</a>
+        <a class="footer-link" href="#">Agent training</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a class="footer-link" href="#">Legal verification</a>
+        <a class="footer-link" href="#">Loan marketplace</a>
+        <a class="footer-link" href="#">Property marketing</a>
+        <a class="footer-link" href="#">Title search</a>
+        <a class="footer-link" href="#">Valuation report</a>
+        <a class="footer-link" href="#">Plan approvals</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 realcoordinator.com — All rights reserved</span>
+      <div>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Refund Policy</a>
+        <a href="#">Grievance Officer</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY BOTTOM BAR -->
+<div class="sticky-plan-bar" id="sticky-plan-bar">
+  <div class="spb-left">
+    <span class="spb-plan-name" id="spb-plan-name">Premium Plan</span>
+    <span class="spb-price" id="spb-price">₹5,999<span class="spb-per">/month</span></span>
+    <span class="badge b-amber">Most Popular</span>
+  </div>
+  <button class="btn btn-lg btn-amber" onclick="openCheckout('Premium','5999')">
+    Get Premium
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </button>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="modal-checkout">
+  <div class="modal">
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div class="modal-plan-badge" id="modal-plan-badge" style="background:var(--amber5);border:1px solid rgba(245,158,11,.3)">
+        <div id="modal-plan-icon" style="width:36px;height:36px;border-radius:var(--r-md);background:var(--amber4);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber2)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div>
+          <div style="font-family:var(--font-d);font-size:15px;font-weight:700;color:var(--navy)" id="modal-plan-name">Premium Plan</div>
+          <div style="font-size:12px;color:var(--text-muted)" id="modal-plan-price">₹5,999/month</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div id="enterprise-form" style="display:none">
+        <div class="form-group"><label class="form-label">Your name</label><input class="form-input" placeholder="Full name" value="Ravi Sharma"></div>
+        <div class="form-group"><label class="form-label">Phone number</label><input class="form-input" placeholder="+91 XXXXX XXXXX" value="+91 98765 43210"></div>
+        <div class="form-group"><label class="form-label">Agency / Company name</label><input class="form-input" placeholder="e.g. RealPros Realty"></div>
+        <div class="form-group"><label class="form-label">No. of agents in your team</label><select class="form-select"><option>1–5 agents</option><option>6–20 agents</option><option>21–50 agents</option><option>50+ agents</option></select></div>
+        <div class="form-group"><label class="form-label">What do you need most?</label><select class="form-select"><option>Bulk listing import</option><option>BrickShare co-listing</option><option>Dedicated account manager</option><option>CRM integration</option><option>Custom branding</option></select></div>
+        <button class="btn btn-lg w100" style="background:var(--purple);color:#fff;justify-content:center;margin-top:4px" onclick="submitEnquiry()">Send enquiry — we'll call within 24 hrs</button>
+      </div>
+      <div id="payment-form">
+        <div class="form-row" style="margin-bottom:14px">
+          <div class="form-group"><label class="form-label">First name</label><input class="form-input" placeholder="Ravi" value="Ravi"></div>
+          <div class="form-group"><label class="form-label">Last name</label><input class="form-input" placeholder="Sharma" value="Sharma"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Mobile number</label><input class="form-input" placeholder="+91 XXXXX XXXXX" value="+91 98765 43210"></div>
+        <div class="form-group"><label class="form-label">Email address</label><input class="form-input" placeholder="ravi@realpros.com" value="ravi@realpros.com"></div>
+        <div class="form-group"><label class="form-label">GST number (optional)</label><input class="form-input" placeholder="29XXXXX1234X1ZX"></div>
+
+        <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:8px">Payment method</div>
+        <div class="payment-methods">
+          <div class="pm-btn sel" onclick="selPM(this)">UPI</div>
+          <div class="pm-btn" onclick="selPM(this)">Card</div>
+          <div class="pm-btn" onclick="selPM(this)">Net Banking</div>
+          <div class="pm-btn" onclick="selPM(this)">Wallet</div>
+        </div>
+
+        <div class="order-summary">
+          <div class="os-row"><span class="os-label">Plan</span><span class="os-val" id="os-plan">Premium Plan</span></div>
+          <div class="os-row"><span class="os-label">Billing</span><span class="os-val" id="os-billing">Monthly</span></div>
+          <div class="os-row"><span class="os-label">Subtotal</span><span class="os-val" id="os-sub">₹5,999</span></div>
+          <div class="os-row"><span class="os-label">GST (18%)</span><span class="os-val" id="os-gst">₹1,079.82</span></div>
+          <div class="os-row" style="font-size:15px"><span>Total due today</span><span style="color:var(--amber);font-size:18px" id="os-total">₹7,078.82</span></div>
+        </div>
+
+        <button class="btn btn-lg btn-amber w100" style="justify-content:center" id="pay-btn" onclick="processPayment()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          Pay ₹7,078.82 &amp; activate plan
+        </button>
+        <div class="secure-note">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          256-bit SSL encryption · Powered by Razorpay
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast-el">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toast-msg">Done!</span>
+</div>
+
+<script>
+/* ─── BILLING TOGGLE ─── */
+let isAnnual=false;
+const MONTHLY={basic:999,pro:2499,premium:5999};
+const ANNUAL={basic:749,pro:1874,premium:4499};
+
+function toggleBilling(){ setBilling(isAnnual?'monthly':'annual'); }
+function setBilling(mode){
+  isAnnual=mode==='annual';
+  document.getElementById('billing-toggle').classList.toggle('annual',isAnnual);
+  document.getElementById('monthly-label').classList.toggle('active',!isAnnual);
+  document.getElementById('annual-label').classList.toggle('active',isAnnual);
+  document.getElementById('annual-save-badge').style.opacity=isAnnual?'1':'0.4';
+  updatePrices();
+}
+function updatePrices(){
+  const p=isAnnual?ANNUAL:MONTHLY;
+  const billed=isAnnual?'Billed annually (2 months free)':'Billed monthly';
+  document.getElementById('price-basic').textContent='₹'+p.basic;
+  document.getElementById('price-pro').textContent='₹'+p.pro;
+  document.getElementById('price-premium').textContent='₹'+p.premium;
+  document.getElementById('note-basic').textContent=isAnnual?'₹'+(p.basic*12).toLocaleString('en-IN')+'/year (save ₹'+((MONTHLY.basic-p.basic)*12)+')':`Billed monthly`;
+  document.getElementById('note-pro').textContent=isAnnual?'₹'+(p.pro*12).toLocaleString('en-IN')+'/year (save ₹'+((MONTHLY.pro-p.pro)*12)+')':`Billed monthly`;
+  document.getElementById('note-premium').textContent=isAnnual?'₹'+(p.premium*12).toLocaleString('en-IN')+'/year (save ₹'+((MONTHLY.premium-p.premium)*12)+')':`Billed monthly`;
+}
+
+/* ─── COMPARISON TABLE ─── */
+const COMP_ROWS=[
+  {section:'Listings & profile'},
+  {f:'Property listings',vals:['10','50','Unlimited','Unlimited']},
+  {f:'Agent public profile',vals:['Basic','Enhanced','Enhanced+','Custom branded']},
+  {f:'Review & rating system',vals:[true,true,true,true]},
+  {f:'KYC verification badge',vals:[true,true,true,true]},
+  {f:'RERA agent registration display',vals:[true,true,true,true]},
+  {f:'Lead history retention',vals:['30 days','90 days','Unlimited','Unlimited']},
+  {section:'Leads & notifications'},
+  {f:'Email lead alerts',vals:[true,true,true,true]},
+  {f:'WhatsApp lead alerts (instant)',vals:[false,true,true,true]},
+  {f:'SMS lead alerts',vals:[false,false,true,true]},
+  {f:'Lead source analytics',vals:[false,'Basic','Full','Full']},
+  {f:'Unread lead reminders',vals:[false,true,true,true]},
+  {section:'Visibility & promotion'},
+  {f:'Search results placement',vals:['Standard','Featured','Priority','Priority+']},
+  {f:'Featured listing boosts/month',vals:['0','3','5','Unlimited']},
+  {f:'Homepage banner slot',vals:[false,false,'1/month','Custom']},
+  {f:'Area-level featured promotion',vals:[false,false,true,true]},
+  {section:'Analytics & tools'},
+  {f:'Analytics dashboard',vals:[false,'Basic','Full','Full + custom']},
+  {f:'Conversion funnel tracking',vals:[false,false,true,true]},
+  {f:'Competitor benchmarking',vals:[false,false,false,true]},
+  {f:'Bulk listing import (CSV/API)',vals:[false,false,false,true]},
+  {f:'CRM integration',vals:[false,false,false,true]},
+  {section:'Marketing & services'},
+  {f:'Marketing package included',vals:[false,false,'Starter pack','Pro pack']},
+  {f:'Professional photography discount',vals:['10%','15%','20%','Custom']},
+  {f:'Social media promotion',vals:[false,false,'2 posts/mo','Custom']},
+  {section:'Support & billing'},
+  {f:'Customer support',vals:['Email','Email + Chat','Priority','Dedicated manager']},
+  {f:'Response time SLA',vals:['48 hrs','24 hrs','12 hrs','4 hrs']},
+  {f:'Referral credits',vals:[false,false,'₹500/referral','₹1,000/referral']},
+  {f:'Multi-agent sub-accounts',vals:[false,false,false,true]},
+  {f:'GST invoice',vals:[true,true,true,true]},
+  {f:'Cancel anytime',vals:[true,true,true,true]},
+];
+function buildCompTable(){
+  const tb=document.getElementById('comp-table-body');
+  tb.innerHTML='';
+  COMP_ROWS.forEach(r=>{
+    if(r.section){
+      const tr=document.createElement('tr');
+      tr.className='comp-section-row';
+      tr.innerHTML=`<td colspan="5">${r.section}</td>`;
+      tb.appendChild(tr);return;
+    }
+    const tr=document.createElement('tr');
+    const cols=r.vals.map((v,i)=>{
+      const cls='comp-td'+(i===2?' highlight':'');
+      if(v===true) return `<td class="${cls}"><span class="comp-check">✓</span></td>`;
+      if(v===false) return `<td class="${cls}"><span class="comp-x">—</span></td>`;
+      const isSpecial=typeof v==='string'&&(v.includes('Unlimited')||v.includes('Custom')||v.includes('Priority'));
+      return `<td class="${cls}"><span class="${isSpecial?'comp-val':''}">${v}</span></td>`;
+    });
+    tr.innerHTML=`<td class="comp-td feature-col">${r.f}</td>${cols.join('')}`;
+    tb.appendChild(tr);
+  });
+}
+
+/* ─── ROI CALCULATOR ─── */
+function calcROI(){
+  const leads=parseInt(document.getElementById('rs-leads').value);
+  const conv=parseFloat(document.getElementById('rs-conv').value)/100;
+  const deal=parseInt(document.getElementById('rs-deal').value)*100000;
+  const comm=parseFloat(document.getElementById('rs-comm').value)/100;
+  document.getElementById('rv-leads').textContent=leads+' leads';
+  document.getElementById('rv-conv').textContent=Math.round(parseFloat(document.getElementById('rs-conv').value))+'%';
+  document.getElementById('rv-deal').textContent='₹'+(deal/100000)+'L';
+  document.getElementById('rv-comm').textContent=parseFloat(document.getElementById('rs-comm').value)+'%';
+  const deals=Math.round(leads*conv*10)/10;
+  const commission=Math.round(deals*deal*comm);
+  const net=commission-5999;
+  document.getElementById('rr-deals').textContent=deals+' deals';
+  document.getElementById('rr-commission').textContent=fmtAmt(commission);
+  document.getElementById('rr-roi').textContent=fmtAmt(net);
+}
+function fmtAmt(n){
+  if(n>=10000000) return '₹'+(n/10000000).toFixed(2)+' Cr';
+  if(n>=100000) return '₹'+(n/100000).toFixed(2)+' Lakhs';
+  return '₹'+n.toLocaleString('en-IN');
+}
+
+/* ─── TESTIMONIALS ─── */
+const TESTIS=[
+  {stars:5,text:'The WhatsApp lead alerts changed everything. I used to miss leads because I wasn\'t checking my email. Now I respond within minutes and my conversion rate jumped from 8% to 19% in just two months.',name:'Meera Rao',meta:'Premium Agent · Hyderabad · 34 deals closed',av:'MR',bg:'#AFA9EC',fg:'#3C3489',plan:'Premium'},
+  {stars:5,text:'Switched from MagicBricks to realcoordinator.com six months ago. The Legally Verified badge on my listings alone increased enquiries by 40% — buyers actually trust the listings here.',name:'Vijay Kumar',meta:'Pro Agent · Pune · 22 deals closed',av:'VK',bg:'#C0DD97',fg:'#27500A',plan:'Pro'},
+  {stars:5,text:'As a builder, the Enterprise plan\'s bulk listing import saved us 15 hours a week. The dedicated account manager knows our inventory better than some of my own staff. Outstanding service.',name:'Prakash Mehta',meta:'Developer · Mumbai · 180+ units listed',av:'PM',bg:'#FAC775',fg:'#633806',plan:'Enterprise'},
+  {stars:5,text:'Started on Basic to test the waters. Within 3 weeks I had closed one deal worth ₹72 Lakhs — the subscription paid for itself 60× over. Upgraded to Premium immediately.',name:'Anita Sundaram',meta:'Premium Agent · Chennai · 18 deals closed',av:'AS',bg:'#B5D4F4',fg:'#0C447C',plan:'Premium'},
+  {stars:4,text:'Good platform overall. The analytics dashboard helped me realise that 80% of my leads come from Whitefield listings — so I focused there and my close rate improved significantly.',name:'Rohit Verma',meta:'Pro Agent · Bangalore · 11 deals closed',av:'RV',bg:'#9FE1CB',fg:'#085041',plan:'Pro'},
+  {stars:5,text:'The referral credit system is brilliant. I referred 4 other agents and earned ₹2,000 in credits — that\'s basically a free month. Plus those agents are now closing deals alongside me.',name:'Deepa Gupta',meta:'Premium Agent · Delhi NCR · 28 deals closed',av:'DG',bg:'#CECBF6',fg:'#3C3489',plan:'Premium'},
+];
+function renderTestimonials(){
+  const g=document.getElementById('testi-grid');
+  TESTIS.forEach((t,i)=>{
+    const planColors={Premium:'b-amber',Pro:'b-blue',Enterprise:'b-purple'};
+    const d=document.createElement('div');
+    d.className='testi-card fade-up s'+(i%3+1);
+    d.innerHTML=`
+      <div class="testi-stars">${'★'.repeat(t.stars)}${'☆'.repeat(5-t.stars)}</div>
+      <div class="testi-text">${t.text}</div>
+      <div class="testi-author">
+        <div class="testi-av" style="background:${t.bg};color:${t.fg}">${t.av}</div>
+        <div>
+          <div class="testi-name">${t.name}</div>
+          <div class="testi-meta">${t.meta}</div>
+        </div>
+        <span class="badge ${planColors[t.plan]||'b-navy'} testi-plan-badge">${t.plan}</span>
+      </div>`;
+    g.appendChild(d);
+  });
+}
+
+/* ─── FAQs ─── */
+const FAQS=[
+  {q:'Can I cancel my subscription anytime?',a:'Yes — you can cancel at any time from your dashboard. Your plan remains active until the end of the current billing period. No lock-in, no cancellation fee.'},
+  {q:'Is there a free trial available?',a:'Basic and Pro plans come with a 7-day free trial. No credit card is required to start. You\'ll only be charged after the trial ends if you choose to continue.'},
+  {q:'What happens to my listings if I downgrade or cancel?',a:'If you downgrade, your listings will remain visible but capped to the new plan\'s limit. If you cancel, your listings remain visible for the remainder of your billing period, then your profile is marked inactive. Listings are not deleted.'},
+  {q:'Can I switch between plans at any time?',a:'Yes. Upgrading takes effect immediately — you\'ll be charged the prorated difference. Downgrading takes effect at the start of the next billing cycle.'},
+  {q:'Do you provide a GST invoice?',a:'Yes. A GST-compliant invoice is generated automatically after every payment and available to download from your dashboard. You can also enter your company\'s GSTIN for proper B2B billing.'},
+  {q:'How do WhatsApp lead alerts work?',a:'When a buyer clicks "Contact Agent" on any of your listings, you receive an instant WhatsApp message with the buyer\'s name, phone number, and their property requirement. Pro and above plans get this feature.'},
+  {q:'What is the Featured Listing boost?',a:'A Featured boost places one of your listings at the top of search results for your city and area for 7 days. Pro gets 3 boosts/month, Premium gets 5. You can also purchase additional boosts separately for ₹500–₹2,000.'},
+  {q:'How does the annual billing work?',a:'When you choose annual billing, you pay for 10 months and get 12 — that\'s 2 months free. The full annual amount is charged upfront. Annual plans save you between 20–25% depending on the plan.'},
+];
+function renderFAQs(){
+  const g=document.getElementById('faq-grid');
+  FAQS.forEach(faq=>{
+    const d=document.createElement('div');
+    d.className='faq-item';
+    d.innerHTML=`
+      <div class="faq-question" onclick="toggleFAQ(this.parentElement)">
+        <span>${faq.q}</span>
+        <svg class="faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="faq-answer">${faq.a}</div>`;
+    g.appendChild(d);
+  });
+}
+function toggleFAQ(item){
+  item.classList.toggle('open');
+}
+
+/* ─── CHECKOUT MODAL ─── */
+let currentPlan='';
+function openCheckout(plan,price){
+  currentPlan=plan;
+  const isEnterprise=plan==='Enterprise';
+  document.getElementById('enterprise-form').style.display=isEnterprise?'block':'none';
+  document.getElementById('payment-form').style.display=isEnterprise?'none':'block';
+  const colors={Basic:'var(--blue2)',Pro:'var(--purple2)',Premium:'var(--amber5)',Enterprise:'var(--purple2)'};
+  const border={Basic:'rgba(24,95,165,.3)',Pro:'rgba(83,74,183,.3)',Premium:'rgba(245,158,11,.3)',Enterprise:'rgba(83,74,183,.3)'};
+  document.getElementById('modal-plan-badge').style.background=colors[plan]||'var(--amber5)';
+  document.getElementById('modal-plan-badge').style.borderColor=border[plan]||'rgba(245,158,11,.3)';
+  document.getElementById('modal-plan-name').textContent=plan+' Plan';
+  const p=isAnnual?(ANNUAL[plan.toLowerCase()]||price):(MONTHLY[plan.toLowerCase()]||price);
+  const billLabel=isAnnual?'Annual':'Monthly';
+  document.getElementById('modal-plan-price').textContent=isEnterprise?'Custom pricing':'₹'+p+'/'+billLabel.toLowerCase();
+  if(!isEnterprise){
+    const amt=typeof p==='number'?p:parseInt(price);
+    const gst=Math.round(amt*.18*100)/100;
+    const total=(amt+gst).toFixed(2);
+    document.getElementById('os-plan').textContent=plan+' Plan';
+    document.getElementById('os-billing').textContent=isAnnual?'Annual (2 months free)':'Monthly';
+    document.getElementById('os-sub').textContent='₹'+amt.toLocaleString('en-IN');
+    document.getElementById('os-gst').textContent='₹'+gst.toFixed(2);
+    document.getElementById('os-total').textContent='₹'+parseFloat(total).toLocaleString('en-IN');
+    document.getElementById('pay-btn').textContent='';
+    document.getElementById('pay-btn').innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Pay ₹${parseFloat(total).toLocaleString('en-IN')} & activate ${plan}`;
+  }
+  document.getElementById('modal-checkout').classList.add('show');
+}
+function closeModal(){ document.getElementById('modal-checkout').classList.remove('show'); }
+document.getElementById('modal-checkout').addEventListener('click',e=>{ if(e.target===document.getElementById('modal-checkout')) closeModal(); });
+function selPM(el){ document.querySelectorAll('.pm-btn').forEach(b=>b.classList.remove('sel')); el.classList.add('sel'); }
+function processPayment(){
+  closeModal();
+  showToast('Processing payment… you will be redirected to Razorpay.','success');
+  setTimeout(()=>{ window.location.href='agent-dashboard.html'; },2000);
+}
+function submitEnquiry(){
+  closeModal();
+  showToast('Enquiry sent! Our Enterprise team will call you within 24 hours.','success');
+}
+
+/* ─── STICKY BAR ─── */
+window.addEventListener('scroll',()=>{
+  const bar=document.getElementById('sticky-plan-bar');
+  bar.classList.toggle('show',window.scrollY>600);
+});
+
+/* ─── TOAST ─── */
+let toastTimer;
+function showToast(msg,type='info'){
+  const t=document.getElementById('toast-el');
+  document.getElementById('toast-msg').textContent=msg;
+  t.className='toast show'+(type==='success'?' success':'');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),4000);
+}
+
+/* ─── SCROLL ANIMATIONS ─── */
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('vis'); }),{threshold:.08});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+/* ─── INIT ─── */
+buildCompTable();
+renderTestimonials();
+renderFAQs();
+calcROI();
+</script>
+</body>
+</html>
